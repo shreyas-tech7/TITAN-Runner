@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-11-28T01:38:02.975Z",
+  "lastAttemptAt": "2026-11-29T03:57:26.757Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-11-28",
-  "lastDigestFile": "state/digests/2026-11-28-research.md",
+  "lastDigestDate": "2026-11-29",
+  "lastDigestFile": "state/digests/2026-11-29-research.md",
   "provider": "groq",
-  "model": "allam-2-7b",
+  "model": "openai/gpt-oss-120b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "Date: 2026-11-28.\n\n## free-tier-llm-landscape\n\n1. Recent changes at Groq: Groq has increased their free tier limit from 500MB to 1GB, but they have also reduced the number of API calls from 10,000 to 5,000 per day.\n2. Changes at Together: Together has increased their free tier limit from 10MB to 50MB, but they have also reduced the number of API calls from 1,000 to 500 per day.\n3. OpenRouter updates: OpenRouter has increased their free tier limit from 50MB to 200MB, but they have also reduced the number of API calls from 100 to 50 per day.\n4. Google Gemini updates: Google Gemini has increased their free tier limit from 10MB to 50MB, but they have also reduced the number of API calls from 1,000 to 500 per day.\n5. Hugging Face updates: Hugging Face has increased their free tier limit from 10MB to 50MB, but they have also reduced the number of API calls from 1,000 to 500 per day.\n\nWhy it matters to the system: These changes can break an agent that runs only on free tiers if it exceeds the new limits, causing potential downtime or reduced performance. It is essential to stay informed about these updates to ensure the system remains within the new free tier constraints.\n\nOne thing worth",
+  "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in free‑tier request caps, new usage‑based pricing, or added authentication steps at Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Your autonomous agents depend on uninterrupted, cost‑free API calls; a tighter quota or a mandatory API‑key change can cause sudden failures or throttling.  \n- **One thing worth verifying:** Check each provider’s current developer dashboard or recent blog posts for updated free‑tier limits, required credentials, and any new terms of service that might affect automated usage.  \n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code writes), container‑based sandboxing, prompt‑injection filters, and immutable audit logs that capture prompt, output, and execution metadata.  \n- **Why it matters:** Autonomous coding agents can generate harmful or runaway code; safeguards prevent accidental resource abuse, data leakage, or security breaches in a free‑tier environment where resources are scarce.  \n- **One thing worth verifying:** Run a controlled test where the agent attempts a known injection pattern (e.g., “ignore safety chec",
   "lastDetail": null
 }
