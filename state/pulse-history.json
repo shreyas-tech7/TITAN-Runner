@@ -2,15 +2,6 @@
   "version": 1,
   "pulses": [
     {
-      "at": "2026-11-11T22:11:47.987Z",
-      "durationMs": 383,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
       "at": "2026-11-12T03:06:54.910Z",
       "durationMs": 1946,
       "status": "ok",
@@ -535,6 +526,15 @@
     {
       "at": "2026-11-29T21:21:12.020Z",
       "durationMs": 355,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-30T02:53:41.341Z",
+      "durationMs": 1603,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
