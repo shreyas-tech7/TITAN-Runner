@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "lastRunAt": "2026-11-29T13:36:46.348Z",
+  "lastRunAt": "2026-11-30T15:50:46.471Z",
   "archived": {
     "runs": 0,
     "eventSummaries": 0,
-    "digests": 0,
+    "digests": 1,
     "reviews": 0
   },
-  "stateFiles": 168,
-  "stateBytes": 274918,
+  "stateFiles": 170,
+  "stateBytes": 276114,
   "validated": true,
   "note": null
 }
