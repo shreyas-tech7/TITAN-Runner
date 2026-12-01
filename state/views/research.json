@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-30T02:53:40.131Z",
-  "lastAttemptAt": "2026-11-30T02:53:40.131Z",
+  "updatedAt": "2026-12-01T04:07:06.175Z",
+  "lastAttemptAt": "2026-12-01T04:07:06.175Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-11-30",
-    "file": "state/digests/2026-11-30-research.md",
+    "date": "2026-12-01",
+    "file": "state/digests/2026-12-01-research.md",
     "provider": "groq",
-    "model": "openai/gpt-oss-20b",
+    "model": "qwen/qwen3.8-27b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "**Daily Research Digest – 2026‑11‑30**\n\n---\n\n## 1. free‑tier‑llm‑landscape  \n- **What matters** – Free‑tier quotas (tokens, concurrent requests) and model availability can change; providers may drop older models or tighten rate limits.  \n- **Why it matters** – An agent that relies on free tiers could hit a hard limit or lose access to a required model, breaking its workflow or incurring unexpected costs.  \n- **Verify** – Check each provider’s current free‑tier documentation (Groq, Together, OpenRouter, Google Gemini, Hugging Face) for token caps, model lists, and any new terms that affect free usage.\n\n---\n\n## 2. agent‑safety‑practice  \n- **What matters** – Layered approval (manual or automated), sandbox isolation, prompt‑injection defenses, and comprehensive audit logs.  \n- **Why it matters** – These controls prevent malicious code execution, data leakage, and ensure compliance when the agent writes or modifies code.  \n- **Verify** – Run a sandboxed test that attempts prompt injection and confirm that the agent’s logs capture the attempt and that the sandbox blocks execution.\n\n---\n\n## 3. actions‑automation  \n- **What matters** – GitHub Actions’ cron reliability, free‑minute limits,"
+    "preview": "## free-tier-llm-landscape\n\n*   **What matters:** Free tiers are volatile; providers frequently adjust rate limits, model availability, or terms of service without long notice. Specific models may be deprecated or replaced by newer, potentially less capable variants.\n*   **Why it matters:** An agent relying solely on free APIs faces sudden downtime or degraded performance if a preferred model is removed or throttled. This breaks autonomous workflows that assume consistent access to specific reasoning capabilities.\n*   **One thing worth verifying:** Check the current \"fair use\" policies and specific token-per-minute limits for each provider, as these numbers change frequently and are rarely documented in stable API references.\n\n## agent-safety-practice\n\n*   **What matters:** Best practices now emphasize strict sandboxing (e.g., Docker, Firejail) and least-privilege execution. Approval tiers for high-risk actions (like `rm -rf` or network calls) are standard, alongside robust prompt-injection filtering.\n*   **Why it matters:** Autonomous coding agents can be manipulated by malicious code comments or external data. Without sandboxing and audit logs, a single injection can compromise t"
   }
 }
