@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T04:07:06.175Z",
-  "lastAttemptAt": "2026-12-01T04:07:06.175Z",
+  "updatedAt": "2026-12-02T17:52:43.957Z",
+  "lastAttemptAt": "2026-12-02T17:52:43.957Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-01",
-    "file": "state/digests/2026-12-01-research.md",
+    "date": "2026-12-02",
+    "file": "state/digests/2026-12-02-research.md",
     "provider": "groq",
-    "model": "qwen/qwen3.8-27b",
+    "model": "allam-2-7b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "## free-tier-llm-landscape\n\n*   **What matters:** Free tiers are volatile; providers frequently adjust rate limits, model availability, or terms of service without long notice. Specific models may be deprecated or replaced by newer, potentially less capable variants.\n*   **Why it matters:** An agent relying solely on free APIs faces sudden downtime or degraded performance if a preferred model is removed or throttled. This breaks autonomous workflows that assume consistent access to specific reasoning capabilities.\n*   **One thing worth verifying:** Check the current \"fair use\" policies and specific token-per-minute limits for each provider, as these numbers change frequently and are rarely documented in stable API references.\n\n## agent-safety-practice\n\n*   **What matters:** Best practices now emphasize strict sandboxing (e.g., Docker, Firejail) and least-privilege execution. Approval tiers for high-risk actions (like `rm -rf` or network calls) are standard, alongside robust prompt-injection filtering.\n*   **Why it matters:** Autonomous coding agents can be manipulated by malicious code comments or external data. Without sandboxing and audit logs, a single injection can compromise t"
+    "preview": "## free-tier-llm-landscape\n1. Recent changes: Groq has increased LLM (Language Model) limits, Google Gemini has updated free tier details, OpenRouter has increased free traffic, Together has increased LLM limits, and Hugging Face has updated their free tier.\n2. Matters for the system: Ensuring that the autonomous agent can utilize the updated free tier limits and models from these providers without exceeding their constraints.\n3. Verification: Review the agent's dependencies and configurations to ensure they are using the most recent versions from the mentioned providers and update the agent accordingly.\n\n## agent-safety-practice\n1. Approval tiers: Implement a multi-step approval process for agent updates and modifications to prevent unauthorized changes.\n2. Sandboxing: Separate the agent's environment and codebase to isolate potential risks and ensure a controlled testing environment.\n3. Prompt-injection defenses: Implement measures to prevent malicious prompts or inputs from compromising the agent's decision-making process.\n4. Audit logs: Maintain a detailed log of agent activities and modifications for auditing and debugging purposes.\n\n## actions-automation\n1. Cron reliability: "
   }
 }
