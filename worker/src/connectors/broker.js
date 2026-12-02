@@ -561,10 +561,21 @@ export async function decideApproval(env, id, decision, by, origin) {
   return { ...(await getApproval(env, id)), executed: true };
 }
 
-/** In the tick: expire the approvals that waited too long, and drop their input. */
+/**
+ * An approved call runs at once, and an action call stops after its fetch timeout. An approval that still says approved after
+ * this many minutes lost its run (for example, the isolate stopped), so the sweep marks it failed.
+ */
+export const APPROVAL_RUN_MINUTES = 15;
+
+/**
+ * In the tick: expire the approvals that waited too long, fail the approved calls whose run never finished, and drop the input
+ * of both. Without the second step, an interrupted run stays approved for ever and keeps its input.
+ */
 export async function expireApprovals(env, now = new Date()) {
   const res = await env.DB.prepare("UPDATE approvals SET status = 'expired', input_json = '{}' WHERE status = 'pending' AND expires_at < ?").bind(nowIso(now)).run();
-  return { expired: res.meta?.changes ?? 0 };
+  const cutoff = nowIso(addMinutes(now, -APPROVAL_RUN_MINUTES));
+  const stuck = await env.DB.prepare("UPDATE approvals SET status = 'failed', error = 'interrupted', input_json = '{}' WHERE status = 'approved' AND decided_at < ?").bind(cutoff).run();
+  return { expired: res.meta?.changes ?? 0, interrupted: stuck.meta?.changes ?? 0 };
 }
 
 // Hook info for the dashboard drawer.
