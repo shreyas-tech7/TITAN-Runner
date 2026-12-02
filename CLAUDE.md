@@ -1,5 +1,7 @@
 # TITAN-Runner: rules for agents
 
+@AGENTS.md
+
 TITAN-Runner is the live, hosted TITAN. It is a public repo. Everything that you commit, every Actions log, every issue, and every file under `state/` is public. A push is a publication.
 
 ## Documentation standard
