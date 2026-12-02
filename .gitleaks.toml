@@ -88,23 +88,6 @@ regexes = [
   '''^ghp_(ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789(ab)?|abcdefghijklmnopqrstuvwxyz0123456789)$''', # alphabet fakes in test/*.test.js
 ]
 
-# The same fake values for gitleaks older than 8.25. Those versions read only the [allowlist]
-# table and ignore [[allowlists]], so a local scan with an old binary reported every fixture.
-# CI pins gitleaks 8.30.1, which reads both tables. Keep the two lists the same.
-# The rule above still holds: values only, no "paths" key.
-
-[allowlist]
-description = "Exact fake values used by tests and connector fixtures (legacy table for gitleaks < 8.25)"
-regexTarget = "secret"
-regexes = [
-  '''^https://hooks\.slack\.com/services/T0AAAAAA/B0BBBBBB/TESTVALUENOTAREALSECRET00$''',
-  '''^https://discord\.com/api/webhooks/123456789012345678/TEST_VALUE_NOT_A_REAL_SECRET$''',
-  '''^https://ntfy\.sh/titan-test-topic-0000$''',
-  '''^123456789:A{35}$''',
-  '''^gev1\.1\.2\.abcdefgh\.sig$''',
-  '''^key-(one|two)-0123456789$''',
-  '''^ZmFrZS1wdWJsaWMta2V5$''',
-  '''^sess_0123456789abcdef$''',
-  '''^gsk_[a-x]{24}$''',
-  '''^ghp_(ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789(ab)?|abcdefghijklmnopqrstuvwxyz0123456789)$''',
-]
+# Do not add an [allowlist] table next to [[allowlists]]. gitleaks 8.30 refuses to load a config
+# with both. A local gitleaks older than 8.25 ignores [[allowlists]] and reports the fake values
+# above. Use the version that CI pins (see .github/workflows/gitleaks.yml).
