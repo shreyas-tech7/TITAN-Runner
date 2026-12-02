@@ -21,3 +21,14 @@ state/workspaces/
 worker/.dev.vars
 worker/.wrangler/
 .wrangler/
+
+# December 2026 cleanup: standard ignores
+.env.*
+!.env.example
+**/.claude/settings.local.json
+settings.local.json
+*.pem
+*.key
+__pycache__/
+.venv/
+coverage/
