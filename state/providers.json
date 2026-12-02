@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-01T22:42:46.279Z",
+  "updatedAt": "2026-12-02T03:16:42.961Z",
   "providers": {
     "groq": {
       "id": "groq",
@@ -15,14 +15,14 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "qwen/qwen3.8-27b",
+      "model": "allam-2-7b",
       "discoveredModels": [
+        "allam-2-7b",
         "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
-        "openai/gpt-oss-120b",
-        "allam-2-7b"
+        "openai/gpt-oss-120b"
       ],
-      "modelsDiscoveredAt": "2026-11-30T19:52:09.213Z",
+      "modelsDiscoveredAt": "2026-12-02T03:16:42.450Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -58,11 +58,11 @@
       "consecutiveFailures": 2,
       "cooldownUntil": "2026-11-30T20:02:11.589Z",
       "lastError": "OpenRouter rate limited (429): Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
-      "model": "baidu/ernie-5.5-flash-preview:free",
+      "model": "scaledown/toolcall:free",
       "discoveredModels": [
+        "scaledown/toolcall:free",
         "baidu/ernie-5.5-flash-preview:free",
         "liquid/lfm-3-1.7b:free",
-        "particle-ai/particle-1:free",
         "recursive/flint-v1.0:free",
         "nvidia/nemotron-3.5-super-vl:free",
         "nvidia/nemotron-3.5-lightning:free",
@@ -74,7 +74,7 @@
         "google/lyria-3-clip-preview",
         "openrouter/free"
       ],
-      "modelsDiscoveredAt": "2026-11-30T19:52:11.371Z",
+      "modelsDiscoveredAt": "2026-12-02T03:16:42.853Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -91,13 +91,13 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "gemini-2.5-flash",
+      "model": "gemma-4-26b-a4b-it",
       "discoveredModels": [
-        "gemini-2.5-flash",
         "gemma-4-26b-a4b-it",
         "gemma-4-31b-it",
         "gemini-flash-latest",
         "gemini-flash-lite-latest",
+        "gemini-2.5-flash",
         "gemini-2.5-flash-lite",
         "gemini-3-flash-preview",
         "gemini-3.1-flash-lite-preview",
@@ -124,14 +124,14 @@
         "antigravity-preview-latest",
         "deep-research-max-preview-04-2026",
         "deep-research-preview-04-2026",
-        "gemini-2.5-pro",
         "gemini-pro-latest",
+        "gemini-2.5-pro",
         "gemini-3.1-pro-preview",
         "gemini-3.1-pro-preview-customtools",
         "nano-banana-pro-preview",
         "lyria-3-pro-preview"
       ],
-      "modelsDiscoveredAt": "2026-11-30T19:52:11.750Z",
+      "modelsDiscoveredAt": "2026-12-02T03:16:42.960Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -170,7 +170,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public HTTP API for third-party integration.",
+      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
       "lastFailureClass": null
     },
     "opencode": {
