@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T17:52:44.734Z",
+  "updatedAt": "2026-12-03T19:25:54.811Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1059 ms; error rate 0%; model allam-2-7b",
+      "explain": "groq: breaker closed (healthy); p50 1276 ms; error rate 0%; model openai/gpt-oss-120b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
@@ -36,7 +36,7 @@
       "breaker": "half-open",
       "until": null,
       "reason": "cooldown over after 2 failure(s); next call is a probe",
-      "explain": "openrouter: breaker half-open (cooldown over after 2 failure(s); next call is a probe); p50 5470 ms; error rate 67%; model scaledown/toolcall:free",
+      "explain": "openrouter: breaker half-open (cooldown over after 2 failure(s); next call is a probe); p50 5470 ms; error rate 67%; model ~recursive/flint-latest:free",
       "status": "rate_limited",
       "consecutiveFailures": 2,
       "lastFailureClass": null,

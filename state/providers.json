@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03T07:59:20.312Z",
+  "updatedAt": "2026-12-03T19:25:54.807Z",
   "providers": {
     "groq": {
       "id": "groq",
       "configured": true,
       "status": "ok",
-      "lastCheckedAt": "2026-12-02T17:52:44.724Z",
-      "lastSuccessAt": "2026-12-02T17:52:44.724Z",
-      "latencyMs": 764,
-      "p50LatencyMs": 1059,
-      "samples": 65,
+      "lastCheckedAt": "2026-12-03T19:25:54.803Z",
+      "lastSuccessAt": "2026-12-03T19:25:54.803Z",
+      "latencyMs": 1492,
+      "p50LatencyMs": 1276,
+      "samples": 66,
       "errorRate": 0.001,
       "consecutiveFailures": 0,
       "cooldownUntil": null,
@@ -172,7 +172,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
+      "note": "Freebuff has no official public HTTP API for third-party integration.",
       "lastFailureClass": null
     },
     "opencode": {

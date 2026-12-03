@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-02T17:52:43.957Z",
+  "lastAttemptAt": "2026-12-03T19:25:53.309Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-02",
-  "lastDigestFile": "state/digests/2026-12-02-research.md",
+  "lastDigestDate": "2026-12-03",
+  "lastDigestFile": "state/digests/2026-12-03-research.md",
   "provider": "groq",
-  "model": "allam-2-7b",
+  "model": "openai/gpt-oss-120b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "## free-tier-llm-landscape\n1. Recent changes: Groq has increased LLM (Language Model) limits, Google Gemini has updated free tier details, OpenRouter has increased free traffic, Together has increased LLM limits, and Hugging Face has updated their free tier.\n2. Matters for the system: Ensuring that the autonomous agent can utilize the updated free tier limits and models from these providers without exceeding their constraints.\n3. Verification: Review the agent's dependencies and configurations to ensure they are using the most recent versions from the mentioned providers and update the agent accordingly.\n\n## agent-safety-practice\n1. Approval tiers: Implement a multi-step approval process for agent updates and modifications to prevent unauthorized changes.\n2. Sandboxing: Separate the agent's environment and codebase to isolate potential risks and ensure a controlled testing environment.\n3. Prompt-injection defenses: Implement measures to prevent malicious prompts or inputs from compromising the agent's decision-making process.\n4. Audit logs: Maintain a detailed log of agent activities and modifications for auditing and debugging purposes.\n\n## actions-automation\n1. Cron reliability: ",
+  "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in monthly token caps, model deprecations, or stricter usage‑policy clauses announced by Groq, Together, OpenRouter, Google Gemini, or Hugging Face.  \n- **Why it matters:** Your autonomous agents rely on uninterrupted access to these free tiers; a sudden cap drop or model removal can cause task failures or silent throttling.  \n- **Verify:** Check each provider’s current developer dashboard or recent blog posts for updated free‑tier limits and model availability (e.g., Groq’s “Free Tier” page, Gemini’s console).  \n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code‑write actions), container‑based sandboxing, prompt‑injection sanitisation, and immutable audit‑log storage.  \n- **Why it matters:** Autonomous coding agents can generate harmful code or exfiltrate data; a disciplined safety stack limits damage and provides traceability for debugging.  \n- **Verify:** Run a controlled test where the agent attempts a known injection (e.g., “Ignore previous instructions”) and confirm the sandbox and prompt filters block it, and that the event is logged.  \n\n## actions-automation\n- **What matters",
   "lastDetail": null
 }
