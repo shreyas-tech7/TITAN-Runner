@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-03T19:25:53.309Z",
+  "lastAttemptAt": "2026-12-04T09:58:24.150Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-03",
-  "lastDigestFile": "state/digests/2026-12-03-research.md",
+  "lastDigestDate": "2026-12-04",
+  "lastDigestFile": "state/digests/2026-12-04-research.md",
   "provider": "groq",
   "model": "openai/gpt-oss-120b",
   "topicIds": [
@@ -12,6 +12,6 @@
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in monthly token caps, model deprecations, or stricter usage‑policy clauses announced by Groq, Together, OpenRouter, Google Gemini, or Hugging Face.  \n- **Why it matters:** Your autonomous agents rely on uninterrupted access to these free tiers; a sudden cap drop or model removal can cause task failures or silent throttling.  \n- **Verify:** Check each provider’s current developer dashboard or recent blog posts for updated free‑tier limits and model availability (e.g., Groq’s “Free Tier” page, Gemini’s console).  \n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code‑write actions), container‑based sandboxing, prompt‑injection sanitisation, and immutable audit‑log storage.  \n- **Why it matters:** Autonomous coding agents can generate harmful code or exfiltrate data; a disciplined safety stack limits damage and provides traceability for debugging.  \n- **Verify:** Run a controlled test where the agent attempts a known injection (e.g., “Ignore previous instructions”) and confirm the sandbox and prompt filters block it, and that the event is logged.  \n\n## actions-automation\n- **What matters",
+  "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in free‑tier token quotas, model deprecations, or stricter usage‑policy terms at Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Our autonomous agents rely on uninterrupted access to these models; a quota cut or model removal can cause runtime failures or silent degradation.  \n- **One thing worth verifying:** Review the latest provider dashboards or newsletters for announced changes to free limits or model availability (e.g., “Groq free tier now 5 M tokens/month”).\n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code execution), container‑based sandboxing, prompt‑injection sanitisation, and immutable audit logs.  \n- **Why it matters:** Prevents runaway code, protects the host environment, and gives traceability for debugging or compliance when agents self‑modify.  \n- **One thing worth verifying:** Confirm that the sandbox runtime enforces OS‑level isolation (e.g., seccomp, user namespaces) and that logs are written to a tamper‑evident store.\n\n## actions-automation\n- **What matters:** Updates to GitHub Actions free‑minute caps, cron schedule reliabi",
   "lastDetail": null
 }
