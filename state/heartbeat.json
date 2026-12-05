@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "lastPulseAt": "2026-12-05T01:41:17.702Z",
+  "lastPulseAt": "2026-12-05T09:50:02.458Z",
   "lastPulseStatus": "ok",
-  "lastPulseDurationMs": 961,
+  "lastPulseDurationMs": 286,
   "lastPulseTasksClaimed": 0,
   "lastPulseTasksCompleted": 0,
   "lastPulseTasksFailed": 0,
   "lastPulseError": null,
   "consecutivePulseFailures": 0,
-  "totalPulses": 1816,
+  "totalPulses": 1817,
   "cadenceMinutes": 15,
-  "pulseId": "run-47462916630-1-f605d9",
+  "pulseId": "run-47506245571-1-27d31f",
   "budget": {
     "budgetMs": 420000,
-    "elapsedMs": 962,
-    "remainingMs": 419038,
+    "elapsedMs": 286,
+    "remainingMs": 419714,
     "draining": false
   },
   "modelCalls": 0
