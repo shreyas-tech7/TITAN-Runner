@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T18:56:39.378Z",
+  "updatedAt": "2026-12-05T01:41:17.693Z",
   "providers": {
     "groq": {
       "id": "groq",
       "configured": true,
       "status": "ok",
-      "lastCheckedAt": "2026-12-04T09:58:25.800Z",
-      "lastSuccessAt": "2026-12-04T09:58:25.800Z",
-      "latencyMs": 1648,
-      "p50LatencyMs": 1462,
-      "samples": 67,
+      "lastCheckedAt": "2026-12-05T01:41:17.689Z",
+      "lastSuccessAt": "2026-12-05T01:41:17.689Z",
+      "latencyMs": 626,
+      "p50LatencyMs": 1044,
+      "samples": 68,
       "errorRate": 0.001,
       "consecutiveFailures": 0,
       "cooldownUntil": null,

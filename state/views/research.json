@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T09:58:24.150Z",
-  "lastAttemptAt": "2026-12-04T09:58:24.150Z",
+  "updatedAt": "2026-12-05T01:41:17.059Z",
+  "lastAttemptAt": "2026-12-05T01:41:17.059Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-04",
-    "file": "state/digests/2026-12-04-research.md",
+    "date": "2026-12-05",
+    "file": "state/digests/2026-12-05-research.md",
     "provider": "groq",
-    "model": "openai/gpt-oss-120b",
+    "model": "allam-2-7b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in free‑tier token quotas, model deprecations, or stricter usage‑policy terms at Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Our autonomous agents rely on uninterrupted access to these models; a quota cut or model removal can cause runtime failures or silent degradation.  \n- **One thing worth verifying:** Review the latest provider dashboards or newsletters for announced changes to free limits or model availability (e.g., “Groq free tier now 5 M tokens/month”).\n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code execution), container‑based sandboxing, prompt‑injection sanitisation, and immutable audit logs.  \n- **Why it matters:** Prevents runaway code, protects the host environment, and gives traceability for debugging or compliance when agents self‑modify.  \n- **One thing worth verifying:** Confirm that the sandbox runtime enforces OS‑level isolation (e.g., seccomp, user namespaces) and that logs are written to a tamper‑evident store.\n\n## actions-automation\n- **What matters:** Updates to GitHub Actions free‑minute caps, cron schedule reliabi"
+    "preview": "## free-tier-llm-landscape\n\n1. Recent changes: Groq has increased LLM (Language Model) limits, Together has updated free tier plans, OpenRouter has introduced new free tier plans, Google Gemini has reduced free LLM usage, and Hugging Face has increased free LLM usage.\n2. Importance for the system: These changes can impact the performance and availability of our autonomous agents relying on free tier providers. It is crucial to stay updated on these updates to ensure the agents can continue running without exceeding usage limits.\n3. Verify: Review the updated plans and usage limits for each provider mentioned and ensure our agents are configured to utilize the most recent resources effectively.\n\n## agent-safety-practice\n\n1. Approval tiers: Implement a tiered approval system for agent updates and modifications to minimize risks.\n2. Sandboxing: Utilize sandbox environments for testing and development, isolating potential risks from the main agent environment.\n3. Prompt-injection defenses: Implement measures to prevent malicious or unintended prompt injection, such as input validation and secure coding practices.\n\n## actions-automation\n\n1. Cron reliability: Ensure scheduled GitHub Acti"
   }
 }
