@@ -85,4 +85,9 @@ regexes = [
   '''^ZmFrZS1wdWJsaWMta2V5$''',
   '''^sess_0123456789abcdef$''', # the fake session token of dashboard/test/session.test.ts
   '''^gsk_[a-x]{24}$''', # the fake key of test/pii.test.js, written as a class so the diff gate does not read it as a key
+  '''^ghp_(ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789(ab)?|abcdefghijklmnopqrstuvwxyz0123456789)$''', # alphabet fakes in test/*.test.js
 ]
+
+# Do not add an [allowlist] table next to [[allowlists]]. gitleaks 8.30 refuses to load a config
+# with both. A local gitleaks older than 8.25 ignores [[allowlists]] and reports the fake values
+# above. Use the version that CI pins (see .github/workflows/gitleaks.yml).

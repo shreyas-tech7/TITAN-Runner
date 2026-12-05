@@ -176,12 +176,45 @@ node bin/titan.js simulate --pulses 3     # scripted fake provider + fake GitHub
 node bin/titan.js explain issue-1 --state /tmp/titan-sim-…   # why a task is where it is
 node bin/titan.js doctor    # checkout, state files, schemas, keys
 node bin/titan.js bench     # the benchmark harness (bench/results/)
-npm test                    # 250+ tests, same zero-network guarantee
+npm test                    # root tests, same zero-network guarantee
 ```
 
 Copy `.env.example` to `.env` (or export the same variables) and unset
 `TITAN_DRY_RUN` to hit real providers with real keys. Every knob is in
 `docs/CONFIG.md`.
+
+## Status
+
+Active. The pulse, state maintenance, and host checks run every day on `main`.
+See `PROJECT_CONTEXT.md` for the current state and the next work.
+
+## Test
+
+Set `NODE_OPTIONS=--max-old-space-size=1536`. Run one suite at a time.
+
+```bash
+npm test                                   # root tests
+cd worker && npm ci && npm test            # Worker tests (Node 22.13 or newer)
+cd dashboard && npm ci && npx tsc --noEmit && npm test   # dashboard
+node scripts/check-all.mjs --fast          # the static CI gates
+```
+
+## Deploy
+
+A merge to `main` deploys the Worker (`worker-deploy.yml`) and the dashboard (`pages-deploy.yml`).
+Do not deploy by hand. `RUNBOOK.md` tells how to roll back.
+
+## Environment variables
+
+`.env.example` lists every name that the code reads. It holds names only.
+In Actions, the values are repository secrets or variables. The Worker values are Wrangler secrets.
+The main groups are the provider keys (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `HF_API_KEY`, and more), the Worker values (`TITAN_WORKER_URL`, `OPS_TOKEN`, `GITHUB_PAT`, `CONNECTOR_KEK`), and the runtime limits (`TITAN_*`).
+
+## Known issues
+
+- The CI workflow does not run on bot commits to `main`. It last ran on `main` on 2026-11-06.
+- The Pages deploy failed on 2026-11-30 at the personal data check of the built site. A local build of `main` passes.
+- `npm audit` reports a dev-only `ws` advisory under `wrangler`. The only fix is a downgrade.
 
 ## Repository layout
 
@@ -226,10 +259,10 @@ either. See docs/RUNTIME.md's "Always-on sub-agent cluster" section.
 
 ## What this is not
 
-Not a chat interface, not a place with a login, not always-on in the sense
-of holding a live connection open — see `docs/RUNTIME.md`'s "Real-time is
-gone" section for what static-dashboard polling actually gets you instead
-of the SSE-based live view a hosted server could offer.
+It is not a hosted chat product.
+It does not hold a live connection open. The dashboard polls the Worker.
+The dashboard sign-in is for the owner only.
+See the "Real-time is gone" section of `docs/RUNTIME.md` for the details.
 
 ## License
 

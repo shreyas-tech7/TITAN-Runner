@@ -81,7 +81,8 @@ test('RO: a browser request with an Origin header is refused, and a response car
 
 test('RO1: usage takes one record or an array, counts a repeat once, and answers accepted and duplicates', async (t) => {
   const { env } = setup(t);
-  const one = rec({ ts: '2026-10-11T10:00:00.000Z' });
+  // A fixed time one day back. A calendar date fails once it is older than the 40-day window.
+  const one = rec({ ts: iso(Math.floor((Date.now() - 86_400_000) / 1000) * 1000) });
   const a = await (await call(env, 'POST', '/ops/usage', one)).json();
   assert.deepEqual([a.accepted, a.duplicates], [1, 0]);
   const b = await (await call(env, 'POST', '/ops/usage', [one, rec({ provider: 'groq', model: 'llama-3.3-70b-versatile', ts: iso() })])).json();
