@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-05T01:41:17.693Z",
+  "updatedAt": "2026-12-06T00:37:20.948Z",
   "reserveFraction": 0.15,
   "providers": {
     "openrouter": {
@@ -29,14 +29,14 @@
     },
     "groq": {
       "minute": {
-        "start": "2026-12-05T01:41:00.000Z",
+        "start": "2026-12-06T00:37:00.000Z",
         "count": 1
       },
       "day": {
-        "start": "2026-12-05T00:00:00.000Z",
+        "start": "2026-12-06T00:00:00.000Z",
         "count": 1
       },
-      "tokens": 770,
+      "tokens": 782,
       "last429At": "2026-11-06T00:20:13.018Z"
     }
   }
