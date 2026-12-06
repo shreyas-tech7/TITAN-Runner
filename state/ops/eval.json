@@ -1,117 +1,185 @@
 {
   "contract": "1",
-  "generated_at": "2026-11-29T18:15:52.751Z",
+  "generated_at": "2026-12-06T18:15:17.600Z",
   "eval_version": "v1",
   "models": {
-    "gemini-2.5-flash": {
+    "gemma-4-26b-a4b-it": {
       "architecture": {
-        "score": 1,
+        "score": 0,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "code-generation": {
         "score": 0.5,
         "tasks_run": 2,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "debugging": {
         "score": 0.5,
         "tasks_run": 2,
-        "run_at": "2026-11-29T18:15:03.863Z",
-        "eval_version": "v1"
-      },
-      "documentation": {
-        "score": 1,
-        "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "refactoring": {
-        "score": 1,
+        "score": 0,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "testing": {
-        "score": 1,
+        "score": 0,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       }
     },
-    "openai/gpt-oss-20b": {
+    "openai/gpt-oss-120b": {
       "architecture": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "code-generation": {
-        "score": 0,
-        "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "score": 1,
+        "tasks_run": 2,
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "data-modeling": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "debugging": {
         "score": 1,
         "tasks_run": 2,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "devops": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "documentation": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "performance": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "refactoring": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "research": {
         "score": 1,
         "tasks_run": 2,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "security-review": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "testing": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       },
       "ui-implementation": {
         "score": 1,
         "tasks_run": 1,
-        "run_at": "2026-11-29T18:15:03.863Z",
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      }
+    },
+    "stealth/tinsel-alpha": {
+      "architecture": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "code-generation": {
+        "score": 0.5,
+        "tasks_run": 2,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "data-modeling": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "debugging": {
+        "score": 1,
+        "tasks_run": 2,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "devops": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "documentation": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "performance": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "refactoring": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "research": {
+        "score": 1,
+        "tasks_run": 2,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "security-review": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "testing": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
+        "eval_version": "v1"
+      },
+      "ui-implementation": {
+        "score": 1,
+        "tasks_run": 1,
+        "run_at": "2026-12-06T18:11:50.632Z",
         "eval_version": "v1"
       }
     }
