@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-06T00:37:19.582Z",
+  "lastAttemptAt": "2026-12-07T04:40:51.353Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-06",
-  "lastDigestFile": "state/digests/2026-12-06-research.md",
+  "lastDigestDate": "2026-12-07",
+  "lastDigestFile": "state/digests/2026-12-07-research.md",
   "provider": "groq",
-  "model": "qwen/qwen3.8-27b",
+  "model": "openai/gpt-oss-120b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "## free-tier-llm-landscape\n\n*   **What matters:** Free-tier providers frequently adjust rate limits, model availability, and data retention policies without long notice. Specific changes to Groq, Together, OpenRouter, Gemini, or Hugging Face quotas can silently reduce throughput or remove access to specific model versions.\n*   **Why it matters:** An agent system relying exclusively on free tiers has zero redundancy. A sudden limit reduction or model deprecation can halt operations entirely, causing task failures, timeouts, or data loss if the agent cannot switch providers or models dynamically.\n*   **One thing worth verifying:** Check the current \"Terms of Service\" and \"Rate Limit\" documentation for each provider to confirm whether free-tier usage is still permitted for commercial or autonomous agent workloads, as policies often shift to restrict non-interactive or high-volume API calls.\n\n## agent-safety-practice\n\n*   **What matters:** Best practices now emphasize strict separation of concerns: agents should operate in isolated sandboxes (containers/VMs) with minimal permissions. Approval tiers require human-in-the-loop confirmation for destructive actions (deleting files, pushing ",
+  "preview": "## free-tier-llm-landscape\n- **What matters:** Any reduction in monthly token caps, model de‑registrations, or new usage‑type restrictions on Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Your autonomous agents rely on uninterrupted access to these free tiers; a sudden limit cut or model removal can cause task failures or silent throttling.  \n- **One thing worth verifying:** Check the latest provider dashboards or newsletters for announced changes to free‑tier quotas or model availability (e.g., new “pay‑as‑you‑go” clauses).\n\n## agent-safety-practice\n- **What matters:** Layered approval (human‑in‑the‑loop for code‑gen), container‑based sandboxing, prompt‑injection sanitizers, and immutable audit‑log storage.  \n- **Why it matters:** Autonomous coding agents can produce harmful or insecure code; safeguards limit exposure, make regressions traceable, and comply with platform policies.  \n- **One thing worth verifying:** Run a controlled “adversarial prompt” test to confirm your injection defenses block malicious instruction injection.\n\n## actions-automation\n- **What matters:** Updated GitHub Actions free‑minute quotas, stricter cron schedule jitte",
   "lastDetail": null
 }
