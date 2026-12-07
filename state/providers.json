@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T16:24:04.659Z",
+  "updatedAt": "2026-12-07T20:00:13.012Z",
   "providers": {
     "groq": {
       "id": "groq",
@@ -15,14 +15,14 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "openai/gpt-oss-120b",
+      "model": "openai/gpt-oss-20b",
       "discoveredModels": [
-        "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
         "qwen/qwen3.8-27b",
+        "openai/gpt-oss-120b",
         "allam-2-7b"
       ],
-      "modelsDiscoveredAt": "2026-12-06T15:52:03.245Z",
+      "modelsDiscoveredAt": "2026-12-07T20:00:10.903Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -64,7 +64,6 @@
         "~recursive/flint-latest:free",
         "recursive/flint-v1.1:free",
         "scaledown/toolcall:free",
-        "baidu/ernie-5.5-flash-preview:free",
         "liquid/lfm-3-1.7b:free",
         "particle-ai/particle-1:free",
         "nvidia/nemotron-3.5-super-vl:free",
@@ -77,7 +76,7 @@
         "google/lyria-3-clip-preview",
         "openrouter/free"
       ],
-      "modelsDiscoveredAt": "2026-12-06T15:52:04.284Z",
+      "modelsDiscoveredAt": "2026-12-07T20:00:12.874Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -134,7 +133,7 @@
         "nano-banana-pro-preview",
         "lyria-3-pro-preview"
       ],
-      "modelsDiscoveredAt": "2026-12-06T15:52:04.444Z",
+      "modelsDiscoveredAt": "2026-12-07T20:00:13.011Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -173,7 +172,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public HTTP API for third-party integration.",
+      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
       "lastFailureClass": null
     },
     "opencode": {
