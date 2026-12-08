@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T17:03:31.975Z",
+  "updatedAt": "2026-12-08T18:54:26.976Z",
   "providers": {
     "groq": {
       "id": "groq",
@@ -15,14 +15,14 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "qwen/qwen3.8-27b",
+      "model": "allam-2-7b",
       "discoveredModels": [
-        "qwen/qwen3.8-27b",
-        "openai/gpt-oss-120b",
         "allam-2-7b",
-        "openai/gpt-oss-20b"
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-120b"
       ],
-      "modelsDiscoveredAt": "2026-12-07T20:25:16.138Z",
+      "modelsDiscoveredAt": "2026-12-08T18:54:26.308Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -58,9 +58,9 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "stealth/tinsel-alpha",
+      "model": "meta/muse-ember-1.1:free",
       "discoveredModels": [
-        "stealth/tinsel-alpha",
+        "meta/muse-ember-1.1:free",
         "~recursive/flint-latest:free",
         "recursive/flint-v1.1:free",
         "scaledown/toolcall:free",
@@ -76,7 +76,7 @@
         "google/lyria-3-clip-preview",
         "openrouter/free"
       ],
-      "modelsDiscoveredAt": "2026-12-07T20:25:16.759Z",
+      "modelsDiscoveredAt": "2026-12-08T18:54:26.844Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -105,6 +105,7 @@
         "gemini-3.1-flash-lite-preview",
         "gemini-3.1-flash-lite",
         "gemini-nano-banana-2.1",
+        "gemini-nano-banana-3",
         "gemini-3.5-flash",
         "gemini-3.5-flash-lite",
         "gemini-omni-flash-preview",
@@ -133,7 +134,7 @@
         "nano-banana-pro-preview",
         "lyria-3-pro-preview"
       ],
-      "modelsDiscoveredAt": "2026-12-07T20:25:18.139Z",
+      "modelsDiscoveredAt": "2026-12-08T18:54:26.975Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -172,7 +173,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public HTTP API for third-party integration.",
+      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
       "lastFailureClass": null
     },
     "opencode": {
