@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T16:24:04.663Z",
+  "updatedAt": "2026-12-08T05:20:59.807Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1385 ms; error rate 0%; model openai/gpt-oss-120b",
+      "explain": "groq: breaker closed (healthy); p50 1062 ms; error rate 0%; model qwen/qwen3.8-27b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 0,
+        "usedMinute": 1,
         "usedDay": 1,
         "dayLeft": 11999,
         "perDay": 12000
@@ -33,12 +33,12 @@
       }
     },
     "openrouter": {
-      "breaker": "half-open",
+      "breaker": "closed",
       "until": null,
-      "reason": "cooldown over after 2 failure(s); next call is a probe",
-      "explain": "openrouter: breaker half-open (cooldown over after 2 failure(s); next call is a probe); p50 5470 ms; error rate 67%; model stealth/tinsel-alpha",
-      "status": "rate_limited",
-      "consecutiveFailures": 2,
+      "reason": "healthy",
+      "explain": "openrouter: breaker closed (healthy); p50 3371 ms; error rate 47%; model stealth/tinsel-alpha",
+      "status": "ok",
+      "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
@@ -51,7 +51,7 @@
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "gemini: breaker closed (healthy); p50 591 ms; error rate 1%; model gemma-4-26b-a4b-it",
+      "explain": "gemini: breaker closed (healthy); p50 14224 ms; error rate 0%; model gemma-4-26b-a4b-it",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
