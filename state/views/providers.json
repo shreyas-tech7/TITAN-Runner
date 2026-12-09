@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T17:03:31.981Z",
+  "updatedAt": "2026-12-09T02:40:18.054Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1062 ms; error rate 0%; model qwen/qwen3.8-27b",
+      "explain": "groq: breaker closed (healthy); p50 919 ms; error rate 0%; model allam-2-7b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 0,
+        "usedMinute": 1,
         "usedDay": 1,
         "dayLeft": 11999,
         "perDay": 12000
@@ -36,7 +36,7 @@
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "openrouter: breaker closed (healthy); p50 3371 ms; error rate 47%; model stealth/tinsel-alpha",
+      "explain": "openrouter: breaker closed (healthy); p50 3371 ms; error rate 47%; model meta/muse-ember-1.1:free",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,

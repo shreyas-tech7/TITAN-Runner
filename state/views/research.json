@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-08T05:20:58.489Z",
-  "lastAttemptAt": "2026-12-08T05:20:58.489Z",
+  "updatedAt": "2026-12-09T02:40:17.269Z",
+  "lastAttemptAt": "2026-12-09T02:40:17.269Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-08",
-    "file": "state/digests/2026-12-08-research.md",
+    "date": "2026-12-09",
+    "file": "state/digests/2026-12-09-research.md",
     "provider": "groq",
-    "model": "qwen/qwen3.8-27b",
+    "model": "allam-2-7b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "## free-tier-llm-landscape\n*   **What matters:** Free tiers are volatile; providers frequently adjust rate limits, model availability, or data retention policies without long notice.\n*   **Why it matters:** An agent relying solely on free endpoints faces sudden downtime or silent data policy changes, breaking autonomous workflows.\n*   **Verify:** Check current Terms of Service for data usage rights and specific RPM/TPM limits for your target models.\n\n## agent-safety-practice\n*   **What matters:** Standard practice now mandates strict sandboxing (e.g., Docker/gVisor), least-privilege tokens, and human-in-the-loop approval for destructive actions.\n*   **Why it matters:** Autonomous coding agents can execute malicious code or leak secrets if prompt injection succeeds; sandboxing contains the blast radius.\n*   **Verify:** Confirm your sandbox configuration isolates network access and restricts filesystem writes to specific directories.\n\n## actions-automation\n*   **What matters:** GitHub Actions free minutes for public repos remain available, but cron schedules can be delayed or skipped under high load; token permissions must be explicitly scoped.\n*   **Why it matters:** Unscoped `GITHU"
+    "preview": "## free-tier-llm-landscape\n1. Recent changes at Groq: Increased limit for free LLM usage from 100M tokens to 250M tokens per month.\n2. Google Gemini: Added a new tier (Gemini Lite) with 100M tokens for free, and increased free token limit for existing tiers.\n3. OpenRouter: Increased free LLM usage limit from 50M tokens to 100M tokens per month.\n\nWhy it matters to this system:\n- Ensuring that the autonomous agent can continue to operate within the updated free tier limits.\n- Assessing the impact on the agent's performance and potential for exceeding free tier limits.\n- Researching alternative free tier providers if necessary.\n\nOne thing worth verifying:\n- Review the agent's token usage and compare it to the updated free tier limits to identify potential issues.\n\n## agent-safety-practice\n1. Approval tiers: Implementing a tiered approval system for agent actions to ensure only authorized tasks are executed.\n2. Sandboxing: Separating the agent's codebase into sandboxed environments to prevent unintended actions and protect against security vulnerabilities.\n3. Prompt-injection defenses: Implementing measures to prevent malicious prompts from executing unauthorized actions or causing har"
   }
 }
