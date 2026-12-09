@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T02:40:18.054Z",
+  "updatedAt": "2026-12-09T15:33:44.732Z",
   "window": {
-    "events": 136,
+    "events": 139,
     "from": "2026-11-26T05:21:17.444Z",
-    "to": "2026-12-09T02:40:18.052Z",
+    "to": "2026-12-09T15:33:44.395Z",
     "archived": {
       "days": 69,
       "events": 5202,
@@ -47,13 +47,13 @@
   },
   "cost": {
     "modelCalls": 0,
-    "upstreamCalls": 13,
+    "upstreamCalls": 14,
     "tokens": 0,
     "callsPerCompletedTask": null,
     "callsPerPulse": 0
   },
   "pulses": {
-    "count": 31,
+    "count": 32,
     "p50Ms": 469,
     "p95Ms": 1932,
     "maxMs": 2029
