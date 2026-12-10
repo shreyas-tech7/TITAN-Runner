@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T15:33:44.733Z",
+  "updatedAt": "2026-12-10T05:58:01.057Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 919 ms; error rate 0%; model allam-2-7b",
+      "explain": "groq: breaker closed (healthy); p50 788 ms; error rate 0%; model allam-2-7b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 0,
+        "usedMinute": 1,
         "usedDay": 1,
         "dayLeft": 11999,
         "perDay": 12000
