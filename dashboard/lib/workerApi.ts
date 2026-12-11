@@ -11,17 +11,24 @@
  * catchable message rather than a raw fetch error against an empty URL.
  */
 
+import { PROVIDER_CATALOG } from "./providers";
+import { handleDemoWorkerCall, isDemoMode } from "./demoFixtures";
+
 const WORKER_URL = (process.env.NEXT_PUBLIC_TITAN_WORKER_URL || "").trim();
 
 export function isWorkerConfigured(): boolean {
-  return WORKER_URL.length > 0;
+  return WORKER_URL.length > 0 || isDemoMode();
 }
 
-/** The five adapters this repo already has — must match
- * `src/providers/registry.js`'s `FAILOVER_ORDER` and the Worker's own
- * `KNOWN_PROVIDERS` exactly. */
-export const KNOWN_PROVIDERS = ["groq", "together", "openrouter", "gemini", "huggingface"] as const;
-export type KnownProvider = (typeof KNOWN_PROVIDERS)[number];
+/** The public address of the Worker, without a trailing slash. It is empty when no Worker is set. It is not a secret. */
+export function workerUrl(): string {
+  return WORKER_URL.replace(/\/$/, "");
+}
+
+/** The providers that can run a sub-agent task by name: the direct adapters and the custom slots. The list comes from
+ * the provider catalog (`config/providers.catalog.json`), the one source of truth. */
+export const KNOWN_PROVIDERS: string[] = PROVIDER_CATALOG.filter((p) => p.failover !== null).map((p) => p.id);
+export type KnownProvider = string;
 
 export type SubagentStatus = "queued" | "dispatched" | "running" | "done" | "failed";
 
@@ -33,6 +40,8 @@ export interface SubagentRow {
   source: "github-issue" | "dashboard" | "meta-agent";
   provider: string | null;
   queued_at: string;
+  dispatched_at?: string | null;
+  retry_count?: number;
   started_at: string | null;
   finished_at: string | null;
   result_summary: string | null;
@@ -118,7 +127,10 @@ export class WorkerApiError extends Error {
   }
 }
 
-async function callWorker(path: string, token: string, init: RequestInit = {}): Promise<Response> {
+export async function callWorker(path: string, token: string, init: RequestInit = {}): Promise<Response> {
+  if (isDemoMode() || token === "demo-token") {
+    return handleDemoWorkerCall(path, init);
+  }
   if (!WORKER_URL) {
     throw new WorkerApiError("The titan-runner-brain Worker isn't configured yet (NEXT_PUBLIC_TITAN_WORKER_URL is empty) — see docs/RUNTIME.md.");
   }
@@ -136,17 +148,29 @@ async function callWorker(path: string, token: string, init: RequestInit = {}): 
   return res;
 }
 
-async function readErrorMessage(res: Response, fallback: string): Promise<string> {
+export async function readErrorMessage(res: Response, fallback: string): Promise<string> {
+  // The Worker puts a short reason in `message` and a code in `error`. It also sends a request id (Wave 12, R5), so a person
+  // can quote it. The id appears at the end of every error text.
+  const header = res.headers.get("X-Request-Id");
   try {
-    const body = (await res.json()) as { error?: string };
-    return body?.error || fallback;
+    const body = (await res.json()) as { error?: string; message?: string; requestId?: string };
+    const text = body?.message || body?.error || fallback;
+    const id = header || body?.requestId;
+    return id && !text.includes(id) ? `${text} (request id ${id})` : text;
   } catch {
-    return fallback;
+    return header ? `${fallback} (request id ${header})` : fallback;
   }
 }
 
 export async function fetchStatus(token: string): Promise<StatusResponse> {
   const res = await callWorker("/status", token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+/** POST /tasks/:id/retry: a failed or stuck task goes back to queued (Wave 12, K9). */
+export async function retryTask(token: string, id: string): Promise<{ ok: true; id: string }> {
+  const res = await callWorker(`/tasks/${encodeURIComponent(id)}/retry`, token, { method: "POST", body: "{}" });
   if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
   return res.json();
 }
@@ -275,3 +299,213 @@ export async function provisionVm(token: string, brief: string): Promise<{ ok: t
   if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
   return res.json();
 }
+
+// ---------------------------------------------------------------------
+// Wave 12 Release 3 — Instant Chat (A1), Schedules (A2), Daily Brief (A3),
+// Pulse Approvals (A4/T4), Activity Timeline (A5), and MCP OAuth 2.1 (M5)
+// ---------------------------------------------------------------------
+
+export interface ChatProviderOption {
+  id: string;
+  label: string;
+  defaultModel: string;
+  models: string[];
+}
+
+export interface ChatThreadSummary {
+  id: string;
+  title: string;
+  provider: string | null;
+  model: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChatMessageRow {
+  id: number;
+  role: "user" | "assistant" | "system";
+  content: string;
+  provider: string | null;
+  model: string | null;
+  tokens_in: number | null;
+  tokens_out: number | null;
+  ms: number | null;
+  at: string;
+}
+
+export async function fetchChatThreads(token: string): Promise<{
+  ready: boolean;
+  providers: ChatProviderOption[];
+  threads: ChatThreadSummary[];
+}> {
+  const res = await callWorker("/chat/threads", token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function fetchChatThread(
+  token: string,
+  threadId: string,
+): Promise<{ thread: ChatThreadSummary; messages: ChatMessageRow[] }> {
+  const res = await callWorker(`/chat/threads/${encodeURIComponent(threadId)}`, token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function deleteChatThread(token: string, threadId: string): Promise<{ ok: true }> {
+  const res = await callWorker(`/chat/threads/${encodeURIComponent(threadId)}`, token, { method: "DELETE" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function clearChatHistory(token: string): Promise<{ ok: true }> {
+  const res = await callWorker("/chat/threads", token, { method: "DELETE" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function saveChatProviderOrder(token: string, order: string[]): Promise<{ ok: true; order: string[] }> {
+  const res = await callWorker("/chat/order", token, { method: "POST", body: JSON.stringify({ order }) });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export interface ScheduleRecord {
+  id: string;
+  label: string;
+  cron: string;
+  tz: string;
+  kind: "task" | "brief";
+  taskType: string;
+  brief: string;
+  enabled: boolean;
+  builtIn: boolean;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  nextRuns: string[];
+  lastStatus: string | null;
+  lastError: string | null;
+}
+
+export async function fetchSchedules(token: string): Promise<{ schedules: ScheduleRecord[] }> {
+  const res = await callWorker("/schedules", token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function createSchedule(
+  token: string,
+  body: { label: string; cron: string; tz: string; brief: string; taskType?: string },
+): Promise<{ schedule: ScheduleRecord }> {
+  const res = await callWorker("/schedules", token, { method: "POST", body: JSON.stringify(body) });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function toggleSchedule(
+  token: string,
+  id: string,
+  enabled?: boolean,
+): Promise<{ schedule: ScheduleRecord }> {
+  const res = await callWorker(`/schedules/${encodeURIComponent(id)}/toggle`, token, {
+    method: "POST",
+    body: JSON.stringify(typeof enabled === "boolean" ? { enabled } : {}),
+  });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function runScheduleNow(token: string, id: string): Promise<{ ok: true; taskId?: string }> {
+  const res = await callWorker(`/schedules/${encodeURIComponent(id)}/run`, token, { method: "POST", body: "{}" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function deleteSchedule(token: string, id: string): Promise<{ ok: true }> {
+  const res = await callWorker(`/schedules/${encodeURIComponent(id)}`, token, { method: "DELETE" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export interface DailyBriefRecord {
+  date: string;
+  generatedAt: string;
+  weather: string | null;
+  calendar: string[];
+  tasks: { done: number; failed: number; running: number };
+  pendingApprovals: number;
+  keysNeedingCare: string[];
+  researchDigest: string | null;
+  healthOk: boolean;
+  aiSummary: string | null;
+  text: string;
+}
+
+export async function fetchDailyBrief(token: string): Promise<{ brief: DailyBriefRecord | null }> {
+  const res = await callWorker("/brief", token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function generateDailyBriefNow(
+  token: string,
+  send = false,
+): Promise<{ brief: DailyBriefRecord }> {
+  const res = await callWorker("/brief/generate", token, { method: "POST", body: JSON.stringify({ send }) });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function decidePulseApproval(
+  token: string,
+  issueNumber: number,
+  key: string,
+  decision: "approve" | "deny",
+): Promise<{ ok: true; issueNumber: number; key: string; decision: string; command: string }> {
+  const res = await callWorker("/approvals/pulse", token, {
+    method: "POST",
+    body: JSON.stringify({ issueNumber, key, decision }),
+  });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export interface ActivityItem {
+  id: string;
+  kind: "task" | "key" | "connector" | "approval" | "schedule" | "deploy" | "event";
+  at: string;
+  title: string;
+  detail: string | null;
+  status: string;
+}
+
+export async function fetchActivity(token: string, kind = "", limit = 50): Promise<{ items: ActivityItem[] }> {
+  const params = new URLSearchParams({ limit: String(limit) });
+  if (kind) params.set("kind", kind);
+  const res = await callWorker(`/activity?${params.toString()}`, token, { method: "GET" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function cancelTask(token: string, id: string): Promise<{ ok: true; id: string; cancelled: boolean }> {
+  const res = await callWorker(`/tasks/${encodeURIComponent(id)}/cancel`, token, { method: "POST", body: "{}" });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+
+export async function approveMcpOauth(
+  token: string,
+  body: {
+    client_id: string;
+    redirect_uri: string;
+    code_challenge: string;
+    code_challenge_method: string;
+    state?: string;
+    scopes: string[];
+  },
+): Promise<{ ok: true; code: string; redirectTo: string }> {
+  const res = await callWorker("/oauth/mcp/authorize", token, { method: "POST", body: JSON.stringify(body) });
+  if (!res.ok) throw new WorkerApiError(await readErrorMessage(res, `Worker responded ${res.status}`), res.status);
+  return res.json();
+}
+

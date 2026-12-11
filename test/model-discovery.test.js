@@ -37,6 +37,19 @@ test('discoverGroqModels filters inactive and non-chat models, keeps the preferr
   assert.deepEqual(ids, ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant']);
 });
 
+test('discoverGroqModels leaves out the text to speech models, so a chat model comes first (found live by the canary)', async (t) => {
+  // The ids and their order are the ones that Groq listed on 2026-10-11. The first one used to win,
+  // and Groq answered 400 "requires terms acceptance" to every chat call.
+  t.mock.method(globalThis, 'fetch', async () =>
+    jsonResponse({
+      data: ['canopylabs/orpheus-v1-english', 'canopylabs/orpheus-arabic-saudi', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'allam-2-7b', 'playai-tts', 'whisper-large-v3-turbo']
+        .map((id) => ({ id, active: true })),
+    }),
+  );
+  const ids = await discoverGroqModels({ apiKey: 'k', baseUrl: 'https://api.groq.com/openai/v1' });
+  assert.deepEqual(ids, ['qwen/qwen3.8-27b', 'openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'allam-2-7b']);
+});
+
 test('discoverTogetherModels prefers -Free-suffixed / zero-priced entries over the full catalog', async (t) => {
   t.mock.method(globalThis, 'fetch', async () =>
     jsonResponse([
@@ -91,4 +104,18 @@ test('a network failure (fetch throws) is swallowed into an empty candidate list
   });
   const ids = await discoverGroqModels({ apiKey: 'k', baseUrl: 'https://api.groq.com/openai/v1' });
   assert.deepEqual(ids, []);
+});
+
+test('resolveModel ignores a stored model that is not a chat model, so a bad choice of the past cannot stick', async () => {
+  const { resolveModel } = await import('../src/config.js');
+  const { isChatModelId } = await import('../src/providers/nonChat.js');
+  // The stored model of Groq on 2026-10-12. Groq answered 400 to every chat call on it.
+  assert.equal(resolveModel('groq', 'canopylabs/orpheus-v1-english'), resolveModel('groq', null), 'falls back to the default');
+  assert.equal(resolveModel('groq', 'playai-tts'), resolveModel('groq', undefined));
+  assert.equal(resolveModel('groq', 'qwen/qwen3.8-27b'), 'qwen/qwen3.8-27b', 'a chat model is kept');
+  assert.equal(resolveModel('gemini', 'gemini-2.5-flash'), 'gemini-2.5-flash');
+  assert.equal(isChatModelId('whisper-large-v3'), false);
+  assert.equal(isChatModelId('llama-3.3-70b-versatile'), true);
+  assert.equal(isChatModelId(''), false);
+  assert.equal(isChatModelId(null), false);
 });

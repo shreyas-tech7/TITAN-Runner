@@ -9,6 +9,8 @@
  * reports not_configured) or an orchestration tuning knob.
  */
 
+import { isChatModelId } from './providers/nonChat.js';
+
 function credential(raw) {
   if (typeof raw !== 'string') return '';
   const value = raw.trim();
@@ -43,12 +45,12 @@ export const config = Object.freeze({
 
   // Who may hand Runner work and steer it (see src/security/authorization.js
   // and docs/runner-upgrade/THREAT_MODEL.md). The repository owner is always
-  // trusted; TITAN_TASK_AUTHORS adds explicit logins; TITAN_TRUST_COLLABORATORS=0
-  // makes the allowlist the only source of truth (GitHub's OWNER/MEMBER/
-  // COLLABORATOR association is trusted by default).
+  // trusted; TITAN_TASK_AUTHORS adds explicit logins. GitHub's OWNER/MEMBER/
+  // COLLABORATOR association is NOT trusted unless TITAN_TRUST_COLLABORATORS=1
+  // (owner only by default, RT2).
   authorization: {
     taskAuthors: loginList(process.env.TITAN_TASK_AUTHORS),
-    trustCollaborators: process.env.TITAN_TRUST_COLLABORATORS !== '0',
+    trustCollaborators: process.env.TITAN_TRUST_COLLABORATORS === '1',
   },
 
   groq: {
@@ -83,6 +85,8 @@ export const config = Object.freeze({
   opencode: {
     apiKey: credential(process.env.OPENCODE_API_KEY),
     baseUrl: (process.env.OPENCODE_BASE_URL?.trim() || 'https://opencode.ai/zen').replace(/\/+$/, ''),
+    // Optional. Empty means the agent picks the first free model it finds (Wave 12, K6).
+    model: process.env.OPENCODE_MODEL?.trim() || '',
   },
   // OmniRoute (task brief phase 1): an optional self-hosted gateway,
   // OFF by default — empty baseUrl means "not configured", the same
@@ -95,6 +99,16 @@ export const config = Object.freeze({
     apiKey: credential(process.env.OMNIROUTE_API_KEY),
     model: process.env.OMNIROUTE_MODEL?.trim() || 'auto',
   },
+
+  // Three slots for any OpenAI compatible provider (Wave 12, K6). A slot is used only when it has a key, a
+  // model, and a base URL that uses https and a public host. See src/providers/openaiCompat.js.
+  custom: [1, 2, 3].map((n) => ({
+    id: `custom_${n}`,
+    label: process.env[`CUSTOM_${n}_LABEL`]?.trim() || `Custom ${n}`,
+    baseUrl: (process.env[`CUSTOM_${n}_BASE_URL`]?.trim() || '').replace(/\/+$/, ''),
+    apiKey: credential(process.env[`CUSTOM_${n}_API_KEY`]),
+    model: process.env[`CUSTOM_${n}_MODEL`]?.trim() || '',
+  })),
 
   orchestrator: {
     maxTasksPerPulse: positiveInt(process.env.TITAN_MAX_TASKS_PER_PULSE, 3),
@@ -113,6 +127,8 @@ export const config = Object.freeze({
 
   retention: {
     maxRunFiles: positiveInt(process.env.TITAN_MAX_RUN_FILES, 60),
+    // Run records older than this many days, beyond the newest maxRunFiles, move into the monthly archive (RT7).
+    keepRunDays: positiveInt(process.env.TITAN_RUNS_KEEP_DAYS, 14),
     maxReviewLines: positiveInt(process.env.TITAN_MAX_REVIEW_LINES, 5000),
   },
 });
@@ -135,8 +151,10 @@ export function isProviderConfigured(id) {
       return config.opencode.apiKey.length > 0;
     case 'omniroute':
       return config.omniroute.baseUrl.length > 0;
-    default:
-      return false;
+    default: {
+      const slot = config.custom.find((c) => c.id === id);
+      return Boolean(slot && slot.apiKey && slot.baseUrl && slot.model);
+    }
   }
 }
 
@@ -150,7 +168,9 @@ export function isProviderConfigured(id) {
  * @type {Record<string, string>}
  */
 export const DEFAULT_MODELS = Object.freeze({
-  groq: 'llama-3.3-70b-versatile',
+  // Groq retired the llama models of this default. The list that Groq returned on 2026-10-11 held qwen/qwen3.8-27b,
+  // openai/gpt-oss-20b, openai/gpt-oss-120b, and allam-2-7b as chat models. The canary of 2026-10-12 got a 404 for the old default.
+  groq: 'openai/gpt-oss-20b',
   together: 'meta-llama/Llama-3.3-70B-Instruct-Turbo-Free',
   openrouter: 'openai/gpt-oss-20b:free',
   gemini: 'gemini-2.5-flash',
@@ -168,7 +188,8 @@ export const DEFAULT_MODELS = Object.freeze({
 export function resolveModel(id, cachedModel) {
   const pinned = config[id]?.model;
   if (pinned) return pinned;
-  if (cachedModel) return cachedModel;
+  // A cached model that is not a chat model (a speech model that discovery once chose) is never used.
+  if (cachedModel && isChatModelId(cachedModel)) return cachedModel;
   return DEFAULT_MODELS[id] ?? '';
 }
 

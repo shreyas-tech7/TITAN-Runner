@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-02T00:06:01.702Z",
+  "updatedAt": "2026-12-10T22:25:19.271Z",
   "providers": {
     "groq": {
-      "breaker": "disabled",
+      "breaker": "closed",
       "until": null,
-      "reason": "no API key configured",
-      "explain": "groq: breaker disabled (no API key configured)",
-      "status": "not_configured",
+      "reason": "healthy",
+      "explain": "groq: breaker closed (healthy); p50 788 ms; error rate 0%; model allam-2-7b",
+      "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
-        "usedDay": 0,
-        "dayLeft": 12000,
+        "usedDay": 1,
+        "dayLeft": 11999,
         "perDay": 12000
       }
     },
@@ -33,12 +33,12 @@
       }
     },
     "openrouter": {
-      "breaker": "open",
-      "until": "2026-10-02T01:06:01.223Z",
-      "reason": "error — cooling down after 9 consecutive failure(s)",
-      "explain": "openrouter: breaker open (error — cooling down after 9 consecutive failure(s)); error rate 96%; model stealth/space-bunny-alpha",
-      "status": "error",
-      "consecutiveFailures": 9,
+      "breaker": "closed",
+      "until": null,
+      "reason": "healthy",
+      "explain": "openrouter: breaker closed (healthy); p50 3371 ms; error rate 47%; model meta/muse-ember-1.1:free",
+      "status": "ok",
+      "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
@@ -48,17 +48,17 @@
       }
     },
     "gemini": {
-      "breaker": "open",
-      "until": "2026-10-02T00:11:01.694Z",
-      "reason": "error — cooling down after 1 consecutive failure(s)",
-      "explain": "gemini: breaker open (error — cooling down after 1 consecutive failure(s)); p50 5804 ms; error rate 37%; model gemini-2.5-flash",
-      "status": "error",
-      "consecutiveFailures": 1,
+      "breaker": "closed",
+      "until": null,
+      "reason": "healthy",
+      "explain": "gemini: breaker closed (healthy); p50 14224 ms; error rate 0%; model gemma-4-26b-a4b-it",
+      "status": "ok",
+      "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 1,
-        "usedDay": 1,
-        "dayLeft": 1199,
+        "usedMinute": 0,
+        "usedDay": 0,
+        "dayLeft": 1200,
         "perDay": 1200
       }
     },

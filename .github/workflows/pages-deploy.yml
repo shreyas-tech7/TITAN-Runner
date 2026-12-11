@@ -24,10 +24,9 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch: {}
 
+# Least privilege (RT2): nothing by default. Each job lists what it needs.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -37,6 +36,9 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write # actions/configure-pages reads and prepares the Pages site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -71,7 +73,12 @@ jobs:
           # shows a clear "not connected" state until then. See
           # docs/GODS-EYE-VIEW.md.
           NEXT_PUBLIC_GEV_URL: ${{ vars.GEV_URL }}
+          # The commit that this build comes from. The footer compares it with the commit of the Worker (Wave 12, H4).
+          NEXT_PUBLIC_COMMIT: ${{ github.sha }}
         run: npm run build
+
+      - name: Public repository check of the built site (no personal data may reach Pages)
+        run: node scripts/check-public-pii.mjs --dir dashboard/out
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
@@ -82,6 +89,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      pages: write # publish the site
+      id-token: write # GitHub Pages needs an OIDC token to verify the deploy. No other workflow may ask for one.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -15,3 +15,20 @@ state/quarantine/
 
 # Per-task tool workspaces (scratch writes by the workspace_write tool; the synthesizer's output is the deliverable)
 state/workspaces/
+
+# Local test values for the Worker (Wave 12, 7.1). Never commit them.
+.dev.vars
+worker/.dev.vars
+worker/.wrangler/
+.wrangler/
+
+# December 2026 cleanup: standard ignores
+.env.*
+!.env.example
+**/.claude/settings.local.json
+settings.local.json
+*.pem
+*.key
+__pycache__/
+.venv/
+coverage/

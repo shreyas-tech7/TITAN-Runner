@@ -1,5 +1,7 @@
 # TITAN-Runner
 
+![TITAN Pulse Status](https://titan-runner-brain.titan-runner.workers.dev/badge/pulse)
+
 A free, zero-maintenance GitHub Actions "pulse" runner for a multi-agent
 orchestrator. No server, no credit card, nothing to keep running on your own
 machine — a scheduled workflow wakes up every 15 minutes, checks a task
@@ -14,6 +16,55 @@ that costs you.
 
 Live dashboard: `https://<owner>.github.io/TITAN-Runner/` (once GitHub
 Pages is enabled — see docs/RUNTIME.md).
+
+Try the read-only demo with sample data at `https://shreyas-tech7.github.io/TITAN-Runner/?demo=1`.
+
+## Architecture diagram
+
+```mermaid
+flowchart LR
+  subgraph Browser["Browser (GitHub Pages)"]
+    UI["Static Next.js Dashboard\n(/, /chat, /connectors, /keys, /health, /how-it-works)"]
+  end
+  subgraph Edge["Cloudflare Worker + D1 (titan-runner-brain)"]
+    API["Route Table & Lockout"]
+    Vault["AES-256-GCM Vault (CONNECTOR_KEK)"]
+    Broker["15-Connector Broker & Approvals"]
+    MCP["Dual-Era MCP Server + OAuth 2.1 PKCE"]
+    Chat["Instant Chat SSE + Failover"]
+    Cron["1-min Tick (Tasks, Schedules, Keeper)"]
+  end
+  subgraph Runner["GitHub Actions Compute"]
+    Pulse["titan-pulse.yml (15m)"]
+    Sub["spawn-subagent.yml"]
+    Proof["provider-selftest.yml"]
+  end
+  UI -->|"X-Titan-Auth"| API
+  API --> Vault
+  API --> Broker
+  API --> MCP
+  API --> Chat
+  Cron -->|"repository_dispatch"| Pulse
+  Cron -->|"workflow_dispatch"| Sub
+  API -->|"crypto_box_seal + dispatch"| Proof
+  Pulse -->|"X-Titan-Callback"| API
+  Sub -->|"X-Titan-Callback"| API
+  Proof -->|"X-Titan-Callback"| API
+```
+
+## Wave 12 guides
+
+- [Keys guide](docs/KEYS.md) shows how to add a free provider key and prove it in a runner.
+- [Connectors guide](docs/CONNECTORS.md) covers the 15 built-in connectors, the vault, and the personal data wall.
+- [MCP guide](docs/MCP.md) covers Claude Code Bearer setup and Claude app OAuth 2.1 with PKCE.
+- [Health Center guide](docs/HEALTH.md) covers the setup checklist, callback tokens, and the pulse keeper.
+
+## Daily assistant guides
+
+- [Assistant home screen](docs/HUD.md) describes the AI core, the Systems Deck, and the system pill.
+- [Ops services](docs/OPS.md) covers the usage ledger and free quota meter, the nightly provider canary, the weekly golden task eval, the post-mortems, the host status and alerts, the doorbell, and the Ops page of the dashboard.
+- [Shared contract](docs/CONTRACT.md) is the contract with TITAN. Both sides build to it.
+- [Security](docs/SECURITY.md) covers secret scanning, workflow and Issue hardening, the Reviewer Gate for every GitHub write, Worker sessions, the VM fleet, and state hygiene.
 
 ## How it works, in one paragraph
 
@@ -86,6 +137,12 @@ re-discovers each provider's live model catalog.
   own scratch workspace, and fetch only https hosts on the operator's
   `TITAN_EGRESS_ALLOWLIST` (empty by default = nothing), resolved to public
   addresses only, with no redirects. It cannot run a shell.
+- **Tokens pasted into the dashboard stay in the tab.** The admin token and
+  the GitHub token go to `sessionStorage` unless you tick "Remember on this
+  device", and a provider key goes straight to the Worker, which seals it
+  into a GitHub secret and never sends it back. The page carries a Content
+  Security Policy that limits where it can send data. See
+  `docs/SECURITY-WAVE11.md` for the review, the fixes, and what stays open.
 
 ## Give it a task
 
@@ -119,12 +176,45 @@ node bin/titan.js simulate --pulses 3     # scripted fake provider + fake GitHub
 node bin/titan.js explain issue-1 --state /tmp/titan-sim-…   # why a task is where it is
 node bin/titan.js doctor    # checkout, state files, schemas, keys
 node bin/titan.js bench     # the benchmark harness (bench/results/)
-npm test                    # 250+ tests, same zero-network guarantee
+npm test                    # root tests, same zero-network guarantee
 ```
 
 Copy `.env.example` to `.env` (or export the same variables) and unset
 `TITAN_DRY_RUN` to hit real providers with real keys. Every knob is in
 `docs/CONFIG.md`.
+
+## Status
+
+Active. The pulse, state maintenance, and host checks run every day on `main`.
+See `PROJECT_CONTEXT.md` for the current state and the next work.
+
+## Test
+
+Set `NODE_OPTIONS=--max-old-space-size=1536`. Run one suite at a time.
+
+```bash
+npm test                                   # root tests
+cd worker && npm ci && npm test            # Worker tests (Node 22.13 or newer)
+cd dashboard && npm ci && npx tsc --noEmit && npm test   # dashboard
+node scripts/check-all.mjs --fast          # the static CI gates
+```
+
+## Deploy
+
+A merge to `main` deploys the Worker (`worker-deploy.yml`) and the dashboard (`pages-deploy.yml`).
+Do not deploy by hand. `RUNBOOK.md` tells how to roll back.
+
+## Environment variables
+
+`.env.example` lists every name that the code reads. It holds names only.
+In Actions, the values are repository secrets or variables. The Worker values are Wrangler secrets.
+The main groups are the provider keys (`GROQ_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `HF_API_KEY`, and more), the Worker values (`TITAN_WORKER_URL`, `OPS_TOKEN`, `GITHUB_PAT`, `CONNECTOR_KEK`), and the runtime limits (`TITAN_*`).
+
+## Known issues
+
+- The CI workflow does not run on bot commits to `main`. It last ran on `main` on 2026-11-06.
+- The Pages deploy failed on 2026-11-30 at the personal data check of the built site. A local build of `main` passes.
+- `npm audit` reports a dev-only `ws` advisory under `wrangler`. The only fix is a downgrade.
 
 ## Repository layout
 
@@ -143,17 +233,19 @@ src/security/     intake authorization
 src/fakes/        scripted fake provider and fake GitHub (simulation, harness, tests)
 src/orchestrator/ decomposer, scheduler, router, synthesizer, capability registry, Hermes cluster client
 src/providers/    the five free-tier adapters, registry failover, health/breakers
+src/ops/          the shared ops services: quota and routing rules, canary, golden task eval, post-mortems, host probe, doorbell
 src/reviewer/     the Reviewer Gate
 bin/titan.js      the operator CLI
 bench/            the benchmark harness, scenarios, results (before/after)
-config/           safety-rules.yml, research-topics.yml (read by the pulse)
+config/           safety-rules.yml, research-topics.yml (read by the pulse), quotas.json (free limits with their source and date)
 schemas/          the data contract (exported from src/state/schema.js)
 state/            the database (see docs/DATA_CONTRACT.md)
 dashboard/        static Next.js export published to GitHub Pages
 scripts/          CI gates (denylist, secret scans, workflow lint, schema check), rollup, dead-man
 worker/           the Cloudflare Worker sub-agent coordinator + Railway VM-fleet routes
 test/             unit, integration, crash, concurrency, security, contract tests (node:test)
-.github/          workflows: pulse, control, CI, Pages deploy, keep-alive, dead-man, self-test, spawn-subagent, worker-deploy, vm-agent
+.github/          workflows: pulse, control, CI, gitleaks, state maintenance, Pages deploy, keep-alive, dead-man, self-test, spawn-subagent,
+                  worker-deploy, vm-agent, and the ops workflows (canary, eval, host status, doorbell)
 docs/             RUNTIME.md (how it works), RUNBOOK.md (when it breaks), CONFIG.md (every knob),
                   DATA_CONTRACT.md (every file), ZAPIER_MAKE.md (wiring Zapier/Make to the issue queue),
                   runner-upgrade/ (the upgrade's own record)
@@ -167,10 +259,10 @@ either. See docs/RUNTIME.md's "Always-on sub-agent cluster" section.
 
 ## What this is not
 
-Not a chat interface, not a place with a login, not always-on in the sense
-of holding a live connection open — see `docs/RUNTIME.md`'s "Real-time is
-gone" section for what static-dashboard polling actually gets you instead
-of the SSE-based live view a hosted server could offer.
+It is not a hosted chat product.
+It does not hold a live connection open. The dashboard polls the Worker.
+The dashboard sign-in is for the owner only.
+See the "Real-time is gone" section of `docs/RUNTIME.md` for the details.
 
 ## License
 

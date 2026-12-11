@@ -4,7 +4,7 @@
  * Wires the two new sub-agent-cluster panels to a single `GET /status`
  * poll (build brief, section 5) and re-locks the dashboard immediately if
  * the Worker ever rejects the token mid-session (rotated/revoked by
- * Shreyas) rather than spinning on 401s forever.
+ * the operator) rather than spinning on 401s forever.
  *
  * The poll itself now lives one level up, in `app/page.tsx` — the
  * command-center redesign's Running Tasks and Agents panels need the same
@@ -16,11 +16,12 @@ import { useEffect } from "react";
 import type { WorkerStatusResult } from "@/lib/useWorkerStatus";
 import { isWorkerConfigured } from "@/lib/workerApi";
 import SubagentsSection from "./SubagentsSection";
-import ProviderKeysPanel from "./ProviderKeysPanel";
+import KeysSummaryCard from "./KeysSummaryCard";
 import OmniRouteStatusPanel from "./OmniRouteStatusPanel";
 import OsintPanel from "./OsintPanel";
 import SystemMemoryPanel from "./SystemMemoryPanel";
 import VmFleetPanel from "./VmFleetPanel";
+import { Panel } from "./kit";
 
 export default function ClusterPanels({
   token,
@@ -37,37 +38,27 @@ export default function ClusterPanels({
 
   if (!isWorkerConfigured()) {
     return (
-      <section className="section">
-        <div className="section-head">
-          <span className="label">Sub-agent cluster</span>
-        </div>
-        <div className="empty">
-          The titan-runner-brain Worker isn&apos;t deployed/configured on this build yet
-          (<span className="mono">NEXT_PUBLIC_TITAN_WORKER_URL</span> is empty) — see docs/RUNTIME.md.
-        </div>
-      </section>
+      <Panel title="Sub-agent cluster" eyebrow="Agents" tone="plasma">
+        <p className="e-dim">
+          The titan-runner-brain Worker isn&apos;t deployed or configured on this build yet (<span className="e-num">NEXT_PUBLIC_TITAN_WORKER_URL</span> is empty). See docs/RUNTIME.md.
+        </p>
+      </Panel>
     );
   }
 
   if (status.loading && !status.data) {
     return (
-      <section className="section">
-        <div className="section-head">
-          <span className="label">Sub-agent cluster</span>
-        </div>
-        <div className="empty">Loading…</div>
-      </section>
+      <Panel title="Sub-agent cluster" eyebrow="Agents" tone="plasma">
+        <p className="e-dim">Loading…</p>
+      </Panel>
     );
   }
 
   if (status.error && !status.data) {
     return (
-      <section className="section">
-        <div className="section-head">
-          <span className="label">Sub-agent cluster</span>
-        </div>
-        <div className="empty">{status.error}</div>
-      </section>
+      <Panel title="Sub-agent cluster" eyebrow="Agents" tone="plasma">
+        <p className="e-dim" role="alert">{status.error}</p>
+      </Panel>
     );
   }
 
@@ -79,7 +70,7 @@ export default function ClusterPanels({
         learningPaths={status.data?.learningPaths ?? []}
         onQueued={status.refresh}
       />
-      <ProviderKeysPanel token={token} providers={status.data?.providers ?? []} onChanged={status.refresh} />
+      <KeysSummaryCard token={token} onUnauthorized={onUnauthorized} />
       <OmniRouteStatusPanel subagents={status.data?.subagents ?? []} />
       <VmFleetPanel token={token} />
       <OsintPanel token={token} subagents={status.data?.subagents ?? []} onQueued={status.refresh} />

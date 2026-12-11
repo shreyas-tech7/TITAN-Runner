@@ -21,7 +21,7 @@ key makes that provider `not_configured`, and the pulse still runs.
 | Variable | Default | Meaning |
 |---|---|---|
 | `TITAN_TASK_AUTHORS` | empty | Comma-separated GitHub logins allowed to file tasks besides the owner. Bots never. `src/security/authorization.js`. |
-| `TITAN_TRUST_COLLABORATORS` | `1` | `0` trusts only the owner and `TITAN_TASK_AUTHORS`; otherwise `author_association` OWNER/MEMBER/COLLABORATOR is trusted. |
+| `TITAN_TRUST_COLLABORATORS` | unset | By default only the owner and `TITAN_TASK_AUTHORS` may file tasks. Set `1` to also trust the `author_association` values OWNER, MEMBER, and COLLABORATOR. |
 | `TITAN_MANUAL_TASK` | unset | A one-off task from `workflow_dispatch`. |
 | `TITAN_MAX_TASKS_PER_PULSE` | `3` | Tasks one pulse may claim. |
 | `TITAN_MAX_SUBTASKS_PER_RUN` | `8` | Steps a plan may have. |
@@ -83,3 +83,69 @@ key makes that provider `not_configured`, and the pulse still runs.
 | `TITAN_FAKE_PROVIDER`, `TITAN_FAKE_GITHUB`, `TITAN_FAKE_LOG_DIR`, `TITAN_FAKE_PULSE_INDEX` | unset | The simulation fakes (`src/fakes/`). `titan simulate` sets them. |
 | `TITAN_CLOCK_OFFSET_MS` | `0` | Moves the engine clock; honoured only while the fakes are wired. |
 | `TITAN_CONTROL_ACTOR` | local user | Who a control action is attributed to (the workflow passes `github.actor`). |
+
+## Worker (Wave 12)
+
+These are variables and secrets of the `titan-runner-brain` Worker, not of the pulse.
+
+| Name | Kind | Meaning |
+|---|---|---|
+| `TITAN_ADMIN_TOKEN` | secret | The token for people. It opens the `admin` routes, and `POST /auth/login` trades it for a session. |
+| `OPS_TOKEN` | secret | The token of the `/ops` routes (contract v1). TITAN and the workflows send it as a bearer token. At least 24 characters. Until it is set, every `/ops` route answers 401. |
+| `TITAN_SESSION_IDLE_MINUTES`, `TITAN_SESSION_ABSOLUTE_HOURS` | variable | The idle limit (default 30) and the absolute limit (default 12) of a dashboard session. |
+| `TITAN_LOGIN_MAX_FAILURES`, `TITAN_LOGIN_GLOBAL_MAX` | variable | Wrong tokens before one client is locked (default 5), and before the overall throttle starts (default 60). |
+| `GITHUB_PAT` | secret | A fine-grained token. It needs Secrets (read and write), Contents (read and write), Issues (read and write), Actions (read), and Variables (read). |
+| `CONNECTOR_KEK` | secret | The vault key, 32 random bytes as hex. A workflow makes it. Do not set it by hand. |
+| `GEV_SIGNING_KEY` | secret | The signing key for the God's Eye View tab. |
+| `TITAN_ALLOWED_ORIGINS` | variable | More CORS origins, separated by commas. The default is the Pages origin only. |
+| `TITAN_DEV_ORIGINS` | test only | `1` also allows the two local dashboard origins. Only the browser test stack sets it. The deployed Worker never does. |
+| `DASHBOARD_URL` | variable | The address of the dashboard. OAuth sends a person back here. |
+| `TITAN_COMMIT`, `TITAN_BUILD_TIME` | variable | Set by `worker-deploy.yml` with `--var`. `GET /version` shows them. |
+| `TITAN_TEST_MODE`, `TITAN_TEST_HOST_MAP`, `TITAN_PROVIDER_CHECK_TIMEOUT_MS` | test only | Local tests only. Never set them in `wrangler.toml`. A CI check fails if you do. |
+
+### Repo secrets and variables used by workflows
+
+| Name | Kind | Meaning |
+|---|---|---|
+| `TITAN_CALLBACK_TOKEN` | secret | The Worker makes it and writes it. Workflows send it as `X-Titan-Callback`. |
+| `TITAN_ADMIN_TOKEN` | secret | A script sends it only when the callback token is empty. The repair workflow also uses it to check the live Worker. |
+| `GITHUB_PAT` | secret | The candidate token for `Repair Worker GitHub token`. The workflow validates it, then copies it into the Worker secret of the same name. |
+| `CLOUDFLARE_API_TOKEN` | secret | The deploy and repair workflows use it to manage the Worker. |
+| `CLOUDFLARE_ACCOUNT_ID` | secret | The Cloudflare account that holds the Worker. |
+| `TITAN_WORKER_URL` | variable | The address of the Worker. |
+| `OPENCODE_MODEL` | secret | An optional pin for the OpenCode model. |
+| `CUSTOM_1_*` to `CUSTOM_3_*` | secret | A custom OpenAI compatible provider: `API_KEY`, `BASE_URL`, `MODEL`, and `LABEL`. |
+| `HERMES_1_*` to `HERMES_3_*` | secret | A Hermes agent: `API_KEY`, `BASE_URL`, `MODEL`, `CHAT_PATH`, and `SPECIALIZATION`. |
+
+The full list of provider secrets is generated from `config/providers.catalog.json` into `.env.example`.
+
+### Retention of D1 rows
+
+The 6-hour cron removes old rows with these limits:
+
+| Table | Limit |
+|---|---|
+| `connector_calls` | 30 days |
+| `auth_failures` | 1 day |
+| `oauth_states` | when they expire |
+| chat messages and threads | 30 days by default. The setting `retention.chatDays` changes it. |
+| `key_events` | 365 days |
+| `events` | 30 days |
+| `callback_pings` | 30 days |
+| `subagents` with status `done` | 90 days |
+| `subagents` with status `failed` | 180 days |
+| revoked rows in `worker_tokens` | 30 days |
+
+## Ops services
+
+| Name | Kind | Meaning |
+|---|---|---|
+| `OPS_TOKEN` | Actions secret and Worker secret | The same value in both places, and in the environment of TITAN. The workflows send it to the `/ops` routes. |
+| `DOORBELL_TOKEN`, `TITAN_BACKEND_URL` | Actions secret | The doorbell rings `TITAN_BACKEND_URL` with `DOORBELL_TOKEN`. Without them the doorbell workflow skips every run. |
+| `HOST_URL_HF_SPACE`, `HOST_URL_RENDER_1` to `3`, `HOST_URL_HERMES_1` to `3` | Actions secret | The addresses that the host probe checks. A host with no address is skipped. |
+| `DISCORD_WEBHOOK_URL` | Actions secret | Optional. One short message when a host alert opens or closes. |
+| `GEV_URL` | Actions variable | The God's Eye View host. The host probe checks it as `titan_gev`. |
+| `TITAN_POSTMORTEM` | variable | `0` turns off the post-mortems of failed tasks. |
+| `config/quotas.json` | file | The free limit of each provider and model, with its official source and the date that someone read it. A limit that no page states is `null`. |
+
+See `docs/OPS.md` for what each service does.

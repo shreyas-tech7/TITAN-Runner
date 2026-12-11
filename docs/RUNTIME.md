@@ -283,6 +283,18 @@ Actions minutes are unlimited on a public repository, so there is nothing
 to budget — see "Minute budget math" below for the number that matters
 instead (measured pulse duration).
 
+**The Ops page** (`/ops`, the tab "Ops", `dashboard/components/OpsPage.tsx`) shows the shared ops services. Five panels read the public mirrors, so they still work when the Worker is down:
+
+| Panel | File it reads | What it shows |
+|---|---|---|
+| Provider health | `state/ops/health.json` | The result of the nightly canary for each provider and model. A problem is first. A provider with no key is one line. |
+| Quota meter | `state/ops/quota.json` | The free quota used today for each model. An unknown limit shows no meter. |
+| Eval scores | `state/ops/eval.json` | The weekly score of each model for each category. |
+| Host status | `state/ops/hosts.json` | Up, asleep, or down for each host, with three uptime bars (24 hours, 7 days, 30 days). |
+| Lessons | `state/lessons.jsonl` | The post-mortems of failed tasks, the most repeated first. |
+
+Each panel shows when its file was written, and says "stale" when the file is older than its workflow rhythm (`STALE_AFTER_MS` in `dashboard/lib/opsView.ts`). The Security panel is the sixth. It shows only after the sign-in, because it reads the sign-in log from the Worker (`GET /admin/security/signins`, with IP addresses) and the last gitleaks scan from the public GitHub API. `?demo=1` fills every panel with sample data. The page is one column on a phone and two columns from 900 pixels. `npm run build` copies `state/ops/*.json` and `state/lessons.jsonl` into the export, as the fallback when `raw.githubusercontent.com` is not reachable.
+
 Rebuild triggers: a push to `main` touching `dashboard/**`, a manual run,
 and a daily safety-net rebuild (`cron: "0 6 * * *"`) in case the runtime
 polling above is ever unavailable for a viewer. **Deliberately not**
@@ -663,7 +675,7 @@ marking them `dispatched`. All Worker routes except `GET /` require an
 |---|---|
 | `GET /status` | Every recent `subagents` row + `provider_keys_meta` — what the dashboard polls every ~45s. |
 | `POST /tasks` | Dashboard-filed task -> a new `queued` row, `source: 'dashboard'`. |
-| `POST /admin/keys` | `{provider, value}` -> sealed-box encrypted (`tweetnacl-sealedbox-js`, libsodium-compatible — see `worker/test/sealedbox.test.mjs` for the round-trip proof) with this repo's own Actions public key, `PUT` as a repo secret via `GITHUB_PAT`, then `provider_keys_meta` flips `configured=1`. The raw value is never written to D1, never logged, never echoed back — it exists in exactly one place afterward: GitHub's encrypted secret store. If the public-key fetch or the secret `PUT` comes back non-2xx (most commonly a 403 — `GITHUB_PAT` missing the fine-grained "Secrets" repository permission, or a 401 — the PAT expired/revoked), the route returns `502` with a status- and hint-specific message (`describeGithubFailure()` in `worker/src/index.js`, covered by `worker/test/github-errors.test.mjs`); the full response headers and body are logged server-side via `console.error` (visible with `wrangler tail`) for debugging, but never echoed into the API response or D1. |
+| `POST /admin/keys` | `{provider, value}` -> sealed-box encrypted (`tweetnacl-sealedbox-js`, libsodium-compatible — see `worker/test/sealedbox.test.mjs` for the round-trip proof) with this repo's own Actions public key, `PUT` as a repo secret via `GITHUB_PAT`, then `provider_keys_meta` flips `configured=1`. The raw value is never written to D1, never logged, never echoed back — it exists in exactly one place afterward: GitHub's encrypted secret store. If the public-key fetch or the secret `PUT` comes back non-2xx (most commonly a 403 — `GITHUB_PAT` missing the fine-grained "Secrets" repository permission, or a 401 — the PAT expired/revoked), the route returns `502` with a status- and hint-specific message (`describeGithubFailure()` in `worker/src/lib/github.js`, covered by `worker/test/github-errors.test.mjs`) and the field `step` (`public_key`, `seal`, or `secret_write`) to show where the write stopped. A 401 names no permission, because the token never authenticated. The full response headers and body are logged server-side via `console.error` (visible with `wrangler tail`) for debugging, but never echoed into the API response or D1. |
 | `GET /admin/diagnose` | Read-only `GITHUB_PAT` self-test: calls the same `ghGetPublicKey()` `/admin/keys` uses, but never writes anything, so it can be checked before ever pasting a real provider key. Always `200`: `{ok: true}` or `{ok: false, error}` with the same hinted message `describeGithubFailure()` produces. Surfaced in the dashboard's Provider keys panel as a "Test GitHub connection" button. |
 | `POST /internal/status` | Called back by `.github/workflows/spawn-subagent.yml` to mark a row `running`/`done`/`failed`. |
 
@@ -712,11 +724,14 @@ one-time setup is done:
 1. **Generate the `GITHUB_PAT`**: GitHub → Settings → Developer settings →
    Fine-grained tokens → Generate new token. Repository access: only this
    repo. Repository permissions: **Contents** (Read and write), **Issues**
-   (Read-only), **Secrets** (Read and write) — exactly what
-   `worker/wrangler.toml`'s header comment documents.
+   (Read and write), **Secrets** (Read and write), **Actions** (Read), and
+   **Variables** (Read). `docs/CONFIG.md` lists the same set.
 2. **Set the two Worker secrets** from `worker/`: `wrangler secret put
    GITHUB_PAT` (paste the token from step 1) and `wrangler secret put
    TITAN_ADMIN_TOKEN` (a long random string you generate once).
+   If the Worker token later expires, add the replacement as the repository
+   Actions secret `GITHUB_PAT`. Then run `Repair Worker GitHub token` with
+   mode `check`, and run it again with mode `repair`.
 3. **Add two GitHub repo secrets** (Settings → Secrets and variables →
    Actions, on this repo — separate from the Worker secrets in step 2):
    `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Once both exist,
@@ -729,6 +744,187 @@ one-time setup is done:
    `{ok: true}` or the same hinted `describeGithubFailure()` message
    `/admin/keys` would give, so a bad PAT shows up immediately instead of on
    the next real key paste.
+
+## Tokens and routes (Wave 12)
+
+Each token type has one job. A token that opens one group of routes never opens another.
+
+| Token | Header | Used by | Opens |
+|---|---|---|---|
+| Admin token | `X-Titan-Auth` | People, through the dashboard | The `admin` routes |
+| Callback token | `X-Titan-Callback` | Workflows | The `internal` routes only |
+| MCP token | `Authorization: Bearer` | Tools, such as Claude Code | `/mcp` only, within its scopes |
+| Hook secret | One header for each check mode | Inbound webhooks and the Telegram webhook | One `/hooks/...` route only |
+| Ops token `OPS_TOKEN` | `Authorization: Bearer` | TITAN and the workflows of this repo | The `ops` routes only (contract v1, `docs/CONTRACT.md`) |
+| OAuth state | The `state` value in the address | The redirect of an OAuth provider | `/oauth/:connectorId/callback` only |
+
+The route table is in `worker/src/routes.js`. A test fails if a route has no group or if this table misses a route.
+
+| Method | Path | Group |
+|---|---|---|
+| GET | `/` | public |
+| GET | `/version` | public |
+| GET | `/gev/jwks` | public |
+| GET | `/badge/pulse` | public |
+| GET | `/.well-known/oauth-protected-resource` | public |
+| GET | `/.well-known/oauth-authorization-server` | public |
+| POST | `/auth/login` | public |
+| POST | `/oauth/mcp/register` | public |
+| GET | `/oauth/mcp/authorize` | public |
+| POST | `/oauth/mcp/token` | public |
+| POST | `/auth/logout` | admin |
+| GET | `/auth/session` | admin |
+| GET | `/admin/security/signins` | admin |
+| GET | `/status` | admin |
+| POST | `/tasks` | admin |
+| POST | `/tasks/:id/retry` | admin |
+| POST | `/tasks/:id/cancel` | admin |
+| GET | `/admin/keys` | admin |
+| POST | `/admin/keys` | admin |
+| GET | `/admin/keys/events` | admin |
+| DELETE | `/admin/keys/:provider` | admin |
+| POST | `/admin/keys/:provider/test` | admin |
+| GET | `/admin/diagnose` | admin |
+| POST | `/admin/diagnose/secret-roundtrip` | admin |
+| POST | `/admin/diagnose/full` | admin |
+| GET | `/health/full` | admin |
+| GET | `/admin/setup` | admin |
+| GET | `/admin/health/urls` | admin |
+| POST | `/admin/health/urls` | admin |
+| GET | `/admin/callback` | admin |
+| POST | `/admin/callback-token/rotate` | admin |
+| POST | `/admin/callback-ping` | admin |
+| GET | `/admin/pulse` | admin |
+| POST | `/admin/pulse/run` | admin |
+| GET | `/admin/export` | admin |
+| POST | `/admin/delete-area` | admin |
+| GET | `/gev/token` | admin |
+| POST | `/admin/osint/ingest` | admin |
+| GET | `/osint/tools` | admin |
+| POST | `/osint/investigate` | admin |
+| GET | `/geospatial/events` | admin |
+| GET | `/system-memory` | admin |
+| GET | `/vms` | admin |
+| POST | `/vms/provision` | admin |
+| GET | `/connectors` | admin |
+| POST | `/connectors/:id/connect` | admin |
+| GET | `/connections/:cid` | admin |
+| POST | `/connections/:cid/test` | admin |
+| POST | `/connections/:cid/rename` | admin |
+| POST | `/connections/:cid/disconnect` | admin |
+| POST | `/connections/:cid/policy` | admin |
+| GET | `/connections/:cid/calls` | admin |
+| POST | `/connections/:cid/actions/:actionId` | admin |
+| POST | `/connections/:cid/telegram/pair` | admin |
+| POST | `/connections/:cid/telegram/unpair` | admin |
+| POST | `/connections/:cid/hook/rotate` | admin |
+| POST | `/connections/:cid/tools/:name/risk` | admin |
+| POST | `/oauth/:connectorId/begin` | admin |
+| GET | `/approvals` | admin |
+| POST | `/approvals/:id/approve` | admin |
+| POST | `/approvals/:id/deny` | admin |
+| GET | `/admin/mcp/tokens` | admin |
+| POST | `/admin/mcp/tokens` | admin |
+| DELETE | `/admin/mcp/tokens/:id` | admin |
+| GET | `/admin/notify/rules` | admin |
+| POST | `/admin/notify/rules` | admin |
+| DELETE | `/admin/notify/rules/:id` | admin |
+| POST | `/admin/notify/preset` | admin |
+| POST | `/admin/notify/test` | admin |
+| GET | `/admin/events` | admin |
+| POST | `/chat` | admin |
+| GET | `/chat/threads` | admin |
+| GET | `/chat/threads/:id` | admin |
+| DELETE | `/chat/threads/:id` | admin |
+| DELETE | `/chat/threads` | admin |
+| POST | `/chat/order` | admin |
+| GET | `/schedules` | admin |
+| POST | `/schedules` | admin |
+| POST | `/schedules/:id/toggle` | admin |
+| POST | `/schedules/:id/run` | admin |
+| DELETE | `/schedules/:id` | admin |
+| GET | `/brief` | admin |
+| POST | `/brief/generate` | admin |
+| POST | `/approvals/pulse` | admin |
+| GET | `/activity` | admin |
+| POST | `/admin/vault/rotate` | admin |
+| POST | `/oauth/mcp/authorize` | admin |
+| POST | `/mcp` | mcp |
+| GET | `/mcp` | mcp |
+| POST | `/hooks/:hookId` | hook |
+| POST | `/hooks/telegram/:connectionId` | hook |
+| GET | `/oauth/:connectorId/callback` | oauth |
+| POST | `/ops/usage` | ops |
+| GET | `/ops/usage` | ops |
+| GET | `/ops/quota` | ops |
+| GET | `/ops/health` | ops |
+| POST | `/ops/health` | ops |
+| GET | `/ops/eval` | ops |
+| POST | `/ops/eval` | ops |
+| GET | `/ops/hosts` | ops |
+| POST | `/ops/hosts` | ops |
+| POST | `/ops/doorbell` | ops |
+| POST | `/internal/status` | internal |
+| POST | `/internal/vm-status` | internal |
+| POST | `/internal/geospatial-event` | internal |
+| POST | `/internal/learning-path` | internal |
+| POST | `/internal/system-memory` | internal |
+| GET | `/internal/system-memory` | internal |
+| POST | `/internal/provider-proof` | internal |
+| POST | `/internal/pulse-heartbeat` | internal |
+| POST | `/internal/ping` | internal |
+| POST | `/internal/event` | internal |
+| GET | `/internal/connectors` | internal |
+| POST | `/internal/connector-call` | internal |
+
+### Sessions and sign-in
+
+The dashboard does not keep the admin token. The person signs in once, and the sign-in screen sends the token to `POST /auth/login` (`dashboard/lib/sessionApi.ts`). A Worker without that route answers 404, and the page then uses the typed token as before. A token that an older version of the page kept in the browser is removed when the page loads. `POST /auth/login` takes the admin token in the body `{"token": "..."}`. It gives back a session token that starts with `tsn_`. The dashboard keeps the session token and sends it in the header `X-Titan-Auth`. The admin token still works in that header for scripts and `curl`.
+
+A session ends after an idle time or after an absolute time, whichever comes first. A call with an ended session gets `401 session_expired`, and the dashboard locks itself. An ended session does not count as a wrong token. The Worker stores the SHA-256 hash of the session token, never the token.
+
+| Variable | Default | Range | Meaning |
+|---|---|---|---|
+| `TITAN_SESSION_IDLE_MINUTES` | 30 | 5 to 1440 | Minutes without a request before the session ends. |
+| `TITAN_SESSION_ABSOLUTE_HOURS` | 12 | 1 to 72 | Hours from sign-in until the session ends. |
+| `TITAN_LOGIN_MAX_FAILURES` | 5 | 1 to 50 | Wrong tokens in 15 minutes before one client is locked. |
+| `TITAN_LOGIN_GLOBAL_MAX` | 60 | 5 to 1000 | Wrong tokens from all clients in 10 minutes before the overall throttle starts. |
+
+`POST /auth/logout` ends the session. `GET /auth/session` says when it ends. MCP tokens already carry an `expires_at`. The callback token rotates every 30 days.
+
+### The sign-in log
+
+The Worker writes one row to the D1 table `signin_log` for each sign-in attempt and for each wrong token on an `admin` or `internal` route. A row holds the time, the IP address from `CF-Connecting-IP`, the user agent, the route, the result (`success`, `failure`, or `blocked`), and the reason. `GET /admin/security/signins` shows the rows and a 24 hour summary. The log never goes to `state/` and never goes to the public site. Retention deletes rows after 90 days.
+
+### Wrong token lockout
+
+The Worker counts wrong tokens for each client and route group. A client is a hash of its address, so the lockout table never stores the address. After 10 wrong tokens in 10 minutes, the client gets `429` for 15 minutes on that route group. Each new lock in the same day doubles the time, up to 24 hours. A request with no token is not counted. The table `auth_failures` keeps rows for one day.
+
+The sign-in route has its own limits. After 5 wrong tokens in 15 minutes a client is locked for 2 minutes. Each new lock doubles the time, up to 60 minutes. If all clients together send 60 wrong tokens in 10 minutes, the route enters a 10 minute throttle. During the throttle only a client that signed in well in the last 30 days may try.
+
+The public route `POST /oauth/mcp/register` is limited to 10 calls an hour for each client. The table holds 50 clients at most. Retention deletes a client with no token after 7 days. `POST /oauth/mcp/token` is limited to 60 calls an hour for each client.
+
+A request body larger than 262144 bytes gets `413` before any handler runs.
+
+### CORS
+
+The Worker allows the origin `https://shreyas-tech7.github.io` only. Set the variable `TITAN_ALLOWED_ORIGINS` to add more. Set `TITAN_DEV_ORIGINS=1` to also allow `http://localhost:3000` and `http://127.0.0.1:3000`. The deployed Worker never sets it. Every response carries `Vary: Origin`. A request from another origin gets `403` before it reaches a handler. Hook routes and OAuth callback routes send no CORS headers, because a browser never calls them. A tool that sends no `Origin` header is allowed.
+
+### The callback token
+
+The Worker makes the callback token. It keeps the SHA-256 hash in D1. It writes the plain value to the secret `TITAN_CALLBACK_TOKEN` as a sealed box. No person sees it. The first token comes from the 1-minute tick. The tick rotates the token every 30 days. A forced rotation uses `POST /admin/callback-token/rotate`. The old token stays valid for 30 minutes after a rotation.
+
+Until 30 minutes after the first callback token becomes active, the `internal` routes also accept the admin token. This is legacy mode. After that, a call with the admin token gets `401 callback_token_required`. The scripts send the admin token only when the callback token is empty.
+
+If the write of the secret fails, the tick tries again after one hour. Use the button "Repair runner callbacks" in Settings. It rotates the token and runs the round trip test. The workflow `callback-ping.yml` is the runner side of that test.
+
+### The pulse keeper
+
+GitHub runs a `schedule` workflow when it has room. The live pulse ran about every 5 hours. The Worker keeps the pulse alive. It fires a `titan-pulse` dispatch when the last heartbeat is older than 15 minutes and the last dispatch is older than 14 minutes. The pulse sends its heartbeat to `POST /internal/pulse-heartbeat` at its end. If that call fails, the keeper reads `state/heartbeat.json` on `main`. The cron stays as a backup.
+
+### Stuck tasks
+
+A task that stays `dispatched` or `running` for more than 25 minutes becomes `failed` with a reason. Use `POST /tasks/:id/retry` to queue it again.
 
 ## Always-on VM fleet (Railway free VMs)
 

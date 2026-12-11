@@ -23,6 +23,7 @@
  * model), never a thrown error.
  */
 import { guardedFetch } from '../lib/net.js';
+import { NON_CHAT_ID_PATTERN } from './nonChat.js';
 import { isFreePriced } from './freeFilter.js';
 import { createLogger } from '../lib/logger.js';
 
@@ -33,8 +34,7 @@ const log = createLogger('providers:modelDiscovery');
  *  provider should stall the rest. */
 const DISCOVERY_TIMEOUT_MS = 15_000;
 
-/** Ids that are never a real chat completion target, whatever provider lists them. */
-const NON_CHAT_ID_PATTERN = /whisper|tts|guard|moderation|embed|rerank|speech|audio|vision-only|image|dall-e|stt/i;
+/** Ids that are never a real chat completion target, whatever provider lists them. See `nonChat.js`. */
 
 async function fetchJson(url, headers) {
   const res = await guardedFetch(url, { headers, timeoutMs: DISCOVERY_TIMEOUT_MS });

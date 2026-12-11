@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePolledJson } from "@/lib/usePolledJson";
 import { useWorkerStatus } from "@/lib/useWorkerStatus";
 import { isWorkerConfigured } from "@/lib/workerApi";
@@ -27,6 +27,33 @@ import GodsEyeSection from "@/components/GodsEyeSection";
 import TopTabs from "@/components/TopTabs";
 import RunningTasksPanel from "@/components/RunningTasksPanel";
 import AgentsPanel from "@/components/AgentsPanel";
+import ThemeSwitch from "@/components/ThemeSwitch";
+import OfflineNotice from "@/components/OfflineNotice";
+import QuotaPanel from "@/components/QuotaPanel";
+import LastPulsePanel from "@/components/LastPulsePanel";
+import SetupChecklist from "@/components/SetupChecklist";
+import VersionFooter from "@/components/VersionFooter";
+import BriefCard from "@/components/BriefCard";
+import SchedulesPanel from "@/components/SchedulesPanel";
+import ActivityPanel from "@/components/ActivityPanel";
+import CoreStage from "@/components/CoreStage";
+import HudClock from "@/components/HudClock";
+import SystemsDeck from "@/components/SystemsDeck";
+import { THEMES, THEME_LABEL, applyTheme } from "@/lib/theme";
+import { CORE_STATE_LABEL, coreState, engineSummary, parseDeckTab, taskSummary, type DeckTab } from "@/lib/core";
+import { quotaRows, type QuotaRow, type QuotaState } from "@/lib/quota";
+
+/** The current time, refreshed every 30 seconds. The quota windows are one UTC day and one minute wide. */
+function useMinuteClock(): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return now;
+}
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 function readUrlParam(name: string): string {
   if (typeof window === "undefined") return "";
@@ -44,40 +71,51 @@ function writeUrlParams(params: Record<string, string>) {
 }
 
 /**
- * Everything that needs the titan-runner-brain Worker's `/status` poll —
- * God's Eye, the live Running Tasks / Agents roster, and the existing
- * sub-agent cluster panels. Pulled into its own component (rather than
- * calling `useWorkerStatus` inline inside the AdminGate render-prop) so the
- * hook has a real component instance to attach to: the render-prop is
- * invoked conditionally by AdminGate itself, and a hook can't live there
- * directly without breaking React's rules of hooks the moment the
- * dashboard is locked again.
+ * The Systems Deck panels that need the titan-runner-brain Worker's `/status` poll: God's Eye, the live Running
+ * Tasks and co-processor roster, and the sub-agent cluster panels. Pulled into its own component (rather than
+ * calling `useWorkerStatus` inline inside the AdminGate render-prop) so the hook has a real component instance to
+ * attach to. Only the open deck tab mounts, so a closed deck does not poll the Worker.
  */
 function WorkerScopedPanels({
+  view,
   token,
   onUnauthorized,
   tasks,
   providers,
   agents,
+  quota,
 }: {
+  view: "gods-eye" | "coprocessors" | "schedules";
   token: string;
   onUnauthorized: () => void;
   tasks: TaskRecord[];
   providers: Record<string, ProviderHealthRecord> | undefined;
   agents: AgentsState | undefined;
+  quota: QuotaRow[];
 }) {
   const workerStatus = useWorkerStatus(token);
   const subagents = workerStatus.data?.subagents ?? [];
 
+  if (view === "gods-eye") return <GodsEyeSection token={token} providers={providers} agents={agents} />;
+
+  if (view === "coprocessors") {
+    return (
+      <>
+        <div className="bento-grid">
+          <RunningTasksPanel tasks={tasks} subagents={subagents} workerConfigured={isWorkerConfigured()} />
+          <AgentsPanel providers={providers} agents={agents} subagents={subagents} quota={quota} />
+        </div>
+        <ProviderHealthStrip providers={providers} />
+      </>
+    );
+  }
+
   return (
     <>
-      <GodsEyeSection token={token} providers={providers} agents={agents} />
-
       <div className="bento-grid">
-        <RunningTasksPanel tasks={tasks} subagents={subagents} workerConfigured={isWorkerConfigured()} />
-        <AgentsPanel providers={providers} agents={agents} subagents={subagents} />
+        <SchedulesPanel token={token} onUnauthorized={onUnauthorized} />
+        <ActivityPanel token={token} onUnauthorized={onUnauthorized} />
       </div>
-
       <ClusterPanels token={token} status={workerStatus} onUnauthorized={onUnauthorized} />
     </>
   );
@@ -89,6 +127,7 @@ export default function DashboardPage() {
   const providers = usePolledJson<ProvidersState>("state/providers.json", 60_000);
   const pulseHistory = usePolledJson<PulseHistoryState>("state/pulse-history.json", 30_000);
   const agents = usePolledJson<AgentsState>("state/agents.json", 60_000);
+  const quota = usePolledJson<QuotaState>("state/quota.json", 60_000);
 
   const [query, setQuery] = useState(() => readUrlParam("q"));
   const [selectedTaskId, setSelectedTaskId] = useState(() => readUrlParam("task"));
@@ -96,6 +135,39 @@ export default function DashboardPage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [optimistic, setOptimistic] = useState(() => listOptimisticTasks());
+  const [streaming, setStreaming] = useState(false);
+  const [deckOpen, setDeckOpen] = useState(false);
+  const [deckTab, setDeckTab] = useState<DeckTab>("overview");
+
+  // A link such as /?deck=brief opens the Systems Deck on that tab. The query filter and a chosen task also live in the deck.
+  useEffect(() => {
+    const fromUrl = parseDeckTab(readUrlParam("deck"));
+    if (fromUrl) {
+      setDeckTab(fromUrl);
+      setDeckOpen(true);
+    } else if (readUrlParam("q") || readUrlParam("task")) {
+      setDeckOpen(true);
+    }
+  }, []);
+
+  const openDeck = useCallback((tab: DeckTab) => {
+    setDeckTab(tab);
+    setDeckOpen(true);
+  }, []);
+
+  const focusQueueFilter = useCallback(() => {
+    setDeckTab("overview");
+    setDeckOpen(true);
+    window.setTimeout(() => document.getElementById("queue-filter")?.focus(), 60);
+  }, []);
+
+  // A link from the Health Center, such as /?settings=health, opens Settings. The parameter goes away at once.
+  useEffect(() => {
+    if (readUrlParam("settings")) {
+      setSettingsOpen(true);
+      writeUrlParams({ settings: "" });
+    }
+  }, []);
 
   useEffect(() => writeUrlParams({ q: query }), [query]);
   useEffect(() => writeUrlParams({ task: selectedTaskId }), [selectedTaskId]);
@@ -125,12 +197,15 @@ export default function DashboardPage() {
         setNewTaskOpen(true);
       } else if (e.key === "/") {
         e.preventDefault();
-        document.getElementById("queue-filter")?.focus();
+        focusQueueFilter();
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [focusQueueFilter]);
+
+  const quotaNow = useMinuteClock();
+  const quotaByProvider = useMemo(() => quotaRows(quota.data, quotaNow), [quota.data, quotaNow]);
 
   const allTasks = tasks.data?.tasks ?? [];
   const filteredTasks = useMemo(() => {
@@ -148,8 +223,12 @@ export default function DashboardPage() {
         id: "jump-filter",
         label: "Filter the queue",
         hint: "/",
-        run: () => document.getElementById("queue-filter")?.focus(),
+        run: focusQueueFilter,
       },
+      { id: "deck-brief", label: "Open the Daily Brief", run: () => openDeck("brief") },
+      { id: "deck-coprocessors", label: "Open the co-processors", run: () => openDeck("coprocessors") },
+      { id: "deck-gods-eye", label: "Open God's Eye", run: () => openDeck("gods-eye") },
+      { id: "deck-toggle", label: "Show or hide the Systems Deck", run: () => setDeckOpen((v) => !v) },
       {
         id: "open-actions",
         label: "Open Actions",
@@ -157,6 +236,13 @@ export default function DashboardPage() {
       },
       { id: "open-repo", label: "Open repo", run: () => window.open(`https://github.com/${OWNER}/${REPO}`, "_blank") },
       { id: "toggle-settings", label: "Settings", run: () => setSettingsOpen(true) },
+      { id: "open-chat", label: "Open Instant Chat", run: () => window.location.assign(`${BASE_PATH}/chat/`) },
+      { id: "add-key", label: "Add a key", run: () => window.location.assign(`${BASE_PATH}/keys/`) },
+      { id: "connect-tool", label: "Connect a tool", run: () => window.location.assign(`${BASE_PATH}/connectors/?focus=search`) },
+      { id: "test-connectors", label: "Test all connectors", run: () => window.location.assign(`${BASE_PATH}/connectors/?testAll=1`) },
+      { id: "open-health", label: "Open the Health Center", run: () => window.location.assign(`${BASE_PATH}/health/`) },
+      { id: "open-approvals", label: "Open approvals", run: () => window.location.assign(`${BASE_PATH}/connectors/?tab=approvals`) },
+      ...THEMES.map((t) => ({ id: `theme-${t}`, label: `Theme: ${THEME_LABEL[t]}`, run: () => applyTheme(t) })),
     ];
     const taskCommands: Command[] = allTasks.slice(-30).map((t) => ({
       id: `task-${t.id}`,
@@ -164,7 +250,15 @@ export default function DashboardPage() {
       run: () => setSelectedTaskId(t.id),
     }));
     return [...base, ...taskCommands];
-  }, [allTasks]);
+  }, [allTasks, focusQueueFilter, openDeck]);
+
+  const pulseAgeMinutes = useMemo(() => {
+    const at = heartbeat.data?.lastPulseAt;
+    const ms = at ? Date.now() - Date.parse(at) : NaN;
+    return Number.isFinite(ms) ? Math.round(ms / 60_000) : null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [heartbeat.data?.lastPulseAt, quotaNow]);
+  const core = coreState({ streaming, pulseAgeMinutes, providers: providers.data?.providers });
 
   const anyFetching = heartbeat.lastFetchedAt || tasks.lastFetchedAt;
   const refreshAll = () => {
@@ -172,24 +266,34 @@ export default function DashboardPage() {
     tasks.refresh();
     providers.refresh();
     pulseHistory.refresh();
+    quota.refresh();
   };
 
   return (
     <AdminGate>
       {(adminToken, lockDashboard) => (
-    <div className="shell">
-      <div className="topbar">
-        <div>
-          <h1 className="brand">TITAN-Runner</h1>
-          <div className="brand-sub">
-            {OWNER}/{REPO} — free GitHub Actions pulse, no server, no card
+    <div className="shell shell-core">
+      <a className="sr-only" href="#main">
+        Skip to main content
+      </a>
+      <header className="hud-bar">
+        <div className="hud-id">
+          <h1 className="brand">TITAN Core</h1>
+          <div className={`hud-status hud-status-${core}`}>
+            <span className="hud-status-dot" aria-hidden="true" />
+            <span className="mono">
+              {CORE_STATE_LABEL[core]} · {engineSummary(providers.data?.providers)}
+            </span>
           </div>
+          <HudClock />
         </div>
         <div className="topbar-actions">
+          <StalenessBanner lastPulseAt={heartbeat.data?.lastPulseAt ?? null} token={ adminToken } />
           <LastFetchedIndicator lastFetchedAt={anyFetching ?? null} onRefresh={refreshAll} />
           <button className="btn btn-quiet" onClick={() => setPaletteOpen(true)}>
             <span className="kbd">⌘K</span>
           </button>
+          <ThemeSwitch />
           <button className="btn btn-quiet" onClick={() => setSettingsOpen(true)}>
             Settings
           </button>
@@ -197,46 +301,80 @@ export default function DashboardPage() {
             + New task
           </button>
         </div>
-      </div>
+      </header>
 
       <TopTabs active="dashboard" />
 
-      <StalenessBanner lastPulseAt={heartbeat.data?.lastPulseAt ?? null} />
+      <main id="main">
+      <OfflineNotice />
 
-      <div className="vitals-grid">
-        <CommandClock />
-        <WeatherPanel />
-      </div>
+      <CoreStage state={core} tasks={allTasks} token={adminToken} onUnauthorized={lockDashboard} onStreamingChange={setStreaming} />
 
-      <PulseBand heartbeat={heartbeat.data} pulses={pulseHistory.data?.pulses ?? []} loading={heartbeat.loading} />
+      <SetupChecklist token={adminToken} onUnauthorized={lockDashboard} />
 
-      <WorkerScopedPanels token={adminToken} onUnauthorized={lockDashboard} tasks={allTasks} providers={providers.data?.providers} agents={agents.data ?? undefined} />
+      <SystemsDeck
+        open={deckOpen}
+        active={deckTab}
+        onToggle={() => setDeckOpen((v) => !v)}
+        onSelect={openDeck}
+        summary={`${taskSummary(allTasks)} Pulse ${pulseAgeMinutes === null ? "unknown" : `${pulseAgeMinutes} min ago`}.`}
+      >
+        {deckTab === "overview" ? (
+          <>
+            <div className="vitals-grid">
+              <CommandClock />
+              <WeatherPanel />
+            </div>
 
-      <div className="field" style={{ maxWidth: 320, marginBottom: 8 }}>
-        <input
-          id="queue-filter"
-          placeholder="Filter by title or id… ( / )"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Filter tasks"
-        />
-      </div>
+            <PulseBand heartbeat={heartbeat.data} pulses={pulseHistory.data?.pulses ?? []} loading={heartbeat.loading} error={heartbeat.error} />
 
-      <TaskQueueSection
-        tasks={filteredTasks}
-        optimisticTasks={optimistic}
-        onSelectTask={setSelectedTaskId}
-        onNeedToken={() => setSettingsOpen(true)}
-      />
+            <div className="e-pair">
+              <LastPulsePanel heartbeat={heartbeat} history={pulseHistory} />
+              <QuotaPanel quota={quota} />
+            </div>
 
-      <RunHistorySection tasks={filteredTasks} onSelectTask={setSelectedTaskId} />
+            <div className="field" style={{ maxWidth: 320, marginBottom: 8 }}>
+              <input
+                id="queue-filter"
+                placeholder="Filter by title or id… ( / )"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Filter tasks"
+              />
+            </div>
 
-      <ProviderHealthStrip providers={providers.data?.providers} />
+            <TaskQueueSection
+              tasks={filteredTasks}
+              optimisticTasks={optimistic}
+              onSelectTask={setSelectedTaskId}
+              onNeedToken={() => setSettingsOpen(true)}
+            />
 
-      <SafetyResearchPanel />
+            <RunHistorySection tasks={filteredTasks} onSelectTask={setSelectedTaskId} />
 
-      <PrPanel />
+            <SafetyResearchPanel />
 
+            <PrPanel />
+          </>
+        ) : null}
+        {deckTab === "brief" ? <BriefCard token={adminToken} onUnauthorized={lockDashboard} /> : null}
+        {deckTab === "coprocessors" || deckTab === "gods-eye" || deckTab === "schedules" ? (
+          <WorkerScopedPanels
+            key={deckTab}
+            view={deckTab}
+            token={adminToken}
+            onUnauthorized={lockDashboard}
+            tasks={allTasks}
+            providers={providers.data?.providers}
+            agents={agents.data ?? undefined}
+            quota={quotaByProvider}
+          />
+        ) : null}
+      </SystemsDeck>
+
+      </main>
+
+      <footer>
       <p className="footer-note">
         Static export polling <code>state/*.json</code> — first from <code>raw.githubusercontent.com</code>{" "}
         (cache-busted on every request) for freshness, falling back to the copy baked in at the last dashboard
@@ -245,6 +383,8 @@ export default function DashboardPage() {
         — see the repo README before filing a task with anything sensitive in it. Press <span className="kbd">⌘K</span> for
         the command palette, <span className="kbd">n</span> for a new task, <span className="kbd">/</span> to filter.
       </p>
+      <VersionFooter />
+      </footer>
 
       {selectedTask && <TaskDetailDrawer task={selectedTask} onClose={() => setSelectedTaskId("")} />}
       {newTaskOpen && (
@@ -260,7 +400,7 @@ export default function DashboardPage() {
           }}
         />
       )}
-      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} />}
+      {settingsOpen && <SettingsPanel onClose={() => setSettingsOpen(false)} adminToken={ adminToken } onUnauthorized={lockDashboard} />}
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={commands} />
     </div>
       )}
