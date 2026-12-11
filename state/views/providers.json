@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-31T13:31:04.477Z",
+  "updatedAt": "2026-12-10T22:25:19.271Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1770 ms; error rate 0%; model qwen/qwen3.8-27b",
+      "explain": "groq: breaker closed (healthy); p50 788 ms; error rate 0%; model allam-2-7b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
@@ -33,12 +33,12 @@
       }
     },
     "openrouter": {
-      "breaker": "half-open",
+      "breaker": "closed",
       "until": null,
-      "reason": "cooldown over after 5 failure(s); next call is a probe",
-      "explain": "openrouter: breaker half-open (cooldown over after 5 failure(s); next call is a probe); p50 18987 ms; error rate 89%; model recursive/flint-v1.0:free",
-      "status": "error",
-      "consecutiveFailures": 5,
+      "reason": "healthy",
+      "explain": "openrouter: breaker closed (healthy); p50 3371 ms; error rate 47%; model meta/muse-ember-1.1:free",
+      "status": "ok",
+      "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
@@ -51,7 +51,7 @@
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "gemini: breaker closed (healthy); p50 561 ms; error rate 3%; model gemini-2.5-flash",
+      "explain": "gemini: breaker closed (healthy); p50 14224 ms; error rate 0%; model gemma-4-26b-a4b-it",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,

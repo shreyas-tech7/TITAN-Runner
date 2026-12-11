@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-23",
+  "events": 9,
+  "byType": {
+    "pulse.started": 2,
+    "routing.decision": 1,
+    "research.written": 1,
+    "retention.events-compacted": 1,
+    "pulse.finished": 2,
+    "checkpoint.written": 2
+  },
+  "byOutcome": {
+    "routed": 1,
+    "written": 1,
+    "ok": 2,
+    "pushed": 2
+  },
+  "byFailureClass": {},
+  "calls": 0,
+  "tokens": 0
+}

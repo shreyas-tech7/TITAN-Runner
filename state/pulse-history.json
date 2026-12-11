@@ -2,7 +2,79 @@
   "version": 1,
   "pulses": [
     {
-      "at": "2026-10-23T20:48:31.068Z",
+      "at": "2026-11-18T06:59:22.460Z",
+      "durationMs": 1149,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-18T16:22:48.550Z",
+      "durationMs": 495,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-18T23:01:59.847Z",
+      "durationMs": 401,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-19T04:14:02.400Z",
+      "durationMs": 1854,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-19T13:29:35.572Z",
+      "durationMs": 428,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-19T21:45:52.564Z",
+      "durationMs": 331,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-20T02:56:16.679Z",
+      "durationMs": 1792,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-20T11:17:56.518Z",
+      "durationMs": 546,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-20T19:13:42.397Z",
       "durationMs": 397,
       "status": "ok",
       "tasksClaimed": 0,
@@ -11,8 +83,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-23T21:04:24.589Z",
-      "durationMs": 352,
+      "at": "2026-11-21T00:50:47.323Z",
+      "durationMs": 2315,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -20,178 +92,7 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-23T21:20:28.627Z",
-      "durationMs": 402,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T21:36:25.127Z",
-      "durationMs": 348,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T21:43:01.337Z",
-      "durationMs": 385,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T21:58:27.502Z",
-      "durationMs": 503,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T22:14:25.242Z",
-      "durationMs": 902,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T22:30:25.142Z",
-      "durationMs": 398,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T22:46:24.111Z",
-      "durationMs": 373,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T23:02:24.758Z",
-      "durationMs": 310,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T23:18:22.669Z",
-      "durationMs": 412,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T23:34:25.808Z",
-      "durationMs": 462,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-23T23:50:25.295Z",
-      "durationMs": 374,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T00:04:44.850Z",
-      "durationMs": 1671,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T00:20:25.722Z",
-      "durationMs": 380,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T00:36:22.923Z",
-      "durationMs": 356,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T00:52:23.662Z",
-      "durationMs": 360,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T01:08:23.995Z",
-      "durationMs": 327,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T01:24:24.596Z",
-      "durationMs": 474,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T01:40:25.482Z",
-      "durationMs": 339,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T01:56:23.140Z",
-      "durationMs": 363,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-24T04:41:58.761Z",
+      "at": "2026-11-21T08:10:05.264Z",
       "durationMs": 392,
       "status": "ok",
       "tasksClaimed": 0,
@@ -200,8 +101,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-24T09:09:51.433Z",
-      "durationMs": 411,
+      "at": "2026-11-21T16:11:41.444Z",
+      "durationMs": 435,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -209,8 +110,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-24T13:22:03.476Z",
-      "durationMs": 332,
+      "at": "2026-11-21T21:41:24.124Z",
+      "durationMs": 372,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -218,8 +119,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-24T16:52:07.265Z",
-      "durationMs": 343,
+      "at": "2026-11-22T01:39:50.029Z",
+      "durationMs": 1116,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -227,8 +128,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-24T19:22:33.665Z",
-      "durationMs": 491,
+      "at": "2026-11-22T08:53:19.780Z",
+      "durationMs": 339,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -236,160 +137,7 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-24T21:48:40.945Z",
-      "durationMs": 449,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T00:10:07.566Z",
-      "durationMs": 1218,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T04:47:36.922Z",
-      "durationMs": 378,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T09:41:40.733Z",
-      "durationMs": 405,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T13:57:05.111Z",
-      "durationMs": 472,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T17:34:54.624Z",
-      "durationMs": 334,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T19:59:32.755Z",
-      "durationMs": 378,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-25T22:29:21.472Z",
-      "durationMs": 399,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-26T00:40:45.540Z",
-      "durationMs": 1043,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-26T05:24:27.377Z",
-      "durationMs": 340,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-26T11:27:23.605Z",
-      "durationMs": 326,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-26T17:36:04.505Z",
-      "durationMs": 465,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-26T21:55:00.916Z",
-      "durationMs": 441,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-27T01:21:47.786Z",
-      "durationMs": 2590,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-27T06:45:00.654Z",
-      "durationMs": 367,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-27T12:45:58.058Z",
-      "durationMs": 391,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-27T18:37:41.995Z",
-      "durationMs": 384,
-      "status": "ok",
-      "tasksClaimed": 0,
-      "tasksCompleted": 0,
-      "tasksFailed": 0,
-      "modelCalls": 0
-    },
-    {
-      "at": "2026-10-27T22:39:01.960Z",
+      "at": "2026-11-22T17:01:14.462Z",
       "durationMs": 365,
       "status": "ok",
       "tasksClaimed": 0,
@@ -398,8 +146,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-28T01:47:27.928Z",
-      "durationMs": 1357,
+      "at": "2026-11-22T22:29:12.570Z",
+      "durationMs": 414,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -407,8 +155,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-28T08:12:55.769Z",
-      "durationMs": 371,
+      "at": "2026-11-23T03:03:12.143Z",
+      "durationMs": 2258,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -416,8 +164,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-28T15:11:53.094Z",
-      "durationMs": 450,
+      "at": "2026-11-23T12:55:28.185Z",
+      "durationMs": 514,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -425,8 +173,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-28T20:20:50.088Z",
-      "durationMs": 399,
+      "at": "2026-11-24T00:42:20.018Z",
+      "durationMs": 1811,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -434,8 +182,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-29T00:16:40.004Z",
-      "durationMs": 1127,
+      "at": "2026-11-24T10:28:08.020Z",
+      "durationMs": 395,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -443,8 +191,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-29T06:19:42.467Z",
-      "durationMs": 515,
+      "at": "2026-11-24T20:50:11.012Z",
+      "durationMs": 396,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -452,7 +200,25 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-29T13:35:15.581Z",
+      "at": "2026-11-25T04:03:35.501Z",
+      "durationMs": 2089,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-25T14:28:14.410Z",
+      "durationMs": 434,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-25T23:15:22.028Z",
       "durationMs": 455,
       "status": "ok",
       "tasksClaimed": 0,
@@ -461,8 +227,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-29T19:15:49.436Z",
-      "durationMs": 420,
+      "at": "2026-11-26T05:21:18.689Z",
+      "durationMs": 1249,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -470,8 +236,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-29T23:30:58.415Z",
-      "durationMs": 487,
+      "at": "2026-11-26T15:39:33.586Z",
+      "durationMs": 325,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -479,8 +245,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-30T02:59:36.083Z",
-      "durationMs": 3550,
+      "at": "2026-11-27T00:03:03.394Z",
+      "durationMs": 1911,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -488,8 +254,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-30T09:53:37.431Z",
-      "durationMs": 399,
+      "at": "2026-11-27T08:41:11.290Z",
+      "durationMs": 295,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -497,8 +263,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-30T16:38:19.141Z",
-      "durationMs": 387,
+      "at": "2026-11-27T18:29:10.272Z",
+      "durationMs": 344,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -506,8 +272,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-30T21:06:12.232Z",
-      "durationMs": 320,
+      "at": "2026-11-28T01:38:03.832Z",
+      "durationMs": 1128,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -515,8 +281,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-31T00:49:53.551Z",
-      "durationMs": 1933,
+      "at": "2026-11-28T09:28:35.618Z",
+      "durationMs": 350,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -524,8 +290,8 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-31T06:51:36.878Z",
-      "durationMs": 503,
+      "at": "2026-11-28T17:46:04.828Z",
+      "durationMs": 436,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,
@@ -533,8 +299,242 @@
       "modelCalls": 0
     },
     {
-      "at": "2026-10-31T13:31:04.479Z",
-      "durationMs": 364,
+      "at": "2026-11-28T23:32:48.478Z",
+      "durationMs": 289,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-29T03:57:28.467Z",
+      "durationMs": 2029,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-29T13:12:23.543Z",
+      "durationMs": 326,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-29T21:21:12.020Z",
+      "durationMs": 355,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-30T02:53:41.341Z",
+      "durationMs": 1603,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-11-30T13:18:15.044Z",
+      "durationMs": 319,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-01T04:07:07.565Z",
+      "durationMs": 1810,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-01T22:42:46.287Z",
+      "durationMs": 333,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-02T17:52:44.736Z",
+      "durationMs": 1084,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-03T19:25:54.813Z",
+      "durationMs": 1820,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-04T09:58:25.807Z",
+      "durationMs": 1932,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-04T18:56:39.386Z",
+      "durationMs": 367,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-05T01:41:17.702Z",
+      "durationMs": 961,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-05T09:50:02.458Z",
+      "durationMs": 286,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-05T18:42:57.020Z",
+      "durationMs": 333,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-06T00:37:20.953Z",
+      "durationMs": 1682,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-06T08:16:23.070Z",
+      "durationMs": 475,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-06T17:24:42.094Z",
+      "durationMs": 310,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-06T23:34:53.569Z",
+      "durationMs": 339,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-07T04:40:52.934Z",
+      "durationMs": 1881,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-07T16:24:04.666Z",
+      "durationMs": 469,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-08T05:20:59.810Z",
+      "durationMs": 1632,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-08T17:03:31.984Z",
+      "durationMs": 642,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-09T02:40:18.056Z",
+      "durationMs": 1088,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-09T15:33:44.736Z",
+      "durationMs": 346,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-10T05:58:01.060Z",
+      "durationMs": 1037,
+      "status": "ok",
+      "tasksClaimed": 0,
+      "tasksCompleted": 0,
+      "tasksFailed": 0,
+      "modelCalls": 0
+    },
+    {
+      "at": "2026-12-10T22:25:19.274Z",
+      "durationMs": 405,
       "status": "ok",
       "tasksClaimed": 0,
       "tasksCompleted": 0,

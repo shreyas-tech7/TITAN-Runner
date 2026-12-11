@@ -1,12 +1,12 @@
 {
   "contract": "1",
-  "generated_at": "2026-10-12T03:51:05.325Z",
+  "generated_at": "2026-12-03T09:59:44.100Z",
   "providers": {
     "custom_1": {
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -14,7 +14,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -22,7 +22,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -30,23 +30,23 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_public_api"
       }
     },
     "gemini": {
-      "gemini-2.5-flash": {
+      "gemma-4-26b-a4b-it": {
         "status": "healthy",
-        "latency_ms": 708,
-        "checked_at": "2026-10-12T03:51:04.615Z",
+        "latency_ms": 7182,
+        "checked_at": "2026-12-03T09:59:36.918Z",
         "error_class": null
       }
     },
     "groq": {
-      "openai/gpt-oss-20b": {
+      "openai/gpt-oss-120b": {
         "status": "healthy",
-        "latency_ms": 438,
-        "checked_at": "2026-10-12T03:51:02.609Z",
+        "latency_ms": 469,
+        "checked_at": "2026-12-03T09:59:34.750Z",
         "error_class": null
       }
     },
@@ -54,7 +54,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -62,7 +62,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -70,7 +70,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -78,7 +78,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -86,7 +86,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
@@ -94,15 +94,15 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:05.324Z",
+        "checked_at": "2026-12-03T09:59:44.100Z",
         "error_class": "no_key"
       }
     },
     "openrouter": {
-      "apodex/apodex-1.1-mini:free": {
+      "recursive/flint-v1.1:free": {
         "status": "healthy",
-        "latency_ms": 1567,
-        "checked_at": "2026-10-12T03:51:03.048Z",
+        "latency_ms": 1697,
+        "checked_at": "2026-12-03T09:59:35.220Z",
         "error_class": null
       }
     },
@@ -110,7 +110,7 @@
       "*": {
         "status": "not_configured",
         "latency_ms": null,
-        "checked_at": "2026-10-12T03:51:03.048Z",
+        "checked_at": "2026-12-03T09:59:35.220Z",
         "error_class": "no_key"
       }
     }

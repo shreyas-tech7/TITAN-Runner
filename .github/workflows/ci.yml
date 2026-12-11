@@ -27,6 +27,24 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Hygiene (December 2026 cleanup). The secret scan runs in gitleaks.yml.
+      - name: Required files
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore PROJECT_CONTEXT.md DECISIONS.md RUNBOOK.md SCOPE.md evals/cases.jsonl; do
+            if [ ! -f "$f" ]; then echo "::error::Missing required file: $f"; missing=1; fi
+          done
+          grep -qx '@AGENTS.md' CLAUDE.md || { echo "::error::CLAUDE.md must contain the line @AGENTS.md"; missing=1; }
+          exit "$missing"
+
+      - name: No tracked .env file except .env.example
+        run: |
+          set -euo pipefail
+          tracked="$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)"
+          if [ -n "$tracked" ]; then echo "::error::A .env file is tracked. Remove it and rotate its keys."; echo "$tracked"; exit 1; fi
+          echo "No tracked .env file."
+
       - name: Unit tests (dry-run, zero network/credentials required)
         run: npm test
 

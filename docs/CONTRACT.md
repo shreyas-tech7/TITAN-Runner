@@ -72,7 +72,7 @@ The Actions secrets of this repo can hold these provider keys. TITAN writes them
 | `OPENCODE_API_KEY` |
 | `CUSTOM_1_API_KEY` |
 
-The workflow `.github/workflows/secret-presence.yml` runs by hand. It prints `present` or `missing` for each name. It never prints a value. Run it with `workflow_dispatch` to check which keys are set.
+The workflow `.github/workflows/secret-presence.yml` runs by hand. It prints `present` or `missing` for each name. It never prints a value. Use `workflow_dispatch` to check which keys are set.
 
 ### Agent status JSON
 

@@ -1,0 +1,18 @@
+# Line endings: LF in the repo and in the work tree.
+* text=auto eol=lf
+
+# Binary files. Git never changes their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+
+# This test holds raw control bytes on purpose.
+test/security-corpus.test.js -text
