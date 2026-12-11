@@ -1,25 +1,25 @@
 {
   "contract": "1",
-  "generated_at": "2026-12-10T09:32:44.748Z",
+  "generated_at": "2026-12-11T05:50:36.609Z",
   "hosts": {
     "github_actions": {
       "status": "down",
-      "last_check": "2026-12-10T09:32:45.164Z",
+      "last_check": "2026-12-11T05:50:36.967Z",
       "uptime_24h": 0,
       "uptime_7d": 0,
       "uptime_30d": 6.8,
-      "last_pulse_at": "2026-12-10T05:58:09.000Z"
+      "last_pulse_at": "2026-12-10T22:25:28.000Z"
     },
     "github_status": {
       "status": "up",
-      "last_check": "2026-12-10T09:32:44.852Z",
+      "last_check": "2026-12-11T05:50:36.797Z",
       "uptime_24h": 100,
       "uptime_7d": 100,
       "uptime_30d": 100
     },
     "titan_gev": {
       "status": "asleep",
-      "last_check": "2026-12-10T09:33:11.033Z",
+      "last_check": "2026-12-11T05:51:03.943Z",
       "uptime_24h": 100,
       "uptime_7d": 93.8,
       "uptime_30d": 98.6
