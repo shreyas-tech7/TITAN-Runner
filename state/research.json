@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-10T05:58:00.385Z",
+  "lastAttemptAt": "2026-12-11T11:44:06.164Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-10",
-  "lastDigestFile": "state/digests/2026-12-10-research.md",
+  "lastDigestDate": "2026-12-11",
+  "lastDigestFile": "state/digests/2026-12-11-research.md",
   "provider": "groq",
-  "model": "allam-2-7b",
+  "model": "openai/gpt-oss-20b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "Date: 2026-12-10.\n\n## free-tier-llm-landscape\n\n1. Recent changes to free-tier limits: Groq, Together, OpenRouter, Google Gemini, and Hugging Face have updated their free-tier offerings. These changes might impact an agent relying solely on free tiers.\n2. Importance for the system: Ensuring that the agent can continue running on free tiers without exceeding limits is crucial for cost efficiency and scalability.\n3. Verify the updated limits: Research and compare the new limits across providers to identify potential constraints for the agent.\n\n## agent-safety-practice\n\n1. Approval tiers: Implement a tiered approval system for agent updates and modifications to prevent unauthorized changes.\n2. Sandboxing: Utilize a sandbox environment to test and develop agents before deploying them to production, isolating potential risks.\n3. Prompt-injection defenses: Implement measures to prevent malicious prompts from compromising agent behavior and decision-making.\n\n## actions-automation\n\n1. Cron reliability: Ensure that scheduled GitHub Actions using cron jobs are reliable and consistently executed as intended.\n2. Free-minute limits: Monitor and optimize the usage of free minutes to avoid exceedi",
+  "preview": "**Date: 2026-12-11**\n\n---\n\n## 1. free‑tier‑llm‑landscape  \n- **What matters** – Token limits, model availability, and API‑rate caps on free tiers can suddenly drop, causing request failures or throttling.  \n- **Why it matters** – Your autonomous agent relies on uninterrupted LLM calls; a sudden quota hit or model deprecation can halt task execution or force costly fallbacks.  \n- **Worth verifying** – Check each provider’s current free‑tier token allowance, supported models, and any recent policy changes in their official docs or community forums.\n\n## 2. agent‑safety‑practice  \n- **What matters** – Structured approval layers, sandboxed execution, prompt‑injection mitigations, and immutable audit logs form a defense‑in‑depth stack.  \n- **Why it matters** – A coding agent that can write, run, or deploy code without oversight can introduce security or compliance risks, especially when operating on free tiers with limited monitoring.  \n- **Worth verifying** – Confirm that your sandbox truly isolates the agent (no network or file‑system escape) and that audit logs are tamper‑evident and retained long enough for forensic review.\n\n## 3. actions‑automation  \n- **What matters** – GitHub Acti",
   "lastDetail": null
 }
