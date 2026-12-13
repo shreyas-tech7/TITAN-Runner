@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T04:34:08.379Z",
-  "lastAttemptAt": "2026-12-12T04:34:08.379Z",
+  "updatedAt": "2026-12-13T08:41:32.591Z",
+  "lastAttemptAt": "2026-12-13T08:41:32.591Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-12",
-    "file": "state/digests/2026-12-12-research.md",
+    "date": "2026-12-13",
+    "file": "state/digests/2026-12-13-research.md",
     "provider": "groq",
-    "model": "openai/gpt-oss-20b",
+    "model": "allam-2-7b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "## free-tier-llm-landscape\n- What matters: Free‑tier quotas, model availability, and policy changes on Groq, Together, OpenRouter, Google Gemini, Hugging Face.  \n- Why it matters: Limits or model deprecation can cause runtime failures or cost overruns for an all‑free agent.  \n- Worth verifying: Current free‑tier usage caps and any recent policy updates on each provider’s official docs.  \n\n## agent-safety-practice\n- What matters: Multi‑layer safety—approval tiers, sandboxing, prompt‑injection defenses, audit logging.  \n- Why it matters: Prevents runaway code, data leaks, or malicious prompts that could compromise the system.  \n- Worth verifying: That sandboxing is enforced (e.g., container isolation) and that audit logs capture all agent actions.  \n\n## actions-automation\n- What matters: GitHub Actions free‑minute limits, cron job reliability, token permission scopes, supply‑chain hardening features.  \n- Why it matters: Over‑usage of minutes or mis‑configured tokens can block automation; supply‑chain attacks could inject malicious code.  \n- Worth verifying: The current free‑minute allocation and the required token scopes for scheduled workflows."
+    "preview": "## free-tier-llm-landscape\n\n1. Recent changes at Groq:\n   - Groq has increased the free tier limit from 100MB to 500MB.\n   - They have also added new models to the free tier, including GPT-4 and BERT-12.\n   - Verify if these changes are compatible with your agent's requirements and usage.\n\n2. Recent changes at Together:\n   - Together has increased the free tier limit from 200 requests/day to 500 requests/day.\n   - They have removed the \"small\" model from the free tier.\n   - Ensure your agent's usage does not exceed the new request limits.\n\n3. Recent changes at OpenRouter:\n   - OpenRouter has increased the free tier limit from 500MB to 1GB.\n   - They have added new models to the free tier, including GPT-5 and BERT-16.\n   - Assess if these updates align with your agent's requirements and usage.\n\n## agent-safety-practice\n\n1. Approval tiers:\n   - Divide users into approval tiers based on their trustworthiness.\n   - This helps ensure only trusted users can execute advanced agent actions.\n\n2. Sandboxing:\n   - Isolate agent functionality within a sandbox environment.\n   - This prevents unintended consequences from agent actions on the main system.\n\n3. Prompt-injection defenses:\n   - Imple"
   }
 }
