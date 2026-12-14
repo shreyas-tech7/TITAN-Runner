@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-13T08:41:32.591Z",
-  "lastStatus": "written",
-  "lastReason": null,
+  "lastAttemptAt": "2026-12-14T00:11:38.943Z",
+  "lastStatus": "skipped",
+  "lastReason": "empty-response",
   "lastDigestDate": "2026-12-13",
   "lastDigestFile": "state/digests/2026-12-13-research.md",
   "provider": "groq",
@@ -13,5 +13,10 @@
     "actions-automation"
   ],
   "preview": "## free-tier-llm-landscape\n\n1. Recent changes at Groq:\n   - Groq has increased the free tier limit from 100MB to 500MB.\n   - They have also added new models to the free tier, including GPT-4 and BERT-12.\n   - Verify if these changes are compatible with your agent's requirements and usage.\n\n2. Recent changes at Together:\n   - Together has increased the free tier limit from 200 requests/day to 500 requests/day.\n   - They have removed the \"small\" model from the free tier.\n   - Ensure your agent's usage does not exceed the new request limits.\n\n3. Recent changes at OpenRouter:\n   - OpenRouter has increased the free tier limit from 500MB to 1GB.\n   - They have added new models to the free tier, including GPT-5 and BERT-16.\n   - Assess if these updates align with your agent's requirements and usage.\n\n## agent-safety-practice\n\n1. Approval tiers:\n   - Divide users into approval tiers based on their trustworthiness.\n   - This helps ensure only trusted users can execute advanced agent actions.\n\n2. Sandboxing:\n   - Isolate agent functionality within a sandbox environment.\n   - This prevents unintended consequences from agent actions on the main system.\n\n3. Prompt-injection defenses:\n   - Imple",
-  "lastDetail": null
+  "lastDetail": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "chars": 0,
+    "tokensUsed": 2360
+  }
 }
