@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-14T14:24:35.117Z",
-  "lastStatus": "written",
-  "lastReason": null,
+  "lastAttemptAt": "2026-12-15T11:37:48.831Z",
+  "lastStatus": "skipped",
+  "lastReason": "rate_limited",
   "lastDigestDate": "2026-12-14",
   "lastDigestFile": "state/digests/2026-12-14-research.md",
   "provider": "groq",

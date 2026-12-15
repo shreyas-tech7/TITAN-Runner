@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T14:24:35.117Z",
-  "lastAttemptAt": "2026-12-14T14:24:35.117Z",
-  "lastStatus": "written",
-  "lastReason": null,
+  "updatedAt": "2026-12-15T11:37:48.831Z",
+  "lastAttemptAt": "2026-12-15T11:37:48.831Z",
+  "lastStatus": "skipped",
+  "lastReason": "rate_limited",
   "digest": {
     "date": "2026-12-14",
     "file": "state/digests/2026-12-14-research.md",
