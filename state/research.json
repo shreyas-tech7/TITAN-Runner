@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-15T11:37:48.831Z",
-  "lastStatus": "skipped",
-  "lastReason": "rate_limited",
-  "lastDigestDate": "2026-12-14",
-  "lastDigestFile": "state/digests/2026-12-14-research.md",
+  "lastAttemptAt": "2026-12-16T05:15:32.831Z",
+  "lastStatus": "written",
+  "lastReason": null,
+  "lastDigestDate": "2026-12-16",
+  "lastDigestFile": "state/digests/2026-12-16-research.md",
   "provider": "groq",
-  "model": "openai/gpt-oss-20b",
+  "model": "allam-2-7b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "**Date: 2026‑12‑14**\n\n---\n\n## 1. free‑tier‑llm‑landscape  \n- **What matters**: Daily token caps, per‑minute request limits, and the list of models still available on each provider’s free tier.  \n- **Why it matters**: An autonomous agent that relies on uninterrupted inference can stall or fail if a provider suddenly reduces its free quota or removes a model from the free tier.  \n- **Verify**: Check the current free‑tier dashboards for Groq, Together, OpenRouter, Google Gemini, and Hugging Face to confirm token limits, rate limits, and any announced policy changes.\n\n## 2. agent‑safety‑practice  \n- **What matters**: Multi‑layer approval gates, isolated sandbox execution, prompt‑injection mitigations, and immutable audit logs.  \n- **Why it matters**: Autonomous coding agents that generate or execute code can introduce security or compliance risks if they run without containment or oversight.  \n- **Verify**: Ensure that every external API call requires a human sign‑off, that sandbox logs are stored tamper‑evidently, and that prompt‑injection defenses (e.g., prompt sanitization, token limits) are in place.\n\n## 3. actions‑automation  \n- **What matters**: GitHub Actions free‑minute allocat",
+  "preview": "## free-tier-llm-landscape\n\n1. Recent changes: Groq has increased their free tier limit from 100MB to 500MB, while Together has reduced their limit from 10MB to 5MB. OpenRouter has removed their free tier entirely, transitioning users to a 14-day trial. Google Gemini has increased their limit from 10MB to 50MB, but requires users to sign up for an account. Hugging Face has increased their limit from 10MB to 50MB and now requires users to provide their email for account creation.\n\n2. Why it matters: These changes can impact the system's ability to run agents effectively, as the agent might exceed the new limits set by these providers. Agents relying solely on free tiers may need adjustments to accommodate the changes.\n\n3. Verify limits: Check the updated limits for each provider and ensure that the agent's usage doesn't exceed them. If necessary, explore alternative providers or consider upgrading to a paid plan.\n\n## agent-safety-practice\n\n1. Approval tiers: Implement a tiered approval system to ensure that only authorized users can modify the agent's code and configurations, reducing the risk of malicious changes.\n\n2. Sandboxing: Utilize sandboxing techniques to isolate the agent, ",
   "lastDetail": null
 }

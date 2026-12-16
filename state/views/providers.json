@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T11:38:18.898Z",
+  "updatedAt": "2026-12-16T05:15:33.546Z",
   "providers": {
     "groq": {
-      "breaker": "open",
-      "until": "2026-12-15T11:42:48.889Z",
-      "reason": "rate_limited — cooling down after 1 consecutive failure(s)",
-      "explain": "groq: breaker open (rate_limited — cooling down after 1 consecutive failure(s)); p50 848 ms; error rate 30%; model qwen/qwen3.8-27b",
-      "status": "rate_limited",
-      "consecutiveFailures": 1,
+      "breaker": "closed",
+      "until": null,
+      "reason": "healthy",
+      "explain": "groq: breaker closed (healthy); p50 778 ms; error rate 21%; model allam-2-7b",
+      "status": "ok",
+      "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 0,
+        "usedMinute": 1,
         "usedDay": 1,
         "dayLeft": 11999,
         "perDay": 12000
@@ -33,10 +33,10 @@
       }
     },
     "openrouter": {
-      "breaker": "open",
-      "until": "2026-12-15T11:43:18.891Z",
-      "reason": "error — cooling down after 1 consecutive failure(s)",
-      "explain": "openrouter: breaker open (error — cooling down after 1 consecutive failure(s)); p50 2296 ms; error rate 53%; model meta/muse-ember-1.1:free",
+      "breaker": "half-open",
+      "until": null,
+      "reason": "cooldown over after 1 failure(s); next call is a probe",
+      "explain": "openrouter: breaker half-open (cooldown over after 1 failure(s); next call is a probe); p50 2296 ms; error rate 53%; model google/lyria-4",
       "status": "error",
       "consecutiveFailures": 1,
       "lastFailureClass": null,
