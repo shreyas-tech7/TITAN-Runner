@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-17T03:18:58.578Z",
+  "lastAttemptAt": "2026-12-18T00:39:51.821Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-17",
-  "lastDigestFile": "state/digests/2026-12-17-research.md",
+  "lastDigestDate": "2026-12-18",
+  "lastDigestFile": "state/digests/2026-12-18-research.md",
   "provider": "groq",
-  "model": "openai/gpt-oss-120b",
+  "model": "openai/gpt-oss-20b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "## free-tier-llm-landscape\n- **What matters:** Recent adjustments to free‑tier request caps, model availability, and usage‑policy wording at Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Our autonomous agents rely on uninterrupted access to specific models; a lower cap or removed model can cause runtime failures or throttling.  \n- **Verify:** Current free‑tier limits and model lists on each provider’s documentation page (especially any new “fair‑use” clauses).\n\n## agent-safety-practice\n- **What matters:** Tiered approval workflows, container‑based sandboxing, prompt‑injection sanitizers, and immutable audit‑log storage.  \n- **Why it matters:** Prevents runaway code generation, protects the host environment, and gives traceability for debugging or compliance.  \n- **Verify:** That the sandbox image enforces network egress restrictions and that the audit log is write‑once (e.g., append‑only storage).\n\n## actions-automation\n- **What matters:** Changes to GitHub Actions free‑minute quotas, cron schedule precision, token scopes for public repos, and new supply‑chain security checks.  \n- **Why it matters:** Our scheduled agents run as GitHub Actions;",
+  "preview": "**Date: 2026‑12‑18**\n\n---\n\n## free‑tier‑llm‑landscape  \n- **What matters:**  \n  - Groq: free‑tier quota now capped at 1 M tokens/day; no access to newer 8‑billion‑parameter models.  \n  - Together: free tier removed “unlimited” inference; now limited to 500 k tokens/month and requires API key rotation.  \n  - OpenRouter: free tier now requires a minimum 30‑day usage history; certain high‑performance models are excluded.  \n  - Google Gemini: free tier access to Gemini‑Pro is suspended for non‑enterprise accounts; only Gemini‑Free remains.  \n  - Hugging Face: free tier now limits to 1 M requests/month and disables GPU‑accelerated inference for most models.  \n\n- **Why it matters:**  \n  - Your agent may exceed token limits or lose access to the models it relies on, causing runtime failures or degraded performance.  \n  - API key rotation or quota enforcement can break continuous pipelines if not handled programmatically.  \n\n- **One thing worth verifying:**  \n  - Check current token usage and remaining quota for each provider before each run; update your agent’s fallback logic accordingly.\n\n---\n\n## agent‑safety‑practice  \n- **What matters:**  \n  - Approval tiers: implement a manual or semi",
   "lastDetail": null
 }
