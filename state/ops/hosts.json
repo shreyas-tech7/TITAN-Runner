@@ -1,18 +1,18 @@
 {
   "contract": "1",
-  "generated_at": "2026-12-17T19:44:06.517Z",
+  "generated_at": "2026-12-18T00:31:30.584Z",
   "hosts": {
     "github_actions": {
       "status": "down",
-      "last_check": "2026-12-17T19:44:06.946Z",
+      "last_check": "2026-12-18T00:31:30.952Z",
       "uptime_24h": 0,
-      "uptime_7d": 16.7,
-      "uptime_30d": 6.2,
+      "uptime_7d": 15.4,
+      "uptime_30d": 6.1,
       "last_pulse_at": "2026-12-17T16:50:58.000Z"
     },
     "github_status": {
       "status": "up",
-      "last_check": "2026-12-17T19:44:06.678Z",
+      "last_check": "2026-12-18T00:31:30.764Z",
       "uptime_24h": 100,
       "uptime_7d": 100,
       "uptime_30d": 100
