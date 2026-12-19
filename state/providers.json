@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T06:19:20.088Z",
+  "updatedAt": "2026-12-19T12:37:23.401Z",
   "providers": {
     "groq": {
       "id": "groq",
@@ -15,14 +15,14 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "openai/gpt-oss-20b",
+      "model": "openai/gpt-oss-120b",
       "discoveredModels": [
+        "openai/gpt-oss-120b",
         "openai/gpt-oss-20b",
         "allam-2-7b",
-        "qwen/qwen3.8-27b",
-        "openai/gpt-oss-120b"
+        "qwen/qwen3.8-27b"
       ],
-      "modelsDiscoveredAt": "2026-12-18T13:08:58.460Z",
+      "modelsDiscoveredAt": "2026-12-19T12:37:22.729Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -58,8 +58,9 @@
       "consecutiveFailures": 1,
       "cooldownUntil": "2026-12-15T11:43:18.891Z",
       "lastError": "deadline of 30000ms exceeded",
-      "model": "google/lyria-4",
+      "model": "prime-intellect/intellect-4:free",
       "discoveredModels": [
+        "prime-intellect/intellect-4:free",
         "google/lyria-4",
         "scaledown/toolcall-fast:free",
         "~recursive/flint-latest:free",
@@ -78,7 +79,7 @@
         "google/lyria-3-clip-preview",
         "openrouter/free"
       ],
-      "modelsDiscoveredAt": "2026-12-18T13:08:59.119Z",
+      "modelsDiscoveredAt": "2026-12-19T12:37:23.294Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -120,14 +121,14 @@
         "gemini-4-carbon",
         "gemini-4-hydrogen",
         "gemini-4-neon",
+        "gemini-helium",
+        "gemini-4-helium",
         "lyria-3-clip-preview",
         "lyria-3.5",
         "lyria-4",
         "gemini-robotics-er-2-preview",
         "gemini-2.5-computer-use-preview-10-2025",
         "antigravity-preview-05-2026",
-        "antigravity-preview-09-2026",
-        "antigravity-preview-latest",
         "gemini-pro-latest",
         "gemini-2.5-pro",
         "gemini-3.1-pro-preview",
@@ -135,7 +136,7 @@
         "nano-banana-pro-preview",
         "lyria-3-pro-preview"
       ],
-      "modelsDiscoveredAt": "2026-12-18T13:08:59.264Z",
+      "modelsDiscoveredAt": "2026-12-19T12:37:23.400Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -174,7 +175,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public HTTP API for third-party integration.",
+      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
       "lastFailureClass": null
     },
     "opencode": {
