@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T00:39:51.821Z",
-  "lastAttemptAt": "2026-12-18T00:39:51.821Z",
+  "updatedAt": "2026-12-19T01:07:27.621Z",
+  "lastAttemptAt": "2026-12-19T01:07:27.621Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-18",
-    "file": "state/digests/2026-12-18-research.md",
+    "date": "2026-12-19",
+    "file": "state/digests/2026-12-19-research.md",
     "provider": "groq",
     "model": "openai/gpt-oss-20b",
     "topics": [
@@ -14,6 +14,6 @@
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "**Date: 2026‑12‑18**\n\n---\n\n## free‑tier‑llm‑landscape  \n- **What matters:**  \n  - Groq: free‑tier quota now capped at 1 M tokens/day; no access to newer 8‑billion‑parameter models.  \n  - Together: free tier removed “unlimited” inference; now limited to 500 k tokens/month and requires API key rotation.  \n  - OpenRouter: free tier now requires a minimum 30‑day usage history; certain high‑performance models are excluded.  \n  - Google Gemini: free tier access to Gemini‑Pro is suspended for non‑enterprise accounts; only Gemini‑Free remains.  \n  - Hugging Face: free tier now limits to 1 M requests/month and disables GPU‑accelerated inference for most models.  \n\n- **Why it matters:**  \n  - Your agent may exceed token limits or lose access to the models it relies on, causing runtime failures or degraded performance.  \n  - API key rotation or quota enforcement can break continuous pipelines if not handled programmatically.  \n\n- **One thing worth verifying:**  \n  - Check current token usage and remaining quota for each provider before each run; update your agent’s fallback logic accordingly.\n\n---\n\n## agent‑safety‑practice  \n- **What matters:**  \n  - Approval tiers: implement a manual or semi"
+    "preview": "**Date:** 2026‑12‑19  \n\n---\n\n## 1. free‑tier‑llm‑landscape  \n- **What matters:** Recent shifts in free‑tier compute quotas, model availability, and usage terms across Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters to this system:** An autonomous agent that relies solely on free tiers can suddenly hit hard limits or lose access to a model it depends on, causing failures or degraded performance.  \n- **One thing worth verifying:** Confirm the current free‑tier quotas, model list, and any new rate‑limit or policy changes directly from each provider’s official documentation or dashboard.\n\n## 2. agent‑safety‑practice  \n- **What matters:** Implementing layered safety controls—approval tiers, sandboxed execution, prompt‑injection mitigations, and comprehensive audit logging.  \n- **Why it matters to this system:** These measures prevent runaway code execution, protect against malicious prompts, and provide traceability for debugging or compliance.  \n- **One thing worth verifying:** Ensure that sandbox isolation is enforced at the OS level and that audit logs capture both input prompts and executed code paths.\n\n## 3. actions‑automation  \n- **What matters:**"
   }
 }

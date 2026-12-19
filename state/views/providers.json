@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T05:57:02.424Z",
+  "updatedAt": "2026-12-19T01:07:28.695Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1221 ms; error rate 10%; model openai/gpt-oss-20b",
+      "explain": "groq: breaker closed (healthy); p50 1142 ms; error rate 7%; model openai/gpt-oss-20b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
       "quota": {
-        "usedMinute": 0,
+        "usedMinute": 1,
         "usedDay": 1,
         "dayLeft": 11999,
         "perDay": 12000
