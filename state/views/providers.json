@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T06:19:20.092Z",
+  "updatedAt": "2026-12-19T12:40:30.432Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1142 ms; error rate 7%; model openai/gpt-oss-20b",
+      "explain": "groq: breaker closed (healthy); p50 1142 ms; error rate 7%; model openai/gpt-oss-120b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
@@ -36,7 +36,7 @@
       "breaker": "half-open",
       "until": null,
       "reason": "cooldown over after 1 failure(s); next call is a probe",
-      "explain": "openrouter: breaker half-open (cooldown over after 1 failure(s); next call is a probe); p50 2296 ms; error rate 53%; model google/lyria-4",
+      "explain": "openrouter: breaker half-open (cooldown over after 1 failure(s); next call is a probe); p50 2296 ms; error rate 53%; model prime-intellect/intellect-4:free",
       "status": "error",
       "consecutiveFailures": 1,
       "lastFailureClass": null,
