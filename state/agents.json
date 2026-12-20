@@ -20,49 +20,49 @@
       "architecture": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "code-generation": {
-        "score": 1,
+        "score": 0.5,
         "tasksRun": 2,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "refactoring": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "testing": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "debugging": {
         "score": 1,
         "tasksRun": 2,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "documentation": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "security-review": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "performance": {
         "score": 1,
         "tasksRun": 1,
-        "runAt": "2026-12-06T18:11:50.632Z",
+        "runAt": "2026-12-20T15:25:53.031Z",
         "evalVersion": "v1"
       },
       "data-modeling": {
