@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "lastAttemptAt": "2026-12-19T01:07:27.621Z",
+  "lastAttemptAt": "2026-12-20T02:14:18.326Z",
   "lastStatus": "written",
   "lastReason": null,
-  "lastDigestDate": "2026-12-19",
-  "lastDigestFile": "state/digests/2026-12-19-research.md",
+  "lastDigestDate": "2026-12-20",
+  "lastDigestFile": "state/digests/2026-12-20-research.md",
   "provider": "groq",
-  "model": "openai/gpt-oss-20b",
+  "model": "openai/gpt-oss-120b",
   "topicIds": [
     "free-tier-llm-landscape",
     "agent-safety-practice",
     "actions-automation"
   ],
-  "preview": "**Date:** 2026‑12‑19  \n\n---\n\n## 1. free‑tier‑llm‑landscape  \n- **What matters:** Recent shifts in free‑tier compute quotas, model availability, and usage terms across Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters to this system:** An autonomous agent that relies solely on free tiers can suddenly hit hard limits or lose access to a model it depends on, causing failures or degraded performance.  \n- **One thing worth verifying:** Confirm the current free‑tier quotas, model list, and any new rate‑limit or policy changes directly from each provider’s official documentation or dashboard.\n\n## 2. agent‑safety‑practice  \n- **What matters:** Implementing layered safety controls—approval tiers, sandboxed execution, prompt‑injection mitigations, and comprehensive audit logging.  \n- **Why it matters to this system:** These measures prevent runaway code execution, protect against malicious prompts, and provide traceability for debugging or compliance.  \n- **One thing worth verifying:** Ensure that sandbox isolation is enforced at the OS level and that audit logs capture both input prompts and executed code paths.\n\n## 3. actions‑automation  \n- **What matters:**",
+  "preview": "## free-tier-llm-landscape\n- **What matters:** Recent adjustments to free‑tier quotas (e.g., reduced token caps, added request‑rate limits) and the introduction of newer “free‑only” model variants on Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Your autonomous agents rely on uninterrupted access to these APIs; tighter limits or model deprecations can cause sudden failures, increased latency, or unexpected output quality changes.  \n- **One thing worth verifying:** Check each provider’s current free‑tier terms (quota, rate‑limit, model availability) and confirm that the models your pipelines call are still listed as free‑tier‑eligible.  \n\n## agent-safety-practice\n- **What matters:** A layered safety stack—(1) multi‑level approval (human‑in‑the‑loop for code‑gen before execution), (2) sandboxed runtime (container or VM isolation), (3) prompt‑injection mitigations (input sanitisation, role‑based prompting), and (4) immutable audit logs.  \n- **Why it matters:** Autonomous coding agents can produce harmful or costly code; without strict gating they may breach security policies, consume excess resources, or corrupt data.  \n- **One thing worth verify",
   "lastDetail": null
 }
