@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T07:56:06.047Z",
+  "updatedAt": "2026-12-21T17:48:41.711Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 1105 ms; error rate 4%; model openai/gpt-oss-20b",
+      "explain": "groq: breaker closed (healthy); p50 585 ms; error rate 3%; model openai/gpt-oss-20b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
@@ -35,10 +35,10 @@
     "openrouter": {
       "breaker": "half-open",
       "until": null,
-      "reason": "cooldown over after 1 failure(s); next call is a probe",
-      "explain": "openrouter: breaker half-open (cooldown over after 1 failure(s); next call is a probe); p50 2296 ms; error rate 53%; model prime-intellect/intellect-4:free",
+      "reason": "cooldown over after 2 failure(s); next call is a probe",
+      "explain": "openrouter: breaker half-open (cooldown over after 2 failure(s); next call is a probe); p50 2296 ms; error rate 67%; model prime-intellect/intellect-4:free",
       "status": "error",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
@@ -48,12 +48,12 @@
       }
     },
     "gemini": {
-      "breaker": "closed",
+      "breaker": "half-open",
       "until": null,
-      "reason": "healthy",
-      "explain": "gemini: breaker closed (healthy); p50 11998 ms; error rate 0%; model gemma-4-26b-a4b-it",
-      "status": "ok",
-      "consecutiveFailures": 0,
+      "reason": "cooldown over after 1 failure(s); next call is a probe",
+      "explain": "gemini: breaker half-open (cooldown over after 1 failure(s); next call is a probe); p50 11998 ms; error rate 30%; model gemma-4-26b-a4b-it",
+      "status": "error",
+      "consecutiveFailures": 1,
       "lastFailureClass": null,
       "quota": {
         "usedMinute": 0,
