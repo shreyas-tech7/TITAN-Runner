@@ -51,6 +51,9 @@ export function sanitizeText(value) {
     rule.pattern.lastIndex = 0;
     out = out.replace(rule.pattern, REDACTED);
   }
+  // A client or customer label names a private party. Mask the value that follows it.
+  out = out.replace(/\b(?:client|customer|account)(?:\s+name)?\s*[:=]\s*[^\n.;]{2,80}/gi, (m) => `${m.split(/[:=]/)[0].trim()}: ${REDACTED}`);
+  out = out.replace(/\bfor\s+(?:client|customer)\s+[A-Z][^\n.;]{1,60}/g, (m) => `${m.split(/\s+/).slice(0, 2).join(' ')} ${REDACTED}`);
   return out.replace(/\s+/g, ' ').trim();
 }
 

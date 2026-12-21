@@ -79,10 +79,14 @@ The local part needs no token. It reads `config/allow.json`, `DECISIONS.md`, `GO
 
 The builder reads open issues and open pull requests through `src/github.js` only when `GITHUB_TOKEN` is set. The token goes in GitHub Actions secrets only. It never goes into the graph file. The repo loop uses `guardTarget('repo', ...)` so a repo off the allow list is refused with one log line.
 
+## Dashboard read path
+
+`dashboard/app/page.tsx` is a server page. It calls `readContextGraphFile` on `../data/context-graph.json` at build time and passes the graph or null to `DashboardPageClient`. The client bundle makes no graph fetch.
+
 ## Privacy
 
-The builder removes secrets, email addresses, phone numbers and card or id runs from node text. It runs the log privacy scan on the result and fails if a finding remains. `scripts/check-log-privacy.mjs` scans `data/` with the other public inputs.
+The builder removes secrets, email addresses, phone numbers and card or id runs from node text. It also masks a value that follows a client, customer or account label. It runs the log privacy scan on the result and fails if a finding remains. `scripts/check-log-privacy.mjs` scans `data/` with the other public inputs.
 
 ## Dashboard
 
-The Pages dashboard shows a Context panel. The panel reads `data/context-graph.json` at build time. It shows node and edge counts, the build stamp, the hash and the 10 most connected nodes. It adds no fetch at render time. When the file is missing, the panel shows nothing.
+The Pages dashboard shows a Context panel. The server page reads `data/context-graph.json` at build time with `readContextGraphFile`. It shows node and edge counts, the build stamp, the hash and the 10 most connected nodes. It adds no fetch at render time. When the file is missing, the reader returns null and the panel shows nothing.

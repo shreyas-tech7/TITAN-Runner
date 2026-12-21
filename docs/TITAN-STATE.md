@@ -37,6 +37,6 @@ The T2 feature map has 13 rows. It comes from `node scripts/feature-map.mjs --js
 ## Next milestone plan
 
 - T1: Build the safety and privacy wall. This milestone is complete.
-- T2: Build the context graph. This milestone is complete. The graph has 66 nodes and 151 edges on the local build. The T2 feature map has 13 rows: 11 works, 0 broken, 2 untested.
+- T2: Build the context graph. This milestone is complete. The graph has 67 nodes and 153 edges on the local build. The T2 feature map has 13 rows: 11 works, 0 broken, 2 untested.
 - T3: Build radar and briefs. Prove the live paths. Run the judge with one provider key and prove the brief and notification send path with one connected channel.
 - T4: Re-run the feature map and close the open decisions. Keep the deploy path and the dashboard under the same checks.

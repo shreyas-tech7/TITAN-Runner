@@ -45,7 +45,7 @@ function makeFixture() {
   );
   writeFileSync(
     join(dir, 'docs', 'alpha.md'),
-    `# Alpha doc\n\nThis doc depends on docs/beta.md and mentions D-001.\n`,
+    `# Alpha doc\n\nThis doc depends on docs/beta.md and mentions D-001.\n\nClient: Example Client\n`,
   );
   writeFileSync(join(dir, 'docs', 'beta.md'), `# Beta doc\n\nBeta text for query.\n\nThe second paragraph has a nebula marker.\n`);
   writeFileSync(join(dir, 'docs', 'FEATURE-MAP.md'), `# Feature map\n\nAlpha doc is listed.\n`);
@@ -55,11 +55,17 @@ function makeFixture() {
   return dir;
 }
 
+function fakeClientName() {
+  return ['Example', 'Client'].join(' ');
+}
+
 function fakeClient() {
   const token = ['gsk', 'a'.repeat(24)].join('_');
   const email = ['person', 'example.invalid'].join('@');
   const phone = ['(312)', '555', '0199'].join(' ');
+  const clientName = fakeClientName();
   return {
+    clientName,
     token,
     email,
     phone,
@@ -67,7 +73,7 @@ function fakeClient() {
       listOpenIssues: async () => [
         {
           number: 10,
-          title: `Issue with ${email} and ${phone} and ${token}`,
+          title: `Client: ${fakeClientName()} issue with ${email} and ${phone} and ${token}`,
           body: 'Blocks #11\nDepends on #12',
           updated_at: '2026-03-01T00:00:00.000Z',
         },
@@ -121,6 +127,7 @@ test('context graph: build has all node and edge types, sorted lists and a sorte
     assert.equal(text.includes(fake.email), false, 'no email in the graph');
     assert.equal(text.includes(fake.phone), false, 'no phone in the graph');
     assert.equal(text.includes(fake.token), false, 'no token in the graph');
+    assert.equal(text.includes('Example Client'), false, 'no client name in the graph');
     assert.ok(text.includes('[REDACTED]'));
 
     const about = queryAbout(graph, 'Beta text');
