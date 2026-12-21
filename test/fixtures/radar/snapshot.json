@@ -1,0 +1,302 @@
+{
+  "contract": "1",
+  "now": "2026-12-21T12:00:00Z",
+  "repos": [
+    {
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "branch": "main",
+      "ci": {
+        "default_branch_status": "failure"
+      },
+      "pulls": [
+        {
+          "number": 101,
+          "title": "Bump left-pad from 1.0.0 to 1.0.1",
+          "state": "open",
+          "author": {
+            "login": "dependabot[bot]"
+          },
+          "labels": [
+            {
+              "name": "dependencies"
+            }
+          ],
+          "created_at": "2026-12-15T12:00:00Z",
+          "updated_at": "2026-12-16T12:00:00Z",
+          "review_requested": false,
+          "checks": "failure"
+        },
+        {
+          "number": 102,
+          "title": "Update tiny-http to 2.0.1",
+          "state": "open",
+          "author": {
+            "login": "renovate[bot]"
+          },
+          "labels": [
+            {
+              "name": "dependencies"
+            }
+          ],
+          "created_at": "2026-12-16T12:00:00Z",
+          "updated_at": "2026-12-17T12:00:00Z",
+          "review_requested": false,
+          "checks": "failure"
+        },
+        {
+          "number": 103,
+          "title": "Bump fresh package",
+          "state": "open",
+          "author": {
+            "login": "dependabot[bot]"
+          },
+          "labels": [
+            {
+              "name": "dependencies"
+            }
+          ],
+          "created_at": "2026-12-20T12:00:00Z",
+          "updated_at": "2026-12-20T12:00:00Z",
+          "review_requested": false,
+          "checks": "failure"
+        },
+        {
+          "number": 104,
+          "title": "Fresh feature PR",
+          "state": "open",
+          "author": {
+            "login": "shreyas-tech7"
+          },
+          "labels": [],
+          "created_at": "2026-12-20T12:00:00Z",
+          "updated_at": "2026-12-20T12:00:00Z",
+          "review_requested": false,
+          "checks": "success"
+        },
+        {
+          "number": 105,
+          "title": "Old PR with reviewer",
+          "state": "open",
+          "author": {
+            "login": "shreyas-tech7"
+          },
+          "labels": [],
+          "created_at": "2026-12-08T12:00:00Z",
+          "updated_at": "2026-12-10T12:00:00Z",
+          "review_requested": true,
+          "checks": "success"
+        },
+        {
+          "number": 106,
+          "title": "Old PR with no reviewer",
+          "state": "open",
+          "author": {
+            "login": "shreyas-tech7"
+          },
+          "labels": [],
+          "created_at": "2026-12-10T12:00:00Z",
+          "updated_at": "2026-12-14T12:00:00Z",
+          "review_requested": false,
+          "checks": "success"
+        },
+        {
+          "number": 107,
+          "title": "Second old PR with no reviewer",
+          "state": "open",
+          "author": {
+            "login": "shreyas-tech7"
+          },
+          "labels": [],
+          "created_at": "2026-12-09T12:00:00Z",
+          "updated_at": "2026-12-13T12:00:00Z",
+          "review_requested": false,
+          "checks": "pending"
+        },
+        {
+          "number": 108,
+          "title": "Normal old PR with reviewer",
+          "state": "open",
+          "author": {
+            "login": "shreyas-tech7"
+          },
+          "labels": [],
+          "created_at": "2026-12-01T12:00:00Z",
+          "updated_at": "2026-12-02T12:00:00Z",
+          "review_requested": true,
+          "checks": "success"
+        }
+      ],
+      "workflow_runs": [
+        {
+          "workflow": "CI",
+          "conclusion": "failure",
+          "at": "2026-12-21T01:00:00Z"
+        },
+        {
+          "workflow": "CI",
+          "conclusion": "failure",
+          "at": "2026-12-21T06:00:00Z"
+        },
+        {
+          "workflow": "Nightly",
+          "conclusion": "failure",
+          "at": "2026-12-21T02:00:00Z"
+        },
+        {
+          "workflow": "Nightly",
+          "conclusion": "timed_out",
+          "at": "2026-12-21T09:00:00Z"
+        },
+        {
+          "workflow": "Green",
+          "conclusion": "success",
+          "at": "2026-12-21T03:00:00Z"
+        },
+        {
+          "workflow": "Green",
+          "conclusion": "success",
+          "at": "2026-12-21T04:00:00Z"
+        },
+        {
+          "workflow": "Deploy",
+          "conclusion": "failure",
+          "at": "2026-12-21T05:00:00Z"
+        },
+        {
+          "workflow": "Old",
+          "conclusion": "failure",
+          "at": "2026-12-19T05:00:00Z"
+        },
+        {
+          "workflow": "Old",
+          "conclusion": "failure",
+          "at": "2026-12-19T06:00:00Z"
+        }
+      ],
+      "files": {
+        "AGENTS.md": "# Agent rules\n\nRead this file first.\n",
+        "README.md": "# TITAN-Runner\n\n## Quick start\n\n```bash\nnpm test\n```\n",
+        "GOAL.md": "# GOAL.md\n\n## T4: Demo goal\nTarget date: 2026-12-15\n\n## T5: Soon goal\nDeadline: 2026-12-26\n\n## T6: Later goal\nDue date: 2027-02-01\n",
+        "src/app.js": "export const value = 1;\nexport const tokenValue = \"\u0067hp_A1b2C3d4E5f6G7h8I9j0K1l2\";\n",
+        "docs/example-token.md": "# Example token\n\nExample only, not a secret \u0067hp_Z9y8X7w6V5u4T3s2R1q0P9o8\n"
+      },
+      "sentinel_findings": [
+        {
+          "rule": "hardcoded-key",
+          "severity": "High",
+          "path": "src/config.js",
+          "line": 4
+        },
+        {
+          "rule": "unsafe-shell",
+          "severity": "Critical",
+          "path": "scripts/run.sh",
+          "line": 2
+        },
+        {
+          "rule": "debug-flag",
+          "severity": "Low",
+          "path": "src/app.js",
+          "line": 1
+        },
+        {
+          "rule": "weak-http",
+          "severity": "Medium",
+          "path": "src/http.js",
+          "line": 8
+        }
+      ],
+      "lockfiles": {
+        "package-lock.json": [
+          {
+            "advisory": "GHSA-fake-1111",
+            "package": "left-pad",
+            "version": "1.0.0",
+            "severity": "High"
+          },
+          {
+            "advisory": "GHSA-fake-2222",
+            "package": "tiny-http",
+            "version": "2.0.0",
+            "severity": "Medium"
+          }
+        ],
+        "worker/package-lock.json": [],
+        "dashboard/package-lock.json": []
+      },
+      "issues": [
+        {
+          "number": 201,
+          "title": "Old issue with no reply",
+          "state": "open",
+          "created_at": "2026-12-05T12:00:00Z",
+          "updated_at": "2026-12-05T12:00:00Z",
+          "owner_replied_at": null
+        },
+        {
+          "number": 202,
+          "title": "Another old issue",
+          "state": "open",
+          "created_at": "2026-12-01T12:00:00Z",
+          "updated_at": "2026-12-10T12:00:00Z",
+          "owner_replied_at": null
+        },
+        {
+          "number": 203,
+          "title": "Closed old issue",
+          "state": "closed",
+          "created_at": "2026-11-01T12:00:00Z",
+          "updated_at": "2026-11-02T12:00:00Z",
+          "owner_replied_at": null
+        },
+        {
+          "number": 204,
+          "title": "Fresh issue",
+          "state": "open",
+          "created_at": "2026-12-20T12:00:00Z",
+          "updated_at": "2026-12-20T12:00:00Z",
+          "owner_replied_at": null
+        },
+        {
+          "number": 205,
+          "title": "Old issue with owner reply",
+          "state": "open",
+          "created_at": "2026-12-01T12:00:00Z",
+          "updated_at": "2026-12-01T12:00:00Z",
+          "owner_replied_at": "2026-12-20T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "repo": "shreyas-tech7/radar-demo",
+      "branch": "main",
+      "ci": {
+        "default_branch_status": "missing",
+        "present": false
+      },
+      "pulls": [],
+      "workflow_runs": [],
+      "files": {
+        "README.md": "# Radar demo\n\n## Quick start\n\nRun `node demo.mjs`.\n"
+      },
+      "sentinel_findings": [],
+      "lockfiles": {
+        "package-lock.json": []
+      },
+      "issues": []
+    },
+    {
+      "repo": "stranger/unlisted",
+      "branch": "main",
+      "ci": {
+        "default_branch_status": "failure"
+      },
+      "pulls": [],
+      "workflow_runs": [],
+      "files": {},
+      "sentinel_findings": [],
+      "lockfiles": {},
+      "issues": []
+    }
+  ]
+}
