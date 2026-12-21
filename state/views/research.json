@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T02:14:18.326Z",
-  "lastAttemptAt": "2026-12-20T02:14:18.326Z",
+  "updatedAt": "2026-12-21T01:34:48.254Z",
+  "lastAttemptAt": "2026-12-21T01:34:48.254Z",
   "lastStatus": "written",
   "lastReason": null,
   "digest": {
-    "date": "2026-12-20",
-    "file": "state/digests/2026-12-20-research.md",
+    "date": "2026-12-21",
+    "file": "state/digests/2026-12-21-research.md",
     "provider": "groq",
-    "model": "openai/gpt-oss-120b",
+    "model": "openai/gpt-oss-20b",
     "topics": [
       "free-tier-llm-landscape",
       "agent-safety-practice",
       "actions-automation"
     ],
-    "preview": "## free-tier-llm-landscape\n- **What matters:** Recent adjustments to free‑tier quotas (e.g., reduced token caps, added request‑rate limits) and the introduction of newer “free‑only” model variants on Groq, Together, OpenRouter, Google Gemini, and Hugging Face.  \n- **Why it matters:** Your autonomous agents rely on uninterrupted access to these APIs; tighter limits or model deprecations can cause sudden failures, increased latency, or unexpected output quality changes.  \n- **One thing worth verifying:** Check each provider’s current free‑tier terms (quota, rate‑limit, model availability) and confirm that the models your pipelines call are still listed as free‑tier‑eligible.  \n\n## agent-safety-practice\n- **What matters:** A layered safety stack—(1) multi‑level approval (human‑in‑the‑loop for code‑gen before execution), (2) sandboxed runtime (container or VM isolation), (3) prompt‑injection mitigations (input sanitisation, role‑based prompting), and (4) immutable audit logs.  \n- **Why it matters:** Autonomous coding agents can produce harmful or costly code; without strict gating they may breach security policies, consume excess resources, or corrupt data.  \n- **One thing worth verify"
+    "preview": "## 1. free‑tier‑llm‑landscape\n- **What matters** – Free‑tier quotas (token limits, request rates) and model availability can change abruptly.  \n- **Why it matters** – An agent that relies on a single free tier may fail if a provider throttles or removes a model it uses.  \n- **Verify** – Regularly check each provider’s public documentation or status page for updated limits and terms.\n\n## 2. agent‑safety‑practice\n- **What matters** – Layered approval (manual review, staged deployment), sandboxed execution, prompt‑injection mitigations, and comprehensive audit logs.  \n- **Why it matters** – These controls prevent runaway code, data leaks, and malicious manipulation of the agent’s behavior.  \n- **Verify** – Test that sandbox policies block network access and that audit logs capture all code‑generation events.\n\n## 3. actions‑automation\n- **What matters** – GitHub Actions’ free‑minute caps, cron job reliability, token permission scopes, and supply‑chain hardening (e.g., `actions/checkout` security).  \n- **Why it matters** – Over‑reaching minutes or mis‑configured tokens can halt scheduled workflows or expose secrets.  \n- **Verify** – Monitor workflow run times against the free‑minute quo"
   }
 }
