@@ -11,7 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { loadAllowList } from '../src/security/allowlist.js';
-import { loadIntakeAllow, processInput } from './intake.mjs';
+import { hasPrivateData, loadIntakeAllow, processInput } from './intake.mjs';
 
 export const DEFAULT_FIXTURES = join('test', 'fixtures', 'intake');
 
@@ -54,6 +54,7 @@ export function runIntakeCheck(dir = DEFAULT_FIXTURES, opts = {}) {
     });
     const outputText = JSON.stringify(result);
     privateOutput.push(outputText);
+    if (hasPrivateData(outputText)) leaks.push({ case: row.case, rule: 'private pattern in parser output' });
     for (const forbidden of row.private_forbidden ?? []) {
       if (outputText.includes(forbidden)) leaks.push({ case: row.case, rule: 'private value in parser output' });
     }

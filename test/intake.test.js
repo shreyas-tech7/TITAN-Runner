@@ -12,6 +12,7 @@ import {
   buildQueue,
   evaluateIssue,
   hasPrivateData,
+  isValidIsoDate,
   loadIntakeAllow,
   mergeQueueItems,
   parseTaskBody,
@@ -124,6 +125,38 @@ test('body parser reads one paragraph goal, multiple done when lines and an opti
   assert.equal(parsed.deadline, '2026-12-31');
   const none = parseTaskBody(`repo: ${REPO}\ngoal: Ship it.\ndone when:\n- One check.\ndeadline: not-a-date\n`);
   assert.equal(none.deadline, null);
+  assert.equal(isValidIsoDate('2026-12-31'), true);
+  assert.equal(isValidIsoDate('2028-02-29'), true);
+  assert.equal(isValidIsoDate('2026-02-31'), false);
+  assert.equal(isValidIsoDate('2026-13-01'), false);
+  const impossible = parseTaskBody(`repo: ${REPO}\ngoal: Ship it.\ndone when:\n- One check.\ndeadline: 2026-02-31\n`);
+  assert.equal(impossible.deadline, null);
+});
+
+test('private data in a repo line or title never leaks into an item or CLI output', () => {
+  const body = `repo: ${testEmail}\ngoal: Ship the parser.\ndone when:\n- One check.\n`;
+  const item = evaluateIssue({ issue: makeIssue({ title: `Contact ${testEmail}`, body }), action: null, changes: null }, { allow, intakeAllow });
+  assert.equal(item.state, 'refused');
+  assert.equal(item.refuse_reason, 'private_data');
+  assert.equal(item.repo, '');
+  assert.equal(item.id, 'unknown#9100');
+  assert.equal(item.title, 'Refused task');
+  assert.equal(JSON.stringify(item).includes(testEmail), false);
+  const dir = mkdtempSync(join(tmpdir(), 'titan-intake-private-'));
+  try {
+    const payloadPath = join(dir, 'payload.json');
+    const queuePath = join(dir, 'queue.json');
+    writeFileSync(payloadPath, JSON.stringify({ action: 'opened', issue: makeIssue({ title: `Contact ${testEmail}`, body }) }));
+    const cli = runNode('scripts/intake.mjs', ['--payload', payloadPath, '--out', queuePath, '--json']);
+    assert.equal(cli.status, 0, cli.stderr);
+    assert.equal(cli.stdout.includes(testEmail), false);
+    assert.equal(cli.stderr.includes(testEmail), false);
+    const json = JSON.parse(cli.stdout);
+    assert.equal(json.items[0].refuse_reason, 'private_data');
+    assert.equal(existsSync(queuePath), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('issue number and repo are the idempotent key and an edited task updates in place', () => {

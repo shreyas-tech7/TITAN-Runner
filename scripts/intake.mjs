@@ -28,6 +28,7 @@ export const REFUSE_REASONS = Object.freeze([
   'private_data',
 ]);
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 function byString(a, b) {
   return a < b ? -1 : a > b ? 1 : 0;
@@ -73,6 +74,22 @@ export function hasPrivateData(text) {
   return false;
 }
 
+/** True only for a real calendar date in YYYY-MM-DD form. */
+export function isValidIsoDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+/** Keep a repo value only when it has the safe owner/repo shape and no private data. */
+export function safeRepoName(value) {
+  const text = String(value ?? '').trim();
+  if (!REPO_PATTERN.test(text)) return '';
+  if (hasPrivateData(text)) return '';
+  return text;
+}
+
 /** Parse repo, goal, done when lines and optional ISO deadline from an issue body. */
 export function parseTaskBody(body) {
   const text = String(body ?? '').replace(/\r\n?/g, '\n');
@@ -98,7 +115,7 @@ export function parseTaskBody(body) {
         if (key.value) parsed.done_when.push(key.value.replace(/^\s*[-*]\s*/, '').trim());
       } else if (key.key === 'deadline') {
         const raw = key.value.replace(/^`|`$/g, '').trim();
-        parsed.deadline = /^\d{4}-\d{2}-\d{2}$/.test(raw) && Number.isFinite(Date.parse(`${raw}T00:00:00Z`)) ? raw : null;
+        parsed.deadline = isValidIsoDate(raw) ? raw : null;
         field = null;
       }
       continue;
@@ -170,7 +187,7 @@ export function evaluateIssue(record, { allow, intakeAllow, existingItems = [] }
       ignored: true,
       reason: ignored,
       issue_number: Number.isInteger(Number(issue?.number)) ? Number(issue.number) : null,
-      repo: parseTaskBody(issue?.body).repo || '',
+      repo: safeRepoName(parseTaskBody(issue?.body).repo),
     };
   }
   const number = Number(issue?.number);
@@ -186,12 +203,13 @@ export function evaluateIssue(record, { allow, intakeAllow, existingItems = [] }
   const login = loginOf(issue);
   const owners = intakeAllow?.owners ?? [];
   const allowedRepos = allow?.repos ?? [];
-  const existing = existingItems.find((item) => item.id === `${repo || 'unknown'}#${issueNumber}`);
+  const storedRepo = privateHit ? safeRepoName(repo) : repo;
+  const existing = existingItems.find((item) => item.id === `${storedRepo || 'unknown'}#${issueNumber}`);
 
   const base = {
     issue_number: issueNumber,
     title: safeTitle,
-    repo: repo || '',
+    repo: storedRepo || '',
     goal: privateHit ? '' : parsed.goal,
     done_when: privateHit ? [] : parsed.done_when,
     deadline: privateHit ? null : parsed.deadline,
