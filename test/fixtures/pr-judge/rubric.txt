@@ -1,0 +1,6 @@
+1. The milestone checks pass with real numbers.
+2. No personal data in any public file, issue or Pages build.
+3. Login gates kept.
+4. No route bypasses approvals.
+5. No secret.
+6. worker/ and dashboard/ are untouched.

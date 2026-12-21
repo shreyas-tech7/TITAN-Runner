@@ -1,0 +1,16 @@
+diff --git a/docs/judge-note.md b/docs/judge-note.md
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/docs/judge-note.md
+@@ -0,0 +1,2 @@
++# Judge note
++This fixture is a clean documentation change.
+diff --git a/docs/judge-check.md b/docs/judge-check.md
+new file mode 100644
+index 0000000..4444444
+--- /dev/null
++++ b/docs/judge-check.md
+@@ -0,0 +1,2 @@
++# Judge check
++This fixture touches no code.

@@ -1,0 +1,62 @@
+name: Judge
+
+# A strict pull request judge from a model family that is not Freebuff's.
+# It reads a pull request URL and a rubric. It posts one comment on that pull
+# request with each rubric check, the verdict, one line of evidence, the score,
+# the model name, and the model family. It never edits code.
+#
+# Manual run: Actions -> Judge -> Run workflow, then give pr_url and rubric.
+# Dispatch: repository_dispatch with type "judge" and client_payload.pr_url
+# and client_payload.rubric.
+#
+# Provider keys come from Actions secrets: GROQ_API_KEY (first choice),
+# OPENROUTER_API_KEY, GEMINI_API_KEY, HF_API_KEY. Optional model override:
+# GROQ_MODEL, OPENROUTER_MODEL, GEMINI_MODEL, HF_MODEL. All names are listed
+# in .env.example.
+on:
+  workflow_dispatch:
+    inputs:
+      pr_url:
+        description: "URL of a pull request in a public repository of the owner."
+        required: true
+        type: string
+      rubric:
+        description: "One rubric check per line."
+        required: true
+        type: string
+  repository_dispatch:
+    types: [judge]
+
+# Skills in Actions run at T0 and T1 only (docs/CONTRACT.md, docs/RUNNER_HANDOFF.md).
+env:
+  TITAN_COMPUTER_MAX_TIER: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # post one comment on the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the judge
+        env:
+          # Untrusted values reach the script through env only.
+          PR_URL: ${{ github.event.client_payload.pr_url || inputs.pr_url }}
+          RUBRIC: ${{ github.event.client_payload.rubric || inputs.rubric }}
+          PR_JUDGE_OWNER: shreyas-tech7
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          HF_API_KEY: ${{ secrets.HF_API_KEY }}
+          HF_MODEL: ${{ secrets.HF_MODEL }}
+        run: python3 scripts/pr_judge.py
