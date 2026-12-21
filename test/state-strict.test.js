@@ -18,7 +18,7 @@ import { FakeGitHub } from '../src/fakes/fakeGitHub.js';
 import { checkStateDir, checkStateFile } from '../scripts/check-state.mjs';
 import { STATE_FILES, findLooseObjects, schemaFor } from '../src/state/strict.js';
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 const T0 = Date.parse('2026-04-01T09:00:00.000Z');
 const at = (offsetMs) => () => new Date(T0 + offsetMs);
 const issue = (number, title, body, extra = {}) => ({ number, title, body, user: OWNER, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [], ...extra });
@@ -41,7 +41,7 @@ function world(issues, rules, control) {
     mkdirSync(stateDir, { recursive: true });
     writeFileSync(join(stateDir, 'control.json'), JSON.stringify({ version: 1, killSwitch: false, drain: false, safeMode: false, autonomy: control, updatedAt: '2026-04-01T08:00:00.000Z', updatedBy: 'test', reason: 'test' }));
   }
-  const github = new FakeGitHub({ fixture: { issues }, repository: 'owner-login/repo' });
+  const github = new FakeGitHub({ fixture: { issues }, repository: 'shreyas-tech7/TITAN-Runner' });
   const fake = new FakeProviderAgent({ script: script(rules), quiet: true });
   const deps = (extra = {}) => ({ stateDir, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, now: at(0), ...extra });
   return { stateDir, github, deps, cleanup: () => rmSync(stateDir, { recursive: true, force: true }) };

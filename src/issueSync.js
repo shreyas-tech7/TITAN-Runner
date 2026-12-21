@@ -30,7 +30,7 @@ import { listOpenTaskIssues, listIssueComments } from './github.js';
 import { config } from './config.js';
 import { authorizeActor, authorizationContextFrom } from './security/authorization.js';
 import {
-  authorizeIssueTask, taskLabelFrom, selfImproveLabelFrom, ignoredLabelFrom,
+  ALLOW_LIST, authorizeIssueTask, guardTarget, issueRepoFrom, taskLabelFrom, selfImproveLabelFrom, ignoredLabelFrom,
 } from './security/allowlist.js';
 import { parseTitanCommand } from './control/commands.js';
 import { transition, isTerminal, PRIORITIES } from './task/lifecycle.js';
@@ -101,16 +101,15 @@ function findDuplicate(tasks, key, nowMs, windowMs) {
  * @returns {Promise<{ state: object, added: number, ignored: number, ignoredIssues: number[], duplicates: string[], issues: object[] }>}
  */
 /** The label that marks an Issue from an author that Runner does not trust. */
-export const IGNORED_LABEL = 'titan-ignored';
 const MAX_IGNORE_LABELS_PER_PULSE = 10;
 
 export async function syncIssuesIntoTasks(tasksState, deps = {}) {
   const listIssues = deps.listIssues ?? listOpenTaskIssues;
   const authz = deps.authz ?? defaultAuthz();
-  const allow = deps.allow ?? null;
-  const taskLabel = allow ? taskLabelFrom(allow) : 'titan-task';
-  const selfImproveLabel = allow ? selfImproveLabelFrom(allow) : 'titan-self-improve';
-  const ignoredLabel = allow ? ignoredLabelFrom(allow) : IGNORED_LABEL;
+  const allow = deps.allow ?? ALLOW_LIST;
+  const taskLabel = taskLabelFrom(allow);
+  const selfImproveLabel = selfImproveLabelFrom(allow);
+  const ignoredLabel = ignoredLabelFrom(allow);
   const now = deps.now ?? (() => new Date());
   const events = deps.events ?? null;
   const windowMs = deps.duplicateWindowMs ?? DEFAULT_DUPLICATE_WINDOW_MS;
@@ -128,7 +127,19 @@ export async function syncIssuesIntoTasks(tasksState, deps = {}) {
     const id = `issue-${issue.number}`;
     if (known.has(id)) continue;
 
-    const auth = allow ? authorizeIssueTask(issue, authz, allow) : authorizeActor(issue, authz);
+    const repo = issueRepoFrom(issue);
+    if (repo && !guardTarget('repo', repo, allow, log)) {
+      ignoredIssues.push(issue.number);
+      ignoredObjects.push(issue);
+      continue;
+    }
+    const issueUrl = issue.repository_url || issue.html_url;
+    if (issueUrl && !guardTarget('target', issueUrl, allow, log)) {
+      ignoredIssues.push(issue.number);
+      ignoredObjects.push(issue);
+      continue;
+    }
+    const auth = authorizeIssueTask(issue, authz, allow);
     if (!auth.ok) {
       ignoredIssues.push(issue.number);
       ignoredObjects.push(issue);

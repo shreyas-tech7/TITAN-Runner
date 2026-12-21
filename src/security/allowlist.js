@@ -77,8 +77,8 @@ export function authorizeIssueTask(issue, authz, allow = ALLOW_LIST) {
   }
   const login = typeof issue?.user?.login === 'string' ? issue.user.login.toLowerCase() : null;
   const owner = typeof authz?.repoOwner === 'string' ? authz.repoOwner.toLowerCase() : null;
-  if (!login || !owner || login !== owner) {
-    return { ok: false, reason: 'author is not the owner account', login };
+  if (!login || !owner || login !== owner || !isSenderAllowed(allow, login)) {
+    return { ok: false, reason: 'author is not the owner account on the allow list', login };
   }
   return authorizeActor(issue, { allowlist: [], repoOwner: owner, trustAssociations: false });
 }

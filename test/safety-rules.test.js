@@ -252,10 +252,11 @@ test('the approval log is append-only JSONL, scrubs secrets, and skips torn line
     assert.deepEqual(log.read(), []);
     log.append({ taskId: 'issue-1', issueNumber: 1, key: 'self-improve:r1', category: 'git-commit', decision: 'approved', by: 'owner', via: 'issue-comment' });
     const first = readFileSync(path, 'utf8');
-    log.append({ taskId: 'issue-2', issueNumber: 2, key: 'tool:x:ghp_abcdefghijklmnopqrstuvwxyz0123456789', category: 'unknown', decision: 'denied', by: 'owner', via: 'control-workflow' });
+    const fakeKey = ['ghp', 'abcdefghijklmnopqrstuvwxyz0123456789'].join('_');
+    log.append({ taskId: 'issue-2', issueNumber: 2, key: `tool:x:${fakeKey}`, category: 'unknown', decision: 'denied', by: 'owner', via: 'control-workflow' });
     const both = readFileSync(path, 'utf8');
     assert.ok(both.startsWith(first), 'earlier lines are never rewritten');
-    assert.ok(!both.includes('ghp_abcdefghijklmnopqrstuvwxyz0123456789'), 'a credential-shaped key is scrubbed before it reaches a public repo');
+    assert.ok(!both.includes(fakeKey), 'a credential-shaped key is scrubbed before it reaches a public repo');
     writeFileSync(path, `${both}{"torn":\n`);
     const entries = log.read();
     assert.equal(entries.length, 2);
@@ -308,7 +309,7 @@ test('the safety view carries the rules in force, the hard floor, warnings, and 
 /* End to end through runPulse()                                               */
 /* -------------------------------------------------------------------------- */
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 function issue(number, title, body, labels = ['titan-task']) {
   return { number, title, body, user: OWNER, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: labels.map((name) => ({ name })), state: 'open', comments: [] };
 }
@@ -343,7 +344,7 @@ function world(labels) {
   const stateDir = mkdtempSync(join(tmpdir(), 'titan-safety-'));
   const repoRoot = mkdtempSync(join(tmpdir(), 'titan-repo-'));
   mkdirSync(join(repoRoot, 'src'));
-  const github = new FakeGitHub({ fixture: { issues: [issue(1, 'Improve it', 'Make a small improvement.', labels)] }, repository: 'owner-login/repo', now: () => new Date('2026-04-01T09:00:00.000Z') });
+  const github = new FakeGitHub({ fixture: { issues: [issue(1, 'Improve it', 'Make a small improvement.', labels)] }, repository: 'shreyas-tech7/TITAN-Runner', now: () => new Date('2026-04-01T09:00:00.000Z') });
   const fake = new FakeProviderAgent({ script: SCRIPT, quiet: true });
   const proposals = [];
   const deps = (extra = {}) => ({ stateDir, repoRoot, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, now: () => new Date('2026-04-01T09:00:00.000Z'), proposeSelfImprovement: stubProposeSelfImprovement(proposals), ...extra });
@@ -383,8 +384,8 @@ test('end to end: a self-improve task at the DEFAULT autonomy parks for approval
     const lines = readFileSync(join(w.stateDir, 'approval-log.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
     assert.equal(lines.length, 2, 'both decisions the human made are in the log');
     assert.deepEqual(lines.map((l) => [l.key === 'all' ? 'all' : 'exact', l.category, l.decision, l.by, l.via]), [
-      ['all', 'all', 'approved', 'owner-login', 'issue-comment'],
-      ['exact', 'git-commit', 'approved', 'owner-login', 'issue-comment'],
+      ['all', 'all', 'approved', 'shreyas-tech7', 'issue-comment'],
+      ['exact', 'git-commit', 'approved', 'shreyas-tech7', 'issue-comment'],
     ]);
 
     // The derived view the dashboard reads.

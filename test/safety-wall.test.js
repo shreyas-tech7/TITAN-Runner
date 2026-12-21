@@ -104,7 +104,17 @@ test('a repo not on the allow list is refused with one log line and a repo on th
   assert.equal(lines.length, 1);
 });
 
-test('a repo on the allow list is accepted by the intake path', async () => {
+test('intake refuses an issue from a repo not on the allow list and accepts one on the list', async () => {
+  const refusedState = { tasks: [] };
+  const refused = await syncIssuesIntoTasks(refusedState, {
+    allow: ALLOW_LIST,
+    authz,
+    listIssues: async () => [issue(1, { html_url: 'https://github.com/stranger/other-repo/issues/1', repository_url: 'https://api.github.com/repos/stranger/other-repo' })],
+  });
+  assert.equal(refused.added, 0);
+  assert.equal(refused.ignored, 1);
+  assert.equal(refusedState.tasks.length, 0);
+
   const allowedState = { tasks: [] };
   const allowed = await syncIssuesIntoTasks(allowedState, {
     allow: ALLOW_LIST,

@@ -9,14 +9,14 @@ import { FakeGitHub } from '../src/fakes/fakeGitHub.js';
 import { StateStore } from '../src/state/store.js';
 import { readEventsDir } from '../src/observability/events.js';
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 function issue(number, title, body, extra = {}) {
   return { number, title, body, user: OWNER, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], ...extra };
 }
 
 function world({ issues = [], script = happyPathScript(), pulseId = 'p1', now } = {}) {
   const stateDir = mkdtempSync(join(tmpdir(), 'titan-engine-'));
-  const github = new FakeGitHub({ fixture: { issues }, repository: 'owner-login/repo' });
+  const github = new FakeGitHub({ fixture: { issues }, repository: 'shreyas-tech7/TITAN-Runner' });
   const fake = new FakeProviderAgent({ script, quiet: true });
   const deps = (extra = {}) => ({ stateDir, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, pulseId, now, ...extra });
   const tasks = () => JSON.parse(readFileSync(join(stateDir, 'tasks.json'), 'utf8')).tasks;
@@ -102,7 +102,7 @@ test('kill switch: the pulse reconciles and heartbeats but claims nothing and ca
   try {
     const store = new StateStore({ stateDir: w.stateDir });
     store.ensureLayout();
-    store.saveControl({ ...store.loadControl(), killSwitch: true, updatedBy: 'owner-login', reason: 'test' });
+    store.saveControl({ ...store.loadControl(), killSwitch: true, updatedBy: 'shreyas-tech7', reason: 'test' });
     const summary = await runPulse(w.deps());
     assert.equal(summary.tasksClaimed, 0);
     assert.equal(w.fake.calls, 0);
@@ -185,7 +185,7 @@ test('an authorized /titan cancel comment cancels a pending task; a stranger\'s 
     const by = Object.fromEntries(w.tasks().map((t) => [t.id, t.status]));
     assert.equal(by['issue-1'], 'pending');
     assert.equal(by['issue-2'], 'cancelled');
-    assert.ok(w.events().some((e) => e.type === 'control.command' && e.verb === 'cancel' && e.by === 'owner-login' && e.audit));
+    assert.ok(w.events().some((e) => e.type === 'control.command' && e.verb === 'cancel' && e.by === 'shreyas-tech7' && e.audit));
     assert.ok(w.events().some((e) => e.type === 'control.rejected'));
   } finally {
     w.cleanup();

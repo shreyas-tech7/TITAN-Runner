@@ -44,12 +44,15 @@ test('parseLoginList tolerates commas, spaces, @-prefixes, and duplicates', () =
   assert.deepEqual(parseLoginList(undefined), []);
 });
 
+const OWNER_LOGIN = 'shreyas-tech7';
+const intakeCtx = authorizationContextFrom({ repository: `${OWNER_LOGIN}/TITAN-Runner`, taskAuthors: ['trusted-friend'], trustCollaborators: true });
+
 function issue(number, overrides = {}) {
   return {
     number,
     title: `Issue ${number}`,
     body: `Do thing ${number}`,
-    html_url: `https://github.com/owner-login/r/issues/${number}`,
+    html_url: `https://github.com/${OWNER_LOGIN}/TITAN-Runner/issues/${number}`,
     updated_at: '2026-01-01T00:00:00.000Z',
     labels: [{ name: 'titan-task' }],
     user: { login: 'stranger' },
@@ -58,29 +61,29 @@ function issue(number, overrides = {}) {
   };
 }
 
-test('intake: unauthorized issues are ignored (no task, no model call), authorized ones become tasks, PRs are skipped', async () => {
+test('intake: only the owner account with an allowed label becomes a task; strangers, collaborators and PRs are skipped', async () => {
   const state = { tasks: [] };
   const issues = [
     issue(1), // stranger
-    issue(2, { user: { login: 'owner-login' }, author_association: 'OWNER' }),
+    issue(2, { user: { login: OWNER_LOGIN }, author_association: 'OWNER' }),
     issue(3, { user: { login: 'colleague' }, author_association: 'COLLABORATOR' }),
-    issue(4, { user: { login: 'owner-login' }, author_association: 'OWNER', pull_request: { url: 'x' } }),
+    issue(4, { user: { login: OWNER_LOGIN }, author_association: 'OWNER', pull_request: { url: 'x' } }),
     issue(5, { user: { login: 'contrib' }, author_association: 'CONTRIBUTOR' }),
   ];
-  const result = await syncIssuesIntoTasks(state, { listIssues: async () => issues, authz: ctx });
-  assert.equal(result.added, 2);
-  assert.equal(result.ignored, 2);
-  assert.deepEqual(result.ignoredIssues, [1, 5]);
-  assert.deepEqual(state.tasks.map((t) => t.id), ['issue-2', 'issue-3']);
-  assert.equal(state.tasks[0].author, 'owner-login');
+  const result = await syncIssuesIntoTasks(state, { listIssues: async () => issues, authz: intakeCtx });
+  assert.equal(result.added, 1);
+  assert.equal(result.ignored, 3);
+  assert.deepEqual(result.ignoredIssues, [1, 3, 5]);
+  assert.deepEqual(state.tasks.map((t) => t.id), ['issue-2']);
+  assert.equal(state.tasks[0].author, OWNER_LOGIN);
   assert.equal(state.tasks[0].status, 'pending');
 });
 
 test('intake: an ignored issue is not remembered as a task, so a later authorized edit cannot be confused with it', async () => {
   const state = { tasks: [] };
-  await syncIssuesIntoTasks(state, { listIssues: async () => [issue(9)], authz: ctx });
+  await syncIssuesIntoTasks(state, { listIssues: async () => [issue(9)], authz: intakeCtx });
   assert.equal(state.tasks.length, 0);
   // Same number, now filed by the owner (e.g. the stranger's issue was closed and the owner re-filed).
-  await syncIssuesIntoTasks(state, { listIssues: async () => [issue(9, { user: { login: 'owner-login' }, author_association: 'OWNER' })], authz: ctx });
+  await syncIssuesIntoTasks(state, { listIssues: async () => [issue(9, { user: { login: OWNER_LOGIN }, author_association: 'OWNER' })], authz: intakeCtx });
   assert.equal(state.tasks.length, 1);
 });

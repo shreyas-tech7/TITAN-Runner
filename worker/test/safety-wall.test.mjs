@@ -6,6 +6,10 @@ import { isAllowedIssue, isAllowedWorkerRepo } from '../src/lib/allow.js';
 import { mirrorGithubIssues, dispatchQueuedTasks } from '../src/tasks.js';
 import { routeEvents } from '../src/connectors/notifyRouter.js';
 import { emitEvent } from '../src/notify.js';
+import { githubClient } from '../src/lib/github.js';
+import { handleStartPing } from '../src/callback.js';
+import { handleTestKey } from '../src/keys.js';
+import { dispatchQueuedVms } from '../src/legacy.js';
 
 const OWNER = 'shreyas-tech7';
 
@@ -27,7 +31,7 @@ test('worker switches are off by default', () => {
   }
 });
 
-test('worker dispatch is off by default: a queued task stays queued and no workflow starts', async (t) => {
+test('worker dispatch is off by default: every dispatch path refuses and no workflow starts', async (t) => {
   const world = new FakeWorld().install(t);
   const env = world.env({ TITAN_ENABLE_WORKER_DISPATCH: '' });
   const id = crypto.randomUUID();
@@ -36,9 +40,22 @@ test('worker dispatch is off by default: a queued task stays queued and no workf
   const out = await dispatchQueuedTasks(env);
   assert.equal(out.dispatched, 0);
   assert.equal(out.disabled, true);
-  assert.equal(world.github.dispatches.length, 0);
   const row = await env.DB.prepare('SELECT status FROM subagents WHERE id = ?').bind(id).first();
   assert.equal(row.status, 'queued');
+
+  await assert.rejects(() => githubClient(env).dispatch('spawn-subagent', { id }), /Workflow dispatch is off/);
+  const ping = await handleStartPing({ env, requestId: 't1-ping' });
+  assert.equal(ping.status, 502);
+  const selftest = await handleTestKey({ env, requestId: 't1-key' }, 'groq');
+  assert.equal(selftest.status, 502);
+  const vmId = crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO vms (id, brief, status, provider, vcpu, ram_mb, created_at) VALUES (?, 'vm brief', 'requested', 'railway', 1, 512, ?)")
+    .bind(vmId, new Date().toISOString()).run();
+  await dispatchQueuedVms(env);
+  const vm = await env.DB.prepare('SELECT status FROM vms WHERE id = ?').bind(vmId).first();
+  assert.equal(vm.status, 'requested');
+  assert.equal(world.github.dispatches.length, 0);
+  assert.equal(world.trail().filter((line) => line.endsWith('POST /dispatches')).length, 0);
 });
 
 test('worker issue mirror is off by default', async (t) => {

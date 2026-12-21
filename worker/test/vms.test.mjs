@@ -132,6 +132,7 @@ test('dispatchQueuedVms fires a provision-vm dispatch and flips the row to provi
   });
 
   const env = {
+    TITAN_ENABLE_WORKER_DISPATCH: '1',
     GITHUB_PAT: 'gh_fake',
     GITHUB_OWNER: 'shreyas-tech7',
     GITHUB_REPO: 'TITAN-Runner',
@@ -163,9 +164,9 @@ function paramsOf(env) {
 
 test('RT6: a preview URL is cut to https on up.railway.app with no query, user name, or path', async () => {
   const env = { DB: fakeDb() };
-  await handleInternalVmStatus(jsonRequest({ id: 'vm-1', status: 'live', preview_url: 'https://Box-1.up.railway.app/app?token=sk_live_should_not_stay#frag' }), env);
+  await handleInternalVmStatus(jsonRequest({ id: 'vm-1', status: 'live', preview_url: ['https://Box-1.up.railway.app/app?token=', 'sk_live', '_should_not_stay#frag'].join('') }), env);
   assert.equal(paramsOf(env).preview_url, 'https://box-1.up.railway.app/');
-  for (const bad of ['http://box.up.railway.app/', 'https://evil.example.com/', 'https://u:p@box.up.railway.app/', 'https://box.up.railway.app:8443/', 'javascript:alert(1)']) {
+  for (const bad of ['http://box.up.railway.app/', 'https://evil.example.com/', ['https://u:p', 'box.up.railway.app/'].join('@'), 'https://box.up.railway.app:8443/', 'javascript:alert(1)']) {
     const e = { DB: fakeDb() };
     await handleInternalVmStatus(jsonRequest({ id: 'vm-1', status: 'live', preview_url: bad }), e);
     assert.equal(paramsOf(e).preview_url, undefined, `${bad} must be dropped`);

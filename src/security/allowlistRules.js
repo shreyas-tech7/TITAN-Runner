@@ -27,17 +27,22 @@ export function isTargetAllowed(allow, target) {
   return (allow?.targets ?? []).some((item) => value === lower(item) || value.startsWith(`${lower(item)}/`));
 }
 
-/** @param {string[]} labels */
+function requiredLabel(allow, index, field) {
+  const label = allow?.labels?.[index];
+  if (typeof label !== 'string' || label.length === 0) throw new Error(`config/allow.json: labels[${index}] (${field}) is required`);
+  return label;
+}
+
 export function taskLabelFrom(allow) {
-  return allow?.labels?.[0] ?? 'titan-task';
+  return requiredLabel(allow, 0, 'task label');
 }
 
 export function selfImproveLabelFrom(allow) {
-  return allow?.labels?.[1] ?? 'titan-self-improve';
+  return requiredLabel(allow, 1, 'self-improve label');
 }
 
 export function ignoredLabelFrom(allow) {
-  return allow?.labels?.[2] ?? 'titan-ignored';
+  return requiredLabel(allow, 2, 'ignored label');
 }
 
 /** @param {object} issue */
