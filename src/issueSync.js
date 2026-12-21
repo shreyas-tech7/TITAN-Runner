@@ -29,6 +29,9 @@ import { createHash } from 'node:crypto';
 import { listOpenTaskIssues, listIssueComments } from './github.js';
 import { config } from './config.js';
 import { authorizeActor, authorizationContextFrom } from './security/authorization.js';
+import {
+  authorizeIssueTask, taskLabelFrom, selfImproveLabelFrom, ignoredLabelFrom,
+} from './security/allowlist.js';
 import { parseTitanCommand } from './control/commands.js';
 import { transition, isTerminal, PRIORITIES } from './task/lifecycle.js';
 import { taskDefaults } from './state/schema.js';
@@ -104,10 +107,14 @@ const MAX_IGNORE_LABELS_PER_PULSE = 10;
 export async function syncIssuesIntoTasks(tasksState, deps = {}) {
   const listIssues = deps.listIssues ?? listOpenTaskIssues;
   const authz = deps.authz ?? defaultAuthz();
+  const allow = deps.allow ?? null;
+  const taskLabel = allow ? taskLabelFrom(allow) : 'titan-task';
+  const selfImproveLabel = allow ? selfImproveLabelFrom(allow) : 'titan-self-improve';
+  const ignoredLabel = allow ? ignoredLabelFrom(allow) : IGNORED_LABEL;
   const now = deps.now ?? (() => new Date());
   const events = deps.events ?? null;
   const windowMs = deps.duplicateWindowMs ?? DEFAULT_DUPLICATE_WINDOW_MS;
-  const issues = await listIssues('titan-task');
+  const issues = await listIssues(taskLabel);
   const known = new Set(tasksState.tasks.map((t) => t.id));
   let added = 0;
   const ignoredIssues = [];
@@ -121,14 +128,14 @@ export async function syncIssuesIntoTasks(tasksState, deps = {}) {
     const id = `issue-${issue.number}`;
     if (known.has(id)) continue;
 
-    const auth = authorizeActor(issue, authz);
+    const auth = allow ? authorizeIssueTask(issue, authz, allow) : authorizeActor(issue, authz);
     if (!auth.ok) {
       ignoredIssues.push(issue.number);
       ignoredObjects.push(issue);
       continue;
     }
 
-    const isSelfImprove = (issue.labels ?? []).some((l) => (typeof l === 'string' ? l : l.name) === 'titan-self-improve');
+    const isSelfImprove = (issue.labels ?? []).some((l) => (typeof l === 'string' ? l : l.name) === selfImproveLabel);
     const type = isSelfImprove ? 'self-improve' : 'task';
 
     // Task instructions, section 1: a task filed through the dashboard's
@@ -201,7 +208,7 @@ export async function syncIssuesIntoTasks(tasksState, deps = {}) {
       for (const issue of ignoredObjects) {
         if (labelled >= MAX_IGNORE_LABELS_PER_PULSE) break;
         const names = (issue.labels ?? []).map((l) => (typeof l === 'string' ? l : l.name));
-        if (names.includes(IGNORED_LABEL)) continue;
+        if (names.includes(ignoredLabel)) continue;
         try {
           await deps.labelIgnored(issue.number);
           labelled += 1;

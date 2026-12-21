@@ -101,6 +101,18 @@ export const FEATURES = [
     },
   },
   {
+    id: 'safety-wall',
+    name: 'Safety and privacy wall',
+    what: 'Keeps every acting path off by default, reads one allow list for repos, labels, senders and targets, checks the owner account and allowed label, scans log fixtures for personal data, and denies protected paths and branches.',
+    code: [
+      { path: 'src/security/allowlist.js', symbol: 'guardTarget' },
+      { path: 'src/security/switches.js', symbol: 'isSwitchOn' },
+      { path: 'scripts/check-log-privacy.mjs', symbol: 'scanLogText' },
+      { path: 'worker/src/lib/allow.js', symbol: 'isAllowedIssue' },
+    ],
+    proof: { path: 'test/safety-wall.test.js', kind: 'test' },
+  },
+  {
     id: 'safety-rules-reviewer',
     name: 'Safety rules and Reviewer Gate',
     what: 'Classifies every action, applies the safety rules and the autonomy level, and asks a model to judge actions that are not obviously safe. It gates every GitHub write.',
