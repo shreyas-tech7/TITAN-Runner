@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9002,
+    "title": "Tidy provider docs",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: Tidy the provider docs so each free key step is clear.\ndone when:\n- The provider catalog check passes.\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}

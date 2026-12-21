@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9014,
+    "title": "Sample closed issue",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: This sample is closed.\ndone when:\n- No case passes.\n",
+    "state": "closed",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}

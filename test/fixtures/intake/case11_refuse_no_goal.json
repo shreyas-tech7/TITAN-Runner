@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9011,
+    "title": "Missing goal",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ndone when:\n- No case passes.\ndeadline: 2026-12-24\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}

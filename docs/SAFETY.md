@@ -38,6 +38,7 @@ A missing switch keeps the path off. The owner sets one repository variable to `
 | `TITAN_ENABLE_NOTIFY` | off | Notification sends |
 | `TITAN_ENABLE_JUDGE_COMMENT` | off | Judge comment post |
 | `TITAN_ENABLE_DEPLOY` | off | Worker and Pages deploy jobs |
+| `TITAN_ENABLE_TASK_INTAKE` | off | Read path for tasks from projects-hq issues |
 
 ## Protected paths
 

@@ -67,6 +67,10 @@ The context graph shows how TITAN work fits together. It joins the allowed repo,
 
 The radar scan finds what needs attention and the brief builder ranks the results. Run `node scripts/radar.mjs --scan` to write `data/radar.json` and run `node scripts/brief.mjs --build` to write `data/brief.json` and `docs/briefs/<YYYY-MM-DD>.md`. The brief has the top 5 items, 3 items that can wait, one repo per item and one next command or link per item. The workflow `.github/workflows/brief.yml` runs at 6:30 AM Chicago in winter and commits the brief files only when they changed. The Pages dashboard has a Today panel that reads `data/brief.json` and hides when the file is missing. Score the fixture set with `node scripts/finish-check-radar.mjs`. See [Radar fixtures](test/fixtures/radar/README.md).
 
+## Tasks from issues
+
+TITAN can read a task from one issue in `shreyas-tech7/projects-hq` with the label `buffy:task`. The owner login must be in `config/intake-allow.json` and the repo must be in `config/allow.json`. The parser checks the body fields `repo`, `goal`, `done when` and optional `deadline`, refuses private data, and writes one stable queue to `data/task-queue.json`. The brief lists queued tasks first when a deadline is within 14 days and has a short `Refused tasks` block. The fetch path `scripts/intake-fetch.mjs` only reads issues and stays off until `TITAN_ENABLE_TASK_INTAKE` is `1`. Nothing runs on its own. Run `node scripts/finish-check-intake.mjs` to score the 12 fixture cases. See [Task intake rules](docs/intake-rules.md).
+
 ## Daily assistant guides
 
 - [Assistant home screen](docs/HUD.md) describes the AI core, the Systems Deck, and the system pill.

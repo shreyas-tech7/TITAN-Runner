@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9005,
+    "title": "Check intake docs",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: Document the intake rules for the owner.\ndone when:\n- docs/intake-rules.md exists.\n- Each refusal reason has one fake example.\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}
