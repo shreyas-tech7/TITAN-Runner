@@ -122,7 +122,7 @@ export function renderBriefMarkdown(brief, graph = null) {
   lines.push('## Can wait');
   if (brief.wait.length === 0) lines.push('Nothing else is queued.');
   brief.wait.forEach((item, i) => {
-    lines.push(`${i + 1}. [S${item.severity}] ${item.subject}. Repo: ${item.repo}. Next: ${item.next}`);
+    lines.push(`${i + 1}. [S${item.severity}] ${item.subject}. Repo: ${item.repo}. Next: ${item.next} Evidence: ${JSON.stringify(item.evidence)}`);
   });
   if (lines.length > MAX_LINES) {
     return `${lines.slice(0, MAX_LINES - 1).join('\n')}\n`;

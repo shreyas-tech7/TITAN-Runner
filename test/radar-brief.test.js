@@ -191,6 +191,15 @@ test('brief ranks by severity and deadline closeness, keeps evidence and caps at
     assert.ok(markdown.includes(item.subject), item.subject);
     assert.ok(markdown.includes(item.repo), item.repo);
     assert.ok(markdown.includes(item.next), item.next);
+    const row = lines.find((line) => line.includes(item.subject));
+    assert.ok(row.includes(item.why), 'the top item line holds the why');
+    assert.ok(row.includes('Evidence:'), 'every top item shows evidence');
+    assert.match(item.next, /^(Run:|Open:)/, item.next);
+  }
+  for (const item of brief.wait) {
+    assert.match(item.next, /^(Run:|Open:|Review )/, item.next);
+    const row = lines.find((line) => line.includes(item.subject) && line.includes('Can wait') === false);
+    assert.ok(row && row.includes(item.evidence ? 'Evidence:' : ''), 'every wait item shows evidence');
   }
 });
 
@@ -226,7 +235,11 @@ test('committed brief has real scan seconds, five top items, evidence and at mos
   assert.equal(brief.wait.length, 3);
   for (const item of brief.top) {
     assert.ok(item.evidence && Object.keys(item.evidence).length > 0);
-    assert.match(item.next, /Run:|Open:|Review |Add /);
+    assert.match(item.next, /^(Run:|Open:)/, item.next);
+  }
+  for (const item of brief.wait) {
+    assert.ok(item.evidence && Object.keys(item.evidence).length > 0);
+    assert.match(item.next, /^(Run:|Open:|Review )/, item.next);
   }
   const md = readFileSync(join(ROOT, 'docs', 'briefs', '2026-12-21.md'), 'utf8');
   const lines = md.trimEnd().split('\n');

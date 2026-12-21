@@ -37,6 +37,6 @@ The T3 feature map has 13 rows. It comes from `node scripts/feature-map.mjs --js
 ## Next milestone plan
 
 - T1: Build the safety and privacy wall. This milestone is complete.
-- T2: Build the context graph. This milestone is complete. The graph has 75 nodes and 170 edges on the local build. The T2 feature map had 13 rows: 11 works, 0 broken, 2 untested.
-- T3: Build radar and briefs. This milestone is complete. The radar score is 20 of 20 with 0 false alarms. The context graph has 75 nodes and 170 edges on the local build. The T3 feature map has 13 rows: 12 works, 0 broken, 1 untested. The brief sample is `docs/briefs/2026-12-21.md`.
+- T2: Build the context graph. This milestone is complete. The graph has 76 nodes and 172 edges on the local build. The T2 feature map had 13 rows: 11 works, 0 broken, 2 untested.
+- T3: Build radar and briefs. This milestone is complete. The radar score is 20 of 20 with 0 false alarms. The context graph has 76 nodes and 172 edges on the local build. The T3 feature map has 13 rows: 12 works, 0 broken, 1 untested. The brief sample is `docs/briefs/2026-12-21.md`.
 - T4: Hand off to Vogue through issues labeled `buffy:task` in `shreyas-tech7/projects-hq`. The owner author is the only allowed author. Re-run the feature map and keep the deploy path and dashboard under the same checks.

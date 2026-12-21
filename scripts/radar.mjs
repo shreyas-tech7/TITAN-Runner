@@ -73,7 +73,7 @@ export function signalCiDefault(repo, data) {
       subject: `Default branch has no CI on ${branch}`,
       severity: 3,
       why: 'No check run exists for the default branch.',
-      fix_hint: `Add a CI workflow that runs on ${branch}`,
+      fix_hint: `Open: https://github.com/${repo}/actions`,
       evidence: { branch, status: status || 'missing' },
     })];
   }
@@ -192,7 +192,7 @@ export function signalSecretsAndSentinel(repo, data) {
         subject: `Hardcoded secret in ${path} line ${i + 1}`,
         severity: 5,
         why: 'A line matches a known secret pattern and is not marked as an example.',
-        fix_hint: `Remove the secret from ${path} and rotate it`,
+        fix_hint: `Open: https://github.com/${repo}/blob/main/${path} then rotate the key`,
         evidence: { path, line: i + 1 },
       }));
     }
@@ -254,7 +254,7 @@ export function signalStaleDocs(repo, graph) {
       subject: `${node.path ?? node.id} is older than the newest change`,
       severity: 2,
       why: 'The context graph marks this doc or decision older than the newest changed node.',
-      fix_hint: `Review ${node.path ?? node.id} and run: node scripts/context-graph.mjs --build`,
+      fix_hint: `Run: node scripts/context-graph.mjs --build after you edit ${node.path ?? node.id}`,
       evidence: { node_id: node.id, path: node.path ?? null, updated_at: node.updated_at ?? null },
     }));
   }
@@ -295,7 +295,7 @@ export function signalGoalDates(repo, data, now) {
       subject: `${goal.goal_id.toUpperCase()} date ${goal.date} ${passed ? 'has passed' : `is in ${daysLeft} days`}`,
       severity: passed ? 4 : 3,
       why: passed ? `The goal date ${goal.date} is already passed.` : `The goal date ${goal.date} is within 7 days.`,
-      fix_hint: `Open done criteria in GOAL.md for ${goal.goal_id.toUpperCase()}`,
+      fix_hint: `Open: https://github.com/${repo}/blob/main/GOAL.md#${goal.goal_id}`,
       evidence: { goal_id: goal.goal_id, date: goal.date, days_left: daysLeft, deadline: goal.date },
     }));
   }
@@ -348,7 +348,7 @@ export function signalRepoDocs(repo, data) {
     subject: `${repo} is missing ${missing.join(' and ')}`,
     severity: 3,
     why: `The repo has no ${missing.join(' and no ')}.`,
-    fix_hint: `Add ${missing.join(' and ')} to ${repo}`,
+    fix_hint: `Open: https://github.com/${repo} and add ${missing.join(' and ')}`,
     evidence: { missing },
   })];
 }
