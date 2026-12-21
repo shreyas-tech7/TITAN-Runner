@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-002: Judge workflow calls a free provider from a non-Freebuff family
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: Add `.github/workflows/judge.yml` and `scripts/pr_judge.py`. The script calls Groq, OpenRouter, Gemini, then HF in that order. It posts one comment on the pull request and never edits code.
+- Why: Freebuff offers one model family. A judge from the same family grades on a curve. The judge needs a model from another family.
+- Options we skipped: A Node script. The brief asks for a small stdlib Python script. A new Worker route. The brief limits the change to the workflow, the script, tests, and fixtures. actions/github-script for the comment. The workflow gate forbids it, so the script posts through the GitHub API with the workflow token.
+- Undo cost: low. Revert the merge commit.
+
 ## D-001: December 2026 cleanup
 - Date: 2026-12-02
 - Status: Accepted
