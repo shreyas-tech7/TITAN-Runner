@@ -5,7 +5,7 @@
  * the matched text.
  *
  * Usage: node scripts/check-log-privacy.mjs [--dir <path> ...]
- * Default dirs: state and test/fixtures/privacy.
+ * Default dirs: state, test/fixtures/privacy and data (including context-graph.json).
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -13,7 +13,7 @@ import { SECRET_PATTERNS } from '../src/lib/redact.js';
 import { findPii } from '../src/lib/pii.js';
 
 const ROOT = process.cwd();
-const DEFAULT_DIRS = ['state', join('test', 'fixtures', 'privacy')];
+const DEFAULT_DIRS = ['state', join('test', 'fixtures', 'privacy'), join('data')];
 const TEXT_EXT = /\.(?:log|txt|json|jsonl|md|ya?ml)$/i;
 const GENERIC_RUNS = 2;
 const STRICT_SECRET_PATTERNS = SECRET_PATTERNS.slice(0, SECRET_PATTERNS.length - GENERIC_RUNS);

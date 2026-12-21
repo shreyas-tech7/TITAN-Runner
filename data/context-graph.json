@@ -1,0 +1,1419 @@
+{
+  "contract": "1",
+  "built_at": "2026-12-21T07:54:57.772Z",
+  "nodes": [
+    {
+      "id": "decision:D-001",
+      "type": "decision",
+      "title": "D-001: December 2026 cleanup",
+      "summary": "December 2026 cleanup: standard files, CI checks, fixes listed in PR.",
+      "text": "## D-001: December 2026 cleanup - Date: 2026-12-02 - Status: Accepted - Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. - Why: Every project gets the same agent rules, docs, and safety checks. This repo also had a test that failed after a fixed date, and approvals that could stay approved for ever. - Options we skipped: A new hygiene workflow (the steps fit in the existing CI job). A path allowlist in .gitleaks.toml (the repo rule allows exact fake values only, so a real key in a test file still fails). A rewrite of the 21 workflows (they work and they pass the workflow gate). - Undo cost: low. Revert the merge commit.",
+      "path": "DECISIONS.md",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:D-002",
+      "type": "decision",
+      "title": "D-002: Judge workflow calls a free provider from a non-Freebuff family",
+      "summary": "Add `.github/workflows/judge.yml` and `scripts/pr_judge.py`. The script calls Groq, OpenRouter, Gemini, then HF in that order. It posts one comment on the pull request and never edits code.",
+      "text": "## D-002: Judge workflow calls a free provider from a non-Freebuff family - Date: 2026-12-21 - Status: Accepted - Decision: Add `.github/workflows/judge.yml` and `scripts/pr_judge.py`. The script calls Groq, OpenRouter, Gemini, then HF in that order. It posts one comment on the pull request and never edits code. - Why: Freebuff offers one model family. A judge from the same family grades on a curve. The judge needs a model from another family. - Options we skipped: A Node script. The brief asks for a small stdlib Python script. A new Worker route. The brief limits the change to the workflow, the script, tests, and fixtures. actions/github-script for the comment. The workflow gate forbids it, so the script posts through the GitHub API with the workflow token. - Undo cost: low. Revert the merge commit.",
+      "path": "DECISIONS.md",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-0781bc1a90bb",
+      "type": "decision",
+      "title": "Sanitize graph text and run the log privacy scan on the graph. Add `data/` to `scripts/check-log-privacy.mjs` and add the graph freshness check to `scripts/check-all.mjs`.",
+      "summary": "The graph is public data. Private text must not enter it, and the file must stay fresh.",
+      "text": "Sanitize graph text and run the log privacy scan on the graph. Add `data/` to `scripts/check-log-privacy.mjs` and add the graph freshness check to `scripts/check-all.mjs`. The graph is public data. Private text must not enter it, and the file must stay fresh.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-1dea2a61f7d8",
+      "type": "decision",
+      "title": "Add `scripts/check-log-privacy.mjs` and the log privacy step in `scripts/check-all.mjs`. Add `test/log-privacy.test.js` and `test/fixtures/privacy`. Write `docs/PRIVACY.md`.",
+      "summary": "The privacy rule now has a check that fails on a token, an email address or a phone number in a log fixture.",
+      "text": "Add `scripts/check-log-privacy.mjs` and the log privacy step in `scripts/check-all.mjs`. Add `test/log-privacy.test.js` and `test/fixtures/privacy`. Write `docs/PRIVACY.md`. The privacy rule now has a check that fails on a token, an email address or a phone number in a log fixture.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-24207d2b476f",
+      "type": "decision",
+      "title": "Add default-off switches in `src/security/switches.js` and `worker/src/lib/switches.js`. The pulse, Worker dispatch, Worker mirror, judge comment, deploy and notification paths st…",
+      "summary": "Every path that can act starts off. A test proves each default.",
+      "text": "Add default-off switches in `src/security/switches.js` and `worker/src/lib/switches.js`. The pulse, Worker dispatch, Worker mirror, judge comment, deploy and notification paths stay off until a repository variable is `1`. Tests opt in with the same variables. Every path that can act starts off. A test proves each default.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-4908e92c2741",
+      "type": "decision",
+      "title": "Keep PR 5 open with a comment that names the owner decision and three options.",
+      "summary": "The PR is a draft, touches protected paths, and the denylist gate fails by design.",
+      "text": "Keep PR 5 open with a comment that names the owner decision and three options. The PR is a draft, touches protected paths, and the denylist gate fails by design.",
+      "path": "DECISIONS.md",
+      "metric": "T0",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-551c78e9dec9",
+      "type": "decision",
+      "title": "Add `config/allow.json` and the reader in `src/security/allowlist.js`. The list holds repos, labels, senders and targets. `guardTarget` refuses an unlisted target with one log lin…",
+      "summary": "One list controls what TITAN may touch. No hard-coded target name sits in the intake code.",
+      "text": "Add `config/allow.json` and the reader in `src/security/allowlist.js`. The list holds repos, labels, senders and targets. `guardTarget` refuses an unlisted target with one log line. The Worker mirror refuses an unlisted repo and checks the owner account and label. One list controls what TITAN may touch. No hard-coded target name sits in the intake code.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-563771a79861",
+      "type": "decision",
+      "title": "Read local inputs with no token. Use `GITHUB_TOKEN` only for open issue and pull request reads through new `listOpenIssues` and `listOpenPulls` methods in `src/github.js`. Every r…",
+      "summary": "No new secret and no paid source. The builder needs no token for local work and refuses a repo off the allow list.",
+      "text": "Read local inputs with no token. Use `GITHUB_TOKEN` only for open issue and pull request reads through new `listOpenIssues` and `listOpenPulls` methods in `src/github.js`. Every requested repo goes through `guardTarget('repo', ...)`. No new secret and no paid source. The builder needs no token for local work and refuses a repo off the allow list.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-6545c356b50b",
+      "type": "decision",
+      "title": "Round 1 judge fixes: gate `githubClient().dispatch` centrally, enforce the allow list repo, target, sender and label on every issue intake call, remove the label fallbacks, and up…",
+      "summary": "The hostile judge found four gaps: ungated Worker dispatch paths, an unused target guard and sender check, and an owner fallback path.",
+      "text": "Round 1 judge fixes: gate `githubClient().dispatch` centrally, enforce the allow list repo, target, sender and label on every issue intake call, remove the label fallbacks, and update fixtures to the allowed repo and owner. The hostile judge found four gaps: ungated Worker dispatch paths, an unused target guard and sender check, and an owner fallback path.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-81df485b62bf",
+      "type": "decision",
+      "title": "Add `scripts/feature-map.mjs` with 11 rows. A row is works when the code file, the code symbol, and the proof path exist. A missing proof folder gives untested with the exact reas…",
+      "summary": "One machine-checkable map of what really works.",
+      "text": "Add `scripts/feature-map.mjs` with 11 rows. A row is works when the code file, the code symbol, and the proof path exist. A missing proof folder gives untested with the exact reason. The script prints a table or JSON and exits 0 only when every row has a status and an existing evidence path. One machine-checkable map of what really works.",
+      "path": "DECISIONS.md",
+      "metric": "T0",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-876b890ae60b",
+      "type": "decision",
+      "title": "Bundle `data/context-graph.json` into the dashboard at build time through `dashboard/lib/contextGraph.ts`. Add a Context panel with counts, stamp, hash and 10 most connected nodes…",
+      "summary": "The panel adds no fetch at render time and no new connected host.",
+      "text": "Bundle `data/context-graph.json` into the dashboard at build time through `dashboard/lib/contextGraph.ts`. Add a Context panel with counts, stamp, hash and 10 most connected nodes. Return nothing when the graph is missing. The panel adds no fetch at render time and no new connected host.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-9cce8f013137",
+      "type": "decision",
+      "title": "Write `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` from the feature map JSON. Park the system memory and radar scan decisions for the owner.",
+      "summary": "T0 gives a clear state page and leaves open decisions to the owner.",
+      "text": "Write `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` from the feature map JSON. Park the system memory and radar scan decisions for the owner. T0 gives a clear state page and leaves open decisions to the owner.",
+      "path": "DECISIONS.md",
+      "metric": "T0",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-a204a2801a28",
+      "type": "decision",
+      "title": "Merge PR 80 (dashboard lockfile semver 7.8.5 to 7.8.6). Dashboard typecheck passed and 135 dashboard tests passed on the PR branch.",
+      "summary": "Small dependency bump with green checks and a passing local test.",
+      "text": "Merge PR 80 (dashboard lockfile semver 7.8.5 to 7.8.6). Dashboard typecheck passed and 135 dashboard tests passed on the PR branch. Small dependency bump with green checks and a passing local test.",
+      "path": "DECISIONS.md",
+      "metric": "T0",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-ad2dc305be93",
+      "type": "decision",
+      "title": "Add `test/safety-wall.test.js`. It reads the changed files and fails on a key-shaped string. Add `config/allow.json` to the deny list. Test each protected path and a push to anoth…",
+      "summary": "Safety claims need tests. The table names the test that proves each stop.",
+      "text": "Add `test/safety-wall.test.js`. It reads the changed files and fails on a key-shaped string. Add `config/allow.json` to the deny list. Test each protected path and a push to another branch. Write `docs/SAFETY.md`. Safety claims need tests. The table names the test that proves each stop.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-aea28ad0a4a4",
+      "type": "decision",
+      "title": "Close PR 4 with a comment. The PR is stale and not small (38 files, 2841 additions) and has no current CI run.",
+      "summary": "A large old bot PR is not safe to merge without a fresh review.",
+      "text": "Close PR 4 with a comment. The PR is stale and not small (38 files, 2841 additions) and has no current CI run. A large old bot PR is not safe to merge without a fresh review.",
+      "path": "DECISIONS.md",
+      "metric": "T0",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-b663de3a6334",
+      "type": "decision",
+      "title": "Store the T2 graph in `data/context-graph.json`. The file holds sorted nodes, sorted edges, `built_at`, sorted sources and a sha256 of the sorted node ids. The hash never includes…",
+      "summary": "The graph must be deterministic and easy to check. A timestamp inside the hash would make every build different.",
+      "text": "Store the T2 graph in `data/context-graph.json`. The file holds sorted nodes, sorted edges, `built_at`, sorted sources and a sha256 of the sorted node ids. The hash never includes the build stamp. Use code point string order so two builds give the same result. The graph must be deterministic and easy to check. A timestamp inside the hash would make every build different.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-c81df5449968",
+      "type": "decision",
+      "title": "Add the context graph row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md`, `README.md` and `GOAL.md` from script output.",
+      "summary": "Every count comes from a script. The map now has 13 rows: 11 works, 0 broken and 2 untested.",
+      "text": "Add the context graph row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md`, `README.md` and `GOAL.md` from script output. Every count comes from a script. The map now has 13 rows: 11 works, 0 broken and 2 untested.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-dd29fbecb831",
+      "type": "decision",
+      "title": "Add the safety wall row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md` and `GOAL.md` from the script output.",
+      "summary": "Every count comes from a script. The map now has 12 rows: 10 works, 0 broken, 2 untested.",
+      "text": "Add the safety wall row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md` and `GOAL.md` from the script output. Every count comes from a script. The map now has 12 rows: 10 works, 0 broken, 2 untested.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-f72d0028cf4f",
+      "type": "decision",
+      "title": "Add `authorizeIssueTask`. Strict intake requires the repository owner account and a label on the allow list. Keep the older `authorizeActor` path for callers that pass an explicit…",
+      "summary": "The owner and label check guards the real pulse and Worker paths without a broad rewrite of existing control tests.",
+      "text": "Add `authorizeIssueTask`. Strict intake requires the repository owner account and a label on the allow list. Keep the older `authorizeActor` path for callers that pass an explicit context. The owner and label check guards the real pulse and Worker paths without a broad rewrite of existing control tests.",
+      "path": "DECISIONS.md",
+      "metric": "T1",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "decision:build-f9ac5c8a0c06",
+      "type": "decision",
+      "title": "Add three read-only queries in `scripts/context-query.mjs` with fixture graph tests. Use plain text by default and JSON with `--json`.",
+      "summary": "A briefing can ask about text, neighbors or stale docs without a network call or a write.",
+      "text": "Add three read-only queries in `scripts/context-query.mjs` with fixture graph tests. Use plain text by default and JSON with `--json`. A briefing can ask about text, neighbors or stale docs without a network call or a write.",
+      "path": "DECISIONS.md",
+      "metric": "T2",
+      "updated_at": "2026-12-21T07:50:50.725Z"
+    },
+    {
+      "id": "doc:docs/CONFIG.md",
+      "type": "doc",
+      "title": "Configuration reference",
+      "summary": "Every knob the engine reads, with its default. All are environment",
+      "text": "# Configuration reference Every knob the engine reads, with its default. All are environment variables; in GitHub Actions the secrets are repository **secrets** and the allowlists are repository **variables** (`.github/workflows/titan-pulse.yml`). Nothing here is required: a missing value is the default, a missing provider key makes that provider `not_configured`, and the pulse still runs. ## Providers (secrets) | Variable | Default | Meaning | |---|---|---| | `GROQ_API_KEY`, `TOGETHER_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `HF_API_KEY`, `OPENCODE_API_KEY` | unset | Free-tier keys. Unset = provider reports `not_configured`. | | `*_MODEL` (per provider) | discovered | Pin a model id; otherwise the last self-test's discovery is used. | | `OPENCODE_BASE_URL` | `https://opencode.ai/zen` | OpenCode gateway. | | `OMNIROUTE_BASE_URL`, `OMNIROUTE_API_KEY`, `OMNIROUTE_MODEL` | unset | Optional self-hosted gateway, tried first for `auto` requests when set. | | `FREEBUFF_API_KEY` | unset | Accepted, never used (no public API). | ## Intake and authorization | Variable | Default | Meaning | |---|---|---| | `TITAN_TASK_AUTHORS` | empty | Comma-separated GitHub logins allowed to file tasks besides the owner. Bots never. `src/security/authorization.js`. | | `TITAN_TRUST_COLLABORATORS` | unset | By default only the owner and `TITAN_TASK_AUTHORS` may file tasks. Set `1` to also trust the `author_association` values OWNER, MEMBER, and COLLABORATOR. | | `TITAN_MANUAL_TASK` | unset |…",
+      "path": "docs/CONFIG.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/CONNECTORS.md",
+      "type": "doc",
+      "title": "Connectors",
+      "summary": "A connector links TITAN to an outside tool. The Worker is the broker. It stores every secret in the encrypted vault and makes every outbound call. The browser and the GitHub runners never see a connector secret.",
+      "text": "# Connectors A connector links TITAN to an outside tool. The Worker is the broker. It stores every secret in the encrypted vault and makes every outbound call. The browser and the GitHub runners never see a connector secret. ## Connect a tool in four steps 1. Open the Connectors page of the dashboard. 2. Pick a tool from the catalog and click \"Connect\". 3. Enter the required key, webhook link, or OAuth client values. 4. Click \"Connect\". TITAN tests a read connector right away. A connector that sends a message on test waits until you click \"Send test\" in its drawer. ## The encrypted vault - The Worker encrypts each secret with AES-256-GCM before it writes to D1. - The key encryption key lives in the Worker secret `CONNECTOR_KEK`. - Each record has its own 12-byte random IV. - Additional authenticated data binds each ciphertext to its connection id and connector id. - Run the workflow \"Provision vault key\" if the Connectors page says the vault needs setup. - To rotate the vault key, set `CONNECTOR_KEK_PREV` to the old key, set `CONNECTOR_KEK` to the new key, and call `POST /admin/vault/rotate`. ## Risk levels and policies Each action of a connector has a risk level and a policy mode. | Risk | Default policy | What happens | |---|---|---| | `read` | `allow` | The Worker runs the call right away when the rate limit allows it. | | `write` | `ask` | A call from a sub-agent or an MCP tool creates a pending approval row. It runs once after you click \"Approve\". | | `destructive` | `d…",
+      "path": "docs/CONNECTORS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/CONTEXT-GRAPH.md",
+      "type": "doc",
+      "title": "Context graph",
+      "summary": "The context graph shows how TITAN work fits together. A briefing or a question can point at the right repo, issue, decision and doc. The graph comes from free sources only. It runs offline for local data and uses no paid database.",
+      "text": "# Context graph The context graph shows how TITAN work fits together. A briefing or a question can point at the right repo, issue, decision and doc. The graph comes from free sources only. It runs offline for local data and uses no paid database. ## Shape The graph file is `data/context-graph.json`. It holds one object with these fields: - `contract`: the graph shape version. The value is `1`. - `built_at`: the UTC time of the build. This value is not part of the hash. - `nodes`: one sorted list of nodes. - `edges`: one sorted list of directed edges. - `sources`: the sorted list of inputs. - `sha256`: the SHA-256 of the sorted node ids. ### Node types | Type | Meaning | Example id | | --- | --- | --- | | `repo` | A public repo on the allow list. | `repo:shreyas-tech7/TITAN-Runner` | | `issue` | An open issue from the repo. | `issue:shreyas-tech7/TITAN-Runner#78` | | `pr` | An open pull request from the repo. | `pr:shreyas-tech7/TITAN-Runner#82` | | `doc` | A Markdown file under `docs/`. | `doc:docs/SAFETY.md` | | `decision` | A row or entry in `DECISIONS.md`. | `decision:D-002` | | `goal` | A goal block in `GOAL.md`. | `goal:t2` | | `project` | The TITAN-Runner project. | `project:titan-runner` | ### Edge types | Type | Meaning | | --- | --- | | `mentions` | One node names another node, doc path or decision id. | | `depends_on` | A node depends on another doc, decision or issue. | | `blocks` | A node blocks another doc, decision or issue. | | `decided_by` | A goal is decided…",
+      "path": "docs/CONTEXT-GRAPH.md",
+      "updated_at": "2026-12-21T07:54:56.898Z"
+    },
+    {
+      "id": "doc:docs/CONTRACT.md",
+      "type": "doc",
+      "title": "Shared contract, version 1",
+      "summary": "This file is the source of truth for the contract between TITAN-Runner and TITAN. Changes are additive only and bump the version number. The text below is the contract, word for word.",
+      "text": "# Shared contract, version 1 This file is the source of truth for the contract between TITAN-Runner and TITAN. Changes are additive only and bump the version number. The text below is the contract, word for word. SHARED CONTRACT V1 (TITAN and TITAN-Runner use this exact text) * Boundary: TITAN-Runner is public. It only sees provider names, model names, counts, timings, statuses, scores, and host names. TITAN never sends it personal data or secrets. * Auth: every /ops route on the Runner Worker needs the header [REDACTED] OPS_TOKEN is one random secret that Shreyas sets on both sides. * POST /ops/usage takes one record or an array of them: { source: \"titan\" or \"runner\", provider, model, requests, tokens_in, tokens_out, status: \"ok\", \"error\", or \"rate_limited\", ts (ISO 8601), remaining_requests (optional), remaining_tokens (optional) }. * GET /ops/quota returns, per provider and model: limit_day, used_day, limit_month, used_month, remaining_pct, resets_at, exhausted, limit_source (a URL), and limit_confidence (\"official\", \"observed\", or \"unknown\"). exhausted turns true at 95% of a known limit, or after a 429 until resets_at. * GET /ops/health returns, per provider and model: status (\"healthy\", \"degraded\", \"down\", or \"not_configured\"), latency_ms, checked_at, and error_class. * GET /ops/eval returns, per model and taxonomy category: score (0 to 1), tasks_run, run_at, and eval_version. * GET /ops/hosts returns, per host name (never URLs): status (\"up\", \"asleep\", or \"down\"), last…",
+      "path": "docs/CONTRACT.md",
+      "updated_at": "2026-12-21T06:52:35.251Z"
+    },
+    {
+      "id": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "type": "doc",
+      "title": "Daily assistant: progress",
+      "summary": "If a session restarts, read this file first. Resume at the first open item. Branch: claude/daily-assistant. State of the repo before the run: docs/DAILYASSISTANTSTATE.md.",
+      "text": "# Daily assistant: progress If a session restarts, read this file first. Resume at the first open item. Branch: `claude/daily-assistant`. State of the repo before the run: `docs/DAILY_ASSISTANT_STATE.md`. Legend: `[x]` done and verified. `[~]` partly done. `[ ]` open. `[!]` blocked (reason in the notes). ## Phase 0: recon - [x] P0 Read the repo, record the baseline, cut the branch, write the state doc. ## Phase 1: close the trust gaps - [x] RT1 Secret scanning. `.gitleaks.toml` with exact-value fixture entries, a pre-commit hook, `scripts/scan-issues.mjs`, and `gitleaks.yml` (push, pull request, weekly). The workflow ran on GitHub on 2026-10-12: checksum verified, 1151 commits scanned, no leaks. No real key was found, so nothing to rotate. - [x] RT2 Workflow and Issue hardening. Owner-only intake, least-privilege permissions, one shared state group, one publish script with rebase and retry, linter rules (including the YAML rule that actionlint motivated). The hardened pulse, Pages deploy, and self-test ran on GitHub and passed. - [x] RT3 Reviewer Gate coverage for every GitHub write and every VM command (runner gate, Worker gate, VM gate, static boundary test). The workflow `git push` steps move to the gate on the wf branch. - [x] RT4 Tool argument validation (every bad field named, table tests) - [x] RT5 Worker auth. Sessions with idle and absolute limits, login limits with backoff, sign-in log, CORS, input limits, public route limits, tests. The dashboard now signs in with…",
+      "path": "docs/DAILY_ASSISTANT_PROGRESS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "type": "doc",
+      "title": "Daily assistant run: completion report",
+      "summary": "Date: 2026-10-12. Repository: https://github.com/shreyas-tech7/TITAN-Runner. The record of every item is in docs/DAILYASSISTANTPROGRESS.md.",
+      "text": "# Daily assistant run: completion report Date: 2026-10-12. Repository: https://github.com/shreyas-tech7/TITAN-Runner. The record of every item is in `docs/DAILY_ASSISTANT_PROGRESS.md`. ## What shipped Everything is merged into `main` and runs on GitHub. Nothing waits on a branch. **Trust gaps** - Secret scanning: `.gitleaks.toml`, a pre-commit hook, a scan of Issue and pull request text, and a `Secret scan` workflow. It scanned 1151 commits on GitHub and found no leak. - Hardened workflows and Issues: owner-only intake, least-privilege permissions, one shared group for every workflow that commits to `state/`, and one publish script with rebase and retry. - The Reviewer Gate covers every GitHub write and every VM command. A static test fails if any other file does a GitHub write. - Tool arguments: every bad field is named. - Worker auth: expiring sessions, a sign-in limit with backoff, a sign-in log, CORS locked to the Pages origin, and input limits. - VM fleet: no long-lived provider key goes to a VM. - State hygiene: a strict schema for every state file, monthly archives, and a daily maintenance run. **Shared ops services (contract v1)** - Quota meter and routing rules, with the source and date of each limit. - Nightly provider canary. - Weekly golden task eval, and measured scores in the router. - Post-mortems and lessons for the planner. - Host status and alerts. - Doorbell for TITAN. **Dashboard.** A new Ops tab: provider health, quota meter, eval scores, host status wit…",
+      "path": "docs/DAILY_ASSISTANT_REPORT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/DAILY_ASSISTANT_STATE.md",
+      "type": "doc",
+      "title": "Daily assistant: state of the repo before the run",
+      "summary": "This file records what the repo looked like at the start of the daily assistant run. Date: 2026-10-11. Branch: claude/daily-assistant, cut from main at commit 00cc4da. Read docs/DAILYASSISTANTPROGRESS.md for what is done.",
+      "text": "# Daily assistant: state of the repo before the run This file records what the repo looked like at the start of the daily assistant run. Date: 2026-10-11. Branch: `claude/daily-assistant`, cut from `main` at commit `00cc4da`. Read `docs/DAILY_ASSISTANT_PROGRESS.md` for what is done. ## Live URLs - Pages site: https://shreyas-tech7.github.io/TITAN-Runner/ (HTTP 200, deploys from `pages-deploy.yml`). - Worker: https://titan-runner-brain.titan-runner.workers.dev (schema version 4, deploys from `worker-deploy.yml`). - Public mirror root: https://raw.githubusercontent.com/shreyas-tech7/TITAN-Runner/main/state/ ## Baseline | Check | Result | |---|---| | Root tests (`node --test test/*.test.js`) | 405 pass, 0 fail | | Worker tests (`npm run test:worker`, real workerd included) | 235 pass, 0 fail | | Dashboard tests (`cd dashboard && npm test`) | 93 pass, 0 fail | | Dashboard typecheck (`npx tsc --noEmit`) | clean | | Dashboard build (`npm run build`, Next.js 15.5) | passes in 36 seconds, 11 static pages | | `node scripts/check-all.mjs` | every step passes | | Lint | No ESLint. The static checks in `check-all` are the lint gate. | | gitleaks on full history (1,077 commits, all branches) | 20 hits, all fake test values | | gitleaks on Issue, PR, and comment text (65 items) | 0 hits | The 20 history hits sit in five test files and two fixtures. Example: the Slack fixture value is `TESTVALUENOTAREALSECRET00`. No real key is in the history. ## Workflows | File | Triggers | Writes to `st…",
+      "path": "docs/DAILY_ASSISTANT_STATE.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/DATA_CONTRACT.md",
+      "type": "doc",
+      "title": "Data contract",
+      "summary": "Everything the engine persists lives under state/ as JSON (or JSON lines)",
+      "text": "# Data contract Everything the engine persists lives under `state/` as JSON (or JSON lines) and is committed by the pulse. The shapes are defined once, in `src/state/schema.js`, exported to `schemas/*.schema.json` by `node scripts/export-schemas.mjs`, validated on every read and write by `src/state/store.js`, and checked for drift by `test/contract.test.js` and CI. The dashboard's `dashboard/lib/types.ts` mirrors them and the same test holds its unions to the engine's lists. | File | Schema | Version | Written by | Read by | |---|---|---|---|---| | `state/tasks.json` | `schemas/tasks.schema.json` | 2 | pulse, control CLI | pulse, dashboard, `titan explain` | | `state/control.json` | `schemas/control.schema.json` | 1 | control workflow / CLI | pulse, dashboard | | `state/heartbeat.json` | `schemas/heartbeat.schema.json` | 1 | pulse | dead-man workflow, dashboard | | `state/checkpoints/<taskId>.json` | `schemas/checkpoint.schema.json` | 1 | pulse (every step boundary) | the next pulse that resumes the task | | `state/events/<date>.jsonl` | `schemas/event.schema.json` (per line) | 1 | pulse, control CLI | views, `titan explain` / `replay`, analytics | | `state/events/archive/<date>.json` | counts by type / outcome / failure class | 1 | event compaction (after 14 days) | analytics | | `state/quota.json` | `schemas/quota.schema.json` | 1 | pulse | registry (before every call) | | `state/leases/<taskId>.json` | `{ owner, acquiredAt, expiresAt }` | – | pulse (O_EXCL) | reconcile |…",
+      "path": "docs/DATA_CONTRACT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/FEATURE-MAP.md",
+      "type": "doc",
+      "title": "TITAN feature map",
+      "summary": "Command: node scripts/feature-map.mjs --json",
+      "text": "# TITAN feature map Command: `node scripts/feature-map.mjs --json` The script scans the repo for each code file and symbol. It checks that the proof path exists. It prints a table by default and JSON with `--json`. It exits 0 only when every row has a status and an evidence path that exists. Counts from the JSON output: - Rows: 13 - Works: 11 - Broken: 0 - Untested: 2 A row whose proof cannot run goes to untested with the exact reason in the last column. | Status | Feature | What it does | Code (file and function) | Proof | Reason | | --- | --- | --- | --- | --- | --- | | works | Pulse loop | Runs one pulse: opens state, reconciles, syncs issues, claims tasks, plans, runs steps, verifies, delivers, and writes state. | `src/engine/pulse.js` (`runPulse`), `src/pulse.js` (`runPulse`), `.github/workflows/titan-pulse.yml` | `test/pulse-integration.test.js` (test) | | | works | Morning Operational Brief | Builds the daily brief from weather, calendar, task counts, key health, research, and pulse health. It runs at 07:30 America/Chicago when a channel is connected. The dashboard card can generate it and send it to channels. | `worker/src/schedules.js` (`generateDailyBrief`), `worker/src/routes.js` (`handleGetBrief`), `dashboard/components/BriefCard.tsx` (`BriefCard`) | `worker/test/assistant-schedules-mcp-oauth.test.mjs` (test) | | | works | Pages dashboard | Static Next.js export on GitHub Pages. Shows the assistant home, the Systems Deck, the task queue, runs, provider health, th…",
+      "path": "docs/FEATURE-MAP.md",
+      "updated_at": "2026-12-21T07:50:48.104Z"
+    },
+    {
+      "id": "doc:docs/GODS-EYE-VIEW.md",
+      "type": "doc",
+      "title": "God's Eye View tab",
+      "summary": "The dashboard has a top level tab called God's Eye View. It embeds the real open source",
+      "text": "# God's Eye View tab The dashboard has a top level tab called **God's Eye View**. It embeds the real open source [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) app: a full 3D Earth with live flights, military flights, earthquakes, satellites, street traffic, and CCTV, in the app's own HUD. The app does not run on your machine. A gate in front of a free Render web service serves it. The host code lives in a separate public repo, [TITAN-GEV](https://github.com/shreyas-tech7/TITAN-GEV). Hugging Face was the first choice, but it now requires a paid PRO plan for Docker Spaces. TITAN-GEV's [hosting notes](https://github.com/shreyas-tech7/TITAN-GEV/blob/main/docs/HOSTING.md) compare the free options. The schematic globe card on the main dashboard still works. Its header now has a **Live 3D Earth tab** link that opens this tab. The investigation log at `/ops/geospatial` is unchanged. ## How it works 1. You unlock the dashboard with your admin token, as always. 2. The tab asks the `titan-runner-brain` Worker for an access link with `GET /gev/token`. The Worker checks the admin token first, so only a logged in dashboard can get one. 3. The Worker signs a token with its Ed25519 private key (`GEV_SIGNING_KEY`). The token lives 5 minutes. 4. The tab loads the host in an iframe with the token in the URL. 5. The host checks the signature with the matching public key (`GEV_VERIFY_KEY`), sets a session cookie, and replaces the URL with a clean one. A token works once. 6. The…",
+      "path": "docs/GODS-EYE-VIEW.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/HEALTH.md",
+      "type": "doc",
+      "title": "Health Center and Pulse Keeper",
+      "summary": "The Health Center on /health checks every part of TITAN in one place and gives you a direct fix when a check fails.",
+      "text": "# Health Center and Pulse Keeper The Health Center on `/health` checks every part of TITAN in one place and gives you a direct fix when a check fails. ## What `GET /health/full` checks | Group | Check | What it verifies | |---|---|---| | Core | Worker & D1 | The Worker answers and all D1 migrations are in sync. | | Core | Version match | The commit in the dashboard build matches `/version` on the Worker. | | Secrets | `GITHUB_PAT` | The Worker token can read the repo public key and write Actions secrets. | | Secrets | `CONNECTOR_KEK` | The 32-byte AES-256-GCM key is present for the connector vault. | | Runner | Callback token | `TITAN_CALLBACK_TOKEN` is active and recent runner pings succeeded. | | Runner | Pulse keeper | `state/heartbeat.json` is fresh and the pulse is not paused. | | Providers | AI keys | At least one provider key is proven in a GitHub runner. | | Connectors | Connected tools | Every connected tool passed its latest test and needs no OAuth reconnect. | | URLs | Watched URLs | Every URL in your health list answers with HTTP 2xx. | ## The Setup Checklist The Setup Checklist appears on the home page until all five setup steps finish: 1. Deploy the Worker and set `TITAN_WORKER_URL`. 2. Give the Worker a fine-grained `GITHUB_PAT` with Actions, Secrets, Contents, and Issues permissions. 3. Save and prove at least one free provider key on `/keys`. 4. Verify runner callbacks with `TITAN_CALLBACK_TOKEN`. 5. Connect a notification channel such as Telegram, Discord,…",
+      "path": "docs/HEALTH.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/HUD.md",
+      "type": "doc",
+      "title": "The assistant home screen",
+      "summary": "The home page of the dashboard is now an assistant first screen. The chat is the center. The old panels are in the Systems Deck.",
+      "text": "# The assistant home screen The home page of the dashboard is now an assistant first screen. The chat is the center. The old panels are in the Systems Deck. ## Layout The page has four parts: - The HUD bar. It shows the core state, the working engines, the time, and the system pill. - The tab rail. The first tab is \"Core\". The other tabs are smaller. - The core stage. It has the AI core, a greeting, and the chat. - The Systems Deck. It is closed at first. ## The AI core The core shows one of four states. Each state has a word and a color: - Online is cyan. - Degraded is gold. - Offline is red. - Thinking is violet. It shows while a reply streams. The state comes from `coreState()` in `dashboard/lib/core.ts`. It uses the age of the last pulse and the provider health. ## The system pill The red banner is now a pill, such as `SYS_WARNING No pulse in 227 min`. Click the pill to read the detail and to open Actions. The pill uses the same rules as the old banner in `lib/keeperBanner.ts`. ## The Systems Deck Click the System Monitor bar to open the deck. The tabs are: - Overview: the clock, the pulse, the quota, the task queue, and the run history. - Daily Brief: the Morning Operational Brief with Read aloud. - Co-Processors: each provider as a co-processor with a role, such as Reasoning Engine. - God's Eye: the globe with orbit rings and particles. - Schedules: the schedules, the activity, and the cluster panels. Only the open tab renders. A closed deck does not poll the Worker. A…",
+      "path": "docs/HUD.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/KEYS.md",
+      "type": "doc",
+      "title": "Keys",
+      "summary": "A key is a provider API key. This page tells you how to add a key, what the states mean, and where each check comes from.",
+      "text": "# Keys A key is a provider API key. This page tells you how to add a key, what the states mean, and where each check comes from. ## Add your first key in about one minute 1. Open the Keys page of the dashboard. 2. Choose a provider. Start with one that needs no card: Groq, Google Gemini, or OpenRouter. 3. Click \"Get a free key\". The provider page opens in a new tab. 4. Copy the key. Paste it into the key field. 5. Click \"Save and verify\". TITAN checks the key with the provider first. If the provider rejects the key, TITAN saves nothing. If the key is good, TITAN seals it and writes it as a secret in the repo. Then a GitHub runner uses the key once. When that works, the row shows \"Proven\". ## Where a key lives - The secret in the GitHub repo is the only home of a key. The pulse and the sub-agents read it there. - D1 keeps a fingerprint and the last four characters. The fingerprint is the first 12 characters of the SHA-256 of the key. It does not reveal the key. - A key marked \"also for chat\" has one more copy. It is encrypted in the vault with AES-256-GCM. That copy is off by default. - The browser never keeps a key. The key is not in the URL, in `localStorage`, or in `sessionStorage`. ## States | State | Meaning | |---|---| | `missing` | No secret with this name exists in the repo. | | `saved_unverified` | The secret exists. Nobody has proved that the key works. The label says \"Saved, not verified\". | | `provider_ok` | The provider accepted the key. No runner has used it yet…",
+      "path": "docs/KEYS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/MCP.md",
+      "type": "doc",
+      "title": "Model Context Protocol (MCP)",
+      "summary": "TITAN works as both an MCP server and an MCP client. Tools such as Claude Code and the Claude app can call TITAN through POST /mcp on the Worker. TITAN can also connect to remote MCP servers through the remotemcp connector.",
+      "text": "# Model Context Protocol (MCP) TITAN works as both an MCP server and an MCP client. Tools such as Claude Code and the Claude app can call TITAN through `POST /mcp` on the Worker. TITAN can also connect to remote MCP servers through the `remote_mcp` connector. ## Dual-era protocol support The Worker route `POST /mcp` speaks two MCP protocol versions on the same endpoint: | Version | Header rule | Transport style | |---|---|---| | `2024-11-05` | No `MCP-Protocol-Version` header is required after `initialize`. | Stateless JSON-RPC 2.0 over HTTP POST. | | `2025-11-25` | Every request after `initialize` carries `MCP-Protocol-Version: 2025-11-25`. | Streamable HTTP JSON-RPC 2.0. | A `GET /mcp` request returns `405 Method Not Allowed` with `Allow: POST` so clients know to send JSON-RPC over `POST`. ## Scopes and tools Every MCP token has a list of scopes. A token can see and call only the tools that match its scopes. | Tool | Required scope | What it does | |---|---|---| | `titan_status` | `status:read` | Reads the sub-agent queue, provider health, and pulse status. | | `titan_list_tasks` | `status:read` | Lists recent sub-agent tasks. | | `titan_get_task` | `status:read` | Reads one sub-agent task by id. | | `titan_keys_status` | `status:read` | Lists provider key states without any secret values. | | `titan_lessons` | `status:read` or `memory:read` | Reads recent system memory lessons. | | `titan_create_task` | `tasks:write` | Queues a new sub-agent task. | | `titan_list_connecto…",
+      "path": "docs/MCP.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/OPS.md",
+      "type": "doc",
+      "title": "Ops services",
+      "summary": "TITAN-Runner runs five small services that both TITAN and Runner use. The contract is in docs/CONTRACT.md. This page says how each service works and which secrets it needs.",
+      "text": "# Ops services TITAN-Runner runs five small services that both TITAN and Runner use. The contract is in `docs/CONTRACT.md`. This page says how each service works and which secrets it needs. ## Secrets and variables | Name | Where | Used by | |---|---|---| | `OPS_TOKEN` | Worker secret and Actions secret. TITAN holds the same value. | Every `/ops` route. Workflows send it. | | `TITAN_WORKER_URL` | Actions variable (already set) | Workflows that call the Worker | | `DOORBELL_TOKEN` | Actions secret. TITAN holds the same value. | The doorbell workflow | | `TITAN_BACKEND_URL` | Actions secret | The doorbell workflow | | `HOST_URL_*` | Actions secrets, one for each host | The host probe | | `DISCORD_WEBHOOK_URL` | Actions secret (optional) | The host alerts | A secret that is not set means the service skips quietly. It does not fail. ## Usage ledger and free quota meter (RO1) The router reports each provider call. At the end of a pulse it sends one batch to `POST /ops/usage`. A batch holds one record for each provider, model, and status. The record has counts, a status, and a time. It never has a prompt, an answer, or a key. The Worker keeps the records in D1. `GET /ops/quota` turns them into the answer of the contract: the limit, the use, the share left, the reset time, and `exhausted`. The limits are in `config/quotas.json`. Each entry names the official page and the day that someone read the limit. A limit that the page does not state is `null`, and the confidence is `unknown`…",
+      "path": "docs/OPS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/PRIVACY.md",
+      "type": "doc",
+      "title": "Privacy wall",
+      "summary": "TITAN-Runner is a public repository. No client data and no personal data may reach a log, a workflow output, a public state file or the dashboard. This rule covers email addresses, phone numbers, chat ids, real names of clients and secrets.",
+      "text": "# Privacy wall ## Rule TITAN-Runner is a public repository. No client data and no personal data may reach a log, a workflow output, a public state file or the dashboard. This rule covers email addresses, phone numbers, chat ids, real names of clients and secrets. ## What we store - Task text: title, prompt and result summary. The code runs `redactString` and `scrubForState` before it writes a task or a run record. - Run records: state, model names, token counts, output previews and a markdown summary. They live in `state/runs/`. - Events: a structured event log with task ids and outcomes. It lives in `state/events/`. - Pulse health: heartbeat, budget, counter and failure fields. They live in `state/`. - Worker data: events, task rows, notification delivery rows and connector records in D1. Secrets stay in sealed boxes. - Dashboard output: a static export of public state and Worker read routes. The build runs `scripts/check-public-pii.mjs` before upload. ## Where it lives - `state/` in this public repository: public state files, run records, events, approvals and logs. - GitHub Actions run logs: stdout and stderr from the pulse and other workflows. - Cloudflare D1: Worker events, tasks, notify deliveries and connector data. - GitHub Pages: the built static dashboard in `dashboard/out`. ## How long we keep it - Events: 14 days by default. The switch is `TITAN_EVENTS_RETENTION_DAYS`. - Run records: the newest 60 files and 14 days. Older files move to the monthly archive. The sw…",
+      "path": "docs/PRIVACY.md",
+      "updated_at": "2026-12-21T07:49:05.152Z"
+    },
+    {
+      "id": "doc:docs/RUNBOOK.md",
+      "type": "doc",
+      "title": "Runbook",
+      "summary": "What to do when something is wrong, in the order you will want it. Every",
+      "text": "# Runbook What to do when something is wrong, in the order you will want it. Every command below works without a provider key. `titan` is `node bin/titan.js`. ## Stop everything, now 1. **Kill switch** (the pulse still runs, reconciles, and heartbeats, but claims nothing): Actions → *TITAN Control* → Run workflow → action `kill-switch`, target `on`, reason. Or locally: `titan control kill-switch on --reason \"…\"` then commit `state/control.json`. 2. **A running pulse**: Actions → *TITAN Pulse* → cancel the in-progress run. The task it held keeps its checkpoint; its lease expires (`TITAN_LEASE_TTL_MS`, 5 min) and the next pulse reclaims it — which it will not do while the kill switch is on. 3. **Stop the cron entirely**: Actions → *TITAN Pulse* → … → Disable workflow. `deadman.yml` will start filing `titan-alert` issues after 24 h of silence; that is it working. 4. **Turn it back on**: `kill-switch off`. Nothing else re-enables anything. ## Softer brakes | Want | Do | |---|---| | Finish what is running, take nothing new | `drain on` | | Keep working but post nothing and open no PRs | `safe-mode on` | | Ask me before every external effect | `autonomy propose` | | Ask me before every write and every external effect | `autonomy approval` | | Reads only, nothing leaves the process | `autonomy dry-run` | | Stop one task | `/titan cancel` on its issue (authorized users), or `cancel <taskId>` via the control workflow | | Hold one task | `/titan pause`, later `/titan resume` | | Push…",
+      "path": "docs/RUNBOOK.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/RUNTIME.md",
+      "type": "doc",
+      "title": "TITAN-Runner runtime",
+      "summary": "How the pulse works, where state lives, how to add a task, how to read the",
+      "text": "# TITAN-Runner runtime How the pulse works, where state lives, how to add a task, how to read the dashboard, how to kill a runaway agent, how the 60-day rule is handled, and the minute-budget math. Companion to the README; read that first for the one-paragraph version and the security warning. ## Why this exists The original TITAN backend (the private `shreyas-tech7/TITAN` repo) is an always-on Express server with a SQLite-backed orchestrator, meant to run on a desktop, a VM, or a hosted platform like Render — something has to keep a process running 24/7. This repo is the free-forever alternative: nothing runs continuously. A GitHub Actions workflow wakes up on a cron, does a bounded amount of work against a task queue, writes its results to files, and exits. There is no server to patch, no hosting bill, no process to babysit. ## The two-repo split, and why GitHub Actions is free and **unlimited** on public repositories. Private repos get a 2,000-minutes/month budget (free tier), which a pulse running every 15 minutes (2,880 pulses/month) would exhaust in days even at a minute each. So: - **This repo (`TITAN-Runner`, public)** holds the orchestrator, provider adapters, the reviewer gate, the dashboard, and all committed state. Zero vault content, zero personal data — see \"What was and wasn't ported\" below. - **`shreyas-tech7/TITAN` (private)** stays the Obsidian vault and the always-on desktop/Render deployment described in its own `docs/RUNTIME.md`. Nothing in this repo rea…",
+      "path": "docs/RUNTIME.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/SAFETY.md",
+      "type": "doc",
+      "title": "Safety wall",
+      "summary": "This page names the gates, scans and approval paths for TITAN-Runner. It also lists the test that proves each stop.",
+      "text": "# Safety wall This page names the gates, scans and approval paths for TITAN-Runner. It also lists the test that proves each stop. ## Gates and scans - `src/security/switches.js` `isSwitchOn` reads default-off switches. A path acts only when the value is `1` or `true`. - `config/allow.json` holds the allowed repos, labels, senders and targets. `src/security/allowlist.js` reads the file. - `src/security/allowlist.js` `guardTarget` refuses a target not on the list and writes one log line. - `src/security/allowlist.js` `authorizeIssueTask` requires the owner account on the sender list and a label on the allow list. - `src/security/authorization.js` `authorizeActor` rejects bots and untrusted authors. - `src/policy/engine.js` `decide` applies the safety rules and the autonomy level. `src/policy/safetyRules.js` loads `config/safety-rules.yml`. - `src/reviewer/githubGate.js` `createRestWriter`, `gatedCommit` and `gatedPush` send every GitHub write. `src/reviewer/githubGatePolicy.js` `checkRestWrite`, `checkChangedPaths`, `checkGitPush` and `checkVmCommand` apply the rules. - `src/denylist.js` `isDenylisted` refuses protected paths. `scripts/check-denylist.mjs` runs this gate in CI. - `scripts/check-secrets-in-diff.mjs`, `scripts/check-secrets-in-state.mjs` and `scripts/check-log-privacy.mjs` scan for keys and personal data. - `scripts/check-all.mjs` runs the static gates and the tests. ## Acting paths | Path | What can act | What it can reach | What stops it | Test that proves the…",
+      "path": "docs/SAFETY.md",
+      "updated_at": "2026-12-21T07:36:12.041Z"
+    },
+    {
+      "id": "doc:docs/SECURITY-WAVE11.md",
+      "type": "doc",
+      "title": "Dashboard and Worker security review (Wave 11)",
+      "summary": "This is a review of the browser dashboard (dashboard/) and the titan-runner-brain Worker (worker/), with a focus on the provider key form and the Worker's write routes. It lists what was checked, what changed, and what stays open. This repository is public, so nothing here names a real token, key, or account.",
+      "text": "# Dashboard and Worker security review (Wave 11) This is a review of the browser dashboard (`dashboard/`) and the `titan-runner-brain` Worker (`worker/`), with a focus on the provider key form and the Worker's write routes. It lists what was checked, what changed, and what stays open. This repository is public, so nothing here names a real token, key, or account. ## The short answer on provider keys A provider key takes one path and no other. 1. The person pastes it into the Provider keys form. The field is a password input and the value lives only in component state until the request returns. 2. The browser sends it over HTTPS to the Worker's `POST /admin/keys` with the admin token in the `X-Titan-Auth` header. 3. The Worker checks the header with a timing-safe compare, checks the value (one printable token, 1024 characters at most), seals it with GitHub's repository public key (a sealed box), and writes the ciphertext to the Actions secrets API. 4. The response is `{ ok, provider, secretName }`. The key is not in it. The database keeps a `configured` flag and a timestamp, never the key. `worker/test/admin-input.test.mjs` checks each step: no token or a wrong token gets a 401 before any network call, GitHub receives ciphertext that opens to the exact key, the response and the database rows never hold the key, and a GitHub failure puts the key in neither the response nor the log. ## Findings | ID | Area | Finding | Severity | Status | |---|---|---|---|---| | R-1 | Dashboard…",
+      "path": "docs/SECURITY-WAVE11.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/SECURITY.md",
+      "type": "doc",
+      "title": "Security controls",
+      "summary": "This repository is public. Each commit, Issue, log, and file under state/ is world readable. This page lists the controls that keep secrets and personal data out. Older reviews are in docs/SECURITY-WAVE11.md and docs/runner-upgrade/THREATMODEL.md.",
+      "text": "# Security controls This repository is public. Each commit, Issue, log, and file under `state/` is world readable. This page lists the controls that keep secrets and personal data out. Older reviews are in `docs/SECURITY-WAVE11.md` and `docs/runner-upgrade/THREAT_MODEL.md`. ## Secret scanning Four layers work together: 1. The pre-commit hook scans the staged changes. 2. The workflow `gitleaks.yml` scans the full git history on every push and pull request. 3. The same workflow scans open Issues, pull requests, and comments each week. 4. GitHub secret scanning and push protection run on the repository. ### The workflow `gitleaks.yml` downloads the gitleaks release and checks its SHA-256 sum. It runs the CLI directly, so it needs no license key. A finding fails the run. The log shows the rule, the file, and the line. It never shows the value. To run the scan on your machine, install gitleaks and run this command: ```bash gitleaks git . --config .gitleaks.toml --log-opts=\"--all\" --redact=100 --no-banner ``` ### The config `.gitleaks.toml` extends the default rules. It adds rules for the providers of this repo. The allowlist at the end holds the exact fake values of tests and fixtures. Each entry matches the whole secret. Do not add a `paths` key to an allowlist. gitleaks then skips the whole file, even with `condition = \"AND\"`. A real key in that file would pass. To add a new fake value, add one anchored pattern to the allowlist in a pull request. ### The hook Run this command o…",
+      "path": "docs/SECURITY.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/STE.md",
+      "type": "doc",
+      "title": "Documentation standard: Simplified Technical English",
+      "summary": "Write documentation in ASD-STE100 Simplified Technical English about 80 percent of the time. This rule applies to each new doc, code comment, commit body, pull request text, and prompt. Each future agent must obey it.",
+      "text": "# Documentation standard: Simplified Technical English Write documentation in ASD-STE100 Simplified Technical English about 80 percent of the time. This rule applies to each new doc, code comment, commit body, pull request text, and prompt. Each future agent must obey it. Code, identifiers, commands, quoted error text, and legal text stay as they are. ## The rules 1. Use short sentences. Use 20 words or less in a step and 25 words or less in a description. 2. Write one instruction in each sentence. Two actions can share a sentence only when they occur at the same time. 3. Use the imperative for instructions: \"Run the tests.\" 4. Use the active voice. 5. Use simple tenses: present, past, and future with \"will\". 6. Do not use the `-ing` form of a verb. Technical names are an exception. 7. Keep the articles \"a\", \"an\", and \"the\". Do not write in telegraph style. 8. Use the same word for the same thing in every document. In TITAN, use these words: - \"key\": a provider API key - \"token\": a TITAN access token - \"secret\": a GitHub Actions secret 9. Put a condition before the instruction: \"If the test fails, read the log.\" 10. Use a vertical list for three or more items. Put a colon before the list. 11. Write one topic in each paragraph. Use six sentences or less in a paragraph. 12. Start a warning or a caution with a clear command. Use a note only to give information. 13. Do not use contractions, em dashes, or semicolons. 14. Use noun clusters of three words or less. 15. Do not use sl…",
+      "path": "docs/STE.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/TITAN-STATE.md",
+      "type": "doc",
+      "title": "TITAN state after T2",
+      "summary": "TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store.",
+      "text": "# TITAN state after T2 ## What TITAN is today TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store. The T2 feature map has 13 rows. It comes from `node scripts/feature-map.mjs --json`. Of the 13 rows, 11 work, 0 are broken, and 2 are untested. ## What works - Pulse loop: a full dry-run pulse claims and completes a task end to end. - Morning Operational Brief: the Worker builds the brief and the dashboard card shows it. - Pages dashboard: the static export shows the home screen, the Systems Deck, the Ops panels, and the brief card. - Issue to task path: authorized titan-task Issues become tasks. The Worker mirrors trusted Issues into D1 and dispatches them. - Judge workflow: the strict judge runs against a local stub provider in tests. It refuses a repo that is not public or not owned. It posts one comment and never edits code. - Deploy path: the Worker deploy and the Pages deploy workflows pass the workflow checks. The latest Pages run succeeded on 2026-12-20. The Worker at /version reports commit f53471cf, built 2026-12-11. - Notification path: events go through notify rules to Telegram, Discord, Slack, ntfy, and outbound webhooks. Host alerts open and close GitHub Issues. - Safety and privacy wall: every acting path starts off. One allow list holds repos, labels, senders a…",
+      "path": "docs/TITAN-STATE.md",
+      "updated_at": "2026-12-21T07:51:16.557Z"
+    },
+    {
+      "id": "doc:docs/ZAPIER_MAKE.md",
+      "type": "doc",
+      "title": "Zapier / Make.com → TITAN-Runner",
+      "summary": "What this does. It lets a trigger in any app that Zapier or Make.com can",
+      "text": "# Zapier / Make.com → TITAN-Runner **What this does.** It lets a trigger in any app that Zapier or Make.com can watch create a GitHub issue labeled `titan-task` in this repository. From there it is an ordinary task: the next pulse picks it up, runs it, and comments the result on the issue. **What this is not.** There is no webhook endpoint, no server, and no TITAN-Runner code that talks to Zapier or Make. Their built-in GitHub integration creates the issue; TITAN-Runner already knows how to act on a `titan-task` issue. The only code involved is a small normalizer (`src/lib/issueBody.js`) that removes automation boilerplate from the issue before it is read as a task. Whether the free plan of Zapier or Make is enough for your volume is between you and them — check their current pricing and limits; both change. ## Read this first: who the issue is \"from\" TITAN-Runner only runs a task filed by an authorized author: the repository owner, GitHub-verified collaborators, and the logins in the `TITAN_TASK_AUTHORS` repository variable (see the README's Security section). A Zap or scenario creates the issue **as the GitHub account you connected to it**. So: - Connect your own account, or a dedicated account that is a collaborator on this repo, or add that account's login to `TITAN_TASK_AUTHORS`. Otherwise the issue is ignored (logged by issue number only, never answered). - **The consequence:** every task that arrives this way has *your* authority. If the trigger is something a strange…",
+      "path": "docs/ZAPIER_MAKE.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/handoff/NEXT.md",
+      "type": "doc",
+      "title": "Steps that need a person",
+      "summary": "This file lists what is still open after the daily assistant run. Only the owner can do these steps, because they need a secret value or a decision. This file holds no secret value. When they are done, a Claude Code session follows docs/handoff/after-secrets.md.",
+      "text": "# Steps that need a person This file lists what is still open after the daily assistant run. Only the owner can do these steps, because they need a secret value or a decision. This file holds no secret value. When they are done, a Claude Code session follows `docs/handoff/after-secrets.md`. ## Secrets (Shreyas pastes each value himself) Make each random secret with `openssl rand -hex 32` in your own terminal, or with a password manager. Never paste a value into a chat. 1. **`OPS_TOKEN`.** One random secret of 32 characters or more. The same value goes in three places. The first is the Actions secret `OPS_TOKEN` (https://github.com/shreyas-tech7/TITAN-[REDACTED]). The second is the Worker secret `OPS_TOKEN` (Cloudflare, Workers & Pages, `titan-runner-brain`, Settings, Variables and Secrets, Add, type Secret, then Deploy). The third is the environment of TITAN. Until it is set, every `/ops` route answers 401, and the workflows do not post to the Worker. 2. **Doorbell.** Two Actions secrets. `DOORBELL_TOKEN` has the same value as in the environment of TITAN. `TITAN_BACKEND_URL` is the public address of the TITAN backend. Without them, `doorbell.yml` skips every run. 3. **Host addresses (optional).** Actions secrets `HOST_URL_HF_SPACE`, `HOST_URL_RENDER_1` to `3`, and `HOST_URL_HERMES_1` to `3`. The probe skips a host with no address. The repository variable `GEV_URL` already names the God's Eye View host, and the probe checks it. 4. **Discord (optional).** The Actions secret `D…",
+      "path": "docs/handoff/NEXT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/handoff/after-secrets.md",
+      "type": "doc",
+      "title": "After the secrets: the last checks of the daily assistant run",
+      "summary": "This is a runbook for a Claude Code session. Shreyas starts it with a prompt such as \"Continue the TITAN-Runner daily assistant run. The secrets are set.\" Do not ask questions. Do not stop without a result.",
+      "text": "# After the secrets: the last checks of the daily assistant run This is a runbook for a Claude Code session. Shreyas starts it with a prompt such as \"Continue the TITAN-Runner daily assistant run. The secrets are set.\" Do not ask questions. Do not stop without a result. ## What is done Everything ships and runs on GitHub. The workflows are on `main`, and each one ran once by hand. The one thing that is still open is the secrets. Without them, the Worker cannot take results from the workflows, and the doorbell cannot ring. `docs/DAILY_ASSISTANT_PROGRESS.md` has the full record. ## What Shreyas sets (names only, never values) | Name | Where | Effect | |---|---|---| | `OPS_TOKEN` | Actions secret, Worker secret, and the environment of TITAN. The same value in all three. | The workflows post to the `/ops` routes. TITAN can read them. | | `DOORBELL_TOKEN`, `TITAN_BACKEND_URL` | Actions secrets. The token is also in the environment of TITAN. | `doorbell.yml` rings TITAN. | | `HOST_URL_HF_SPACE`, `HOST_URL_RENDER_1` to `3`, `HOST_URL_HERMES_1` to `3` | Actions secrets (optional) | `ops-hosts.yml` checks those hosts. | | `DISCORD_WEBHOOK_URL` | Actions secret (optional) | A short message when a host alert opens or closes. | ## Checks, in this order 1. **The names exist.** Run `env -u GITHUB_TOKEN -u GH_TOKEN gh secret list`. Look for the names above. Never print a value. 2. **The ops token matches.** Run the workflow Provider canary by hand (`gh workflow run \"Provider canary\" --ref…",
+      "path": "docs/handoff/after-secrets.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/handoff/cowork-1.md",
+      "type": "doc",
+      "title": "Cowork handoff 1: TITAN-Runner daily assistant",
+      "summary": "You are Claude Cowork. You work in the browser for Shreyas. This file holds everything you need. You do not need any other context.",
+      "text": "# Cowork handoff 1: TITAN-Runner daily assistant You are Claude Cowork. You work in the browser for Shreyas. This file holds everything you need. You do not need any other context. ## How to work - Do not ask clarifying questions. Make the best choice and note it in your report. - Pause only when a page asks for a required yes or no confirmation. Pause when Shreyas must paste a secret. - Never turn on billing. Never add a card. Never create an account. Never type a password, a key, or a token yourself. - Never show the value of a secret in the chat, in a screenshot, or in a report. Refer to a secret by its name. - When Shreyas must paste a value, tell him which page and which field, and wait. He pastes the value himself. He never pastes it into the chat. - Work through the steps in order. If a step cannot be done, write why in your report and go on to the next step. ## What Claude Code did already Claude Code worked in the Codespace of the public repository `shreyas-tech7/TITAN-Runner`. It closed the trust gaps (secret scanning, hardened Issues, a gate for every GitHub write, Worker sessions, state hygiene). It built the shared ops services of the contract with TITAN (quota meter, nightly provider canary, weekly eval, post-mortems, host status, doorbell). It added the **Ops** page to the dashboard. - Pull request 31 holds all the code, tests, and docs. It is merged into `main`. The Pages site and the Worker redeploy from `main` by themselves. - The workflow changes are **not…",
+      "path": "docs/handoff/cowork-1.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/handoff/cowork-2.md",
+      "type": "doc",
+      "title": "Cowork handoff 2: TITAN-Runner daily assistant",
+      "summary": "You are Claude Cowork. You work in the browser for Shreyas. This file holds everything you need. You do not need any other context. Handoff 1 is in docs/handoff/cowork-1.md. Read its section \"How to work\" first. Its rules still hold.",
+      "text": "# Cowork handoff 2: TITAN-Runner daily assistant You are Claude Cowork. You work in the browser for Shreyas. This file holds everything you need. You do not need any other context. Handoff 1 is in `docs/handoff/cowork-1.md`. Read its section \"How to work\" first. Its rules still hold. ## How to work - Do not ask clarifying questions. Make the best choice and note it in your report. - Pause only when a page asks for a required yes or no confirmation. Pause when Shreyas must paste a secret. - Never turn on billing. Never add a card. Never create an account. Never type a password, a key, or a token yourself. - Never show the value of a secret in the chat, in a screenshot, or in a report. Refer to a secret by its name. - When Shreyas must paste a value, tell him which page and which field, and wait. He pastes the value himself. He never pastes it into the chat. ## What happened since handoff 1 Claude Code checked your report. Most of it is right. One claim is not right on the machine that Claude Code works on. - You reported that the `workflow` scope is now on the `gh` login. Claude Code checked at 03:17 UTC. The stored login in the Codespace `jubilant-space-waffle-96w7gpxrj76937xgw` still lists only `gist`, `read:org`, and `repo`. The file `~/.config/gh/hosts.yml` there has not changed since 2026-10-11 22:23. A push of the workflow branch was rejected with this text: \"refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml` without `workflow` scope\"…",
+      "path": "docs/handoff/cowork-2.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/AS_FOUND.md",
+      "type": "doc",
+      "title": "TITAN Runner — as found (before any change)",
+      "summary": "Base commit for this upgrade: 3396447 (origin/main tip, 2026-09-18T01:14Z, the",
+      "text": "# TITAN Runner — as found (before any change) Base commit for this upgrade: `3396447` (`origin/main` tip, 2026-09-18T01:14Z, the newest verified work — the only branch with a merge base to main that carries the merged PRs #8–#12 plus 118 real pulses of state history). The older `claude/runner-v2-build-w751g0` branch (open PR #5) has **no merge base** with current `main` (history was rewritten underneath it) and was not used as a base. Toolchain observed: Node v22.22.2, npm 10.9.7, 4 cores, 16 GB RAM. Root package has zero runtime dependencies (`package-lock.json` is 262 bytes). ## Regression floor (Phase 0 numbers, measured on `3396447`) | Check | Result | |---|---| | `npm test` (node:test, 18 files) | **95 pass / 0 fail / 0 skipped**, 586 ms suite, 972 ms wall | | lint | none configured | | typecheck | none at root; dashboard has `tsc` via Next but no `node_modules` installed here | | build | none at root; dashboard `next build` not run (would need a ~300 MB install) | | `worker/test` (7 tests) | not runnable without `worker/node_modules`; not run by CI either | | `TITAN_DRY_RUN=1 node src/pulse.js` (idle) | exit 0, 67–74 ms process wall, `durationMs: 2` reported | | dry pulse with one manual task, peak RSS | **61.7 MB** (VmHWM, sampled at 5 ms) | | dry pulse writes into the **real** `state/` dir | yes — no state-dir seam exists | Pre-existing failures: none in the root suite. Pre-existing red CI on merged PRs: the `Denylist gate` step fails on every human PR that touches `…",
+      "path": "docs/runner-upgrade/AS_FOUND.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/DECISIONS.md",
+      "type": "doc",
+      "title": "Decisions log (runner-upgrade)",
+      "summary": "The repo had no prior decisions log; numbering starts at D-1. Each entry: what was",
+      "text": "# Decisions log (runner-upgrade) The repo had no prior decisions log; numbering starts at D-1. Each entry: what was decided and the one-line reason. Fork rule applied in order: security and private data first, preserve working behavior, stay at $0, most capability for least complexity. - **D-1** Base the branch on `origin/main` `3396447`, not the open `runner-v2` PR branch — that branch has no merge base with current main; main carries the merged PRs #8–#12 and 118 pulses of real state. - **D-2** Fix the open intake (any issue author) and the retry-by-any-comment hole in their own commits before feature work, because both burn quota and post comments on a stranger's say-so. - **D-3** [REDACTED] `author_association` (OWNER/MEMBER/ COLLABORATOR) OR an explicit login allowlist `TITAN_TASK_AUTHORS` (default: the repository owner). Ignored issues get no comment and no model call; a comment back would be a spam channel. - **D-4** Self-improve file writes get a jail (`.git/`, `.github/`, `package.json`, `package-lock.json`, absolute and traversal paths rejected before any write); the denylist itself gains `.git/` and `.github/` so the CI backstop matches. - **D-5** The CI denylist gate hard-fails only for the bot's own PRs (head ref `self-improve/*` or author `github-actions[bot]`) and annotates human PRs — every human PR touching workflows was red and got merged anyway, which trains people to ignore red CI. The code-side denylist and the bot-side hard fail are unchanged. - **D-6**…",
+      "path": "docs/runner-upgrade/DECISIONS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/PROGRESS.md",
+      "type": "doc",
+      "title": "Runner upgrade — progress log",
+      "summary": "Updated at the end of every wave. If the session dies, resume from the last",
+      "text": "# Runner upgrade — progress log Updated at the end of every wave. If the session dies, resume from the last \"Next\" block. Branch: `claude/bold-galileo-w6go1e`, base `3396447` (origin/main). ## Regression floor (before any change) 95/95 tests, idle dry pulse 67–74 ms, 62 MB peak RSS, no lint/typecheck/build at root. ## Wave 0 — orient + security (done) - `fd28632` docs: AS_FOUND.md, THREAT_MODEL.md, DECISIONS.md. - `5eeee5d` security: intake author authorization, `/titan` command grammar, authorized-only retry, self-improve write jail, denylist widened. - `d8f687b` security(ci): SHA-pinned actions, env passthrough, precise denylist gate, PR diff secret scan, static workflow checker, Worker intake filter. - Tests: 119/119 (+ 16 worker tests run by glob). ## Wave 1 — seams + harness + baseline (done) - `b8ac708` seams: `runPulse(deps)`, `TITAN_STATE_DIR`, GitHub client factory, `src/fakes/` (scripted provider, in-memory GitHub, env wiring). - `811a250` bench: `bench/harness.mjs`, `bench/scenarios.mjs` (21 scenarios), `bench/results/before.json` = 7 pass / 4 fail / 10 not supported. ## Wave 2 — durable foundation (done) Built, wired end to end, tested: - `src/lib/validate.js` mini schema validator; `src/state/schema.js` (tasks v2, heartbeat, control, event, checkpoint schemas; v1→v2 migration with defaults). - `src/state/store.js`: validated reads, repair from `state/backup/`, quarantine, atomic unchanged-skipping writes, ownership merge on save, task archive retention. - `src/o…",
+      "path": "docs/runner-upgrade/PROGRESS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/REPORT.md",
+      "type": "doc",
+      "title": "TITAN Runner upgrade — report",
+      "summary": "Branch claude/bold-galileo-w6go1e, cut from origin/main at 3396447,",
+      "text": "# TITAN Runner upgrade — report Branch `claude/bold-galileo-w6go1e`, cut from `origin/main` at `3396447`, twelve commits, opened as a draft PR (#13) and merged to `main` as squash commit `736b264`. Every number in §1–§11 below is taken from a file committed *before* merge (`bench/results/before.json`, `bench/results/after.json`, the test runner) and none was edited by hand; they describe the change as built and measured against the fakes, not a live claim. §12 (checklist) is updated below to reflect what has actually happened on the live repository since merge, and is the one place in this file describing real, not simulated, state. ## 1. Before Runner was a single 15-minute GitHub Actions cron job (`src/pulse.js`) that read `state/tasks.json`, claimed up to three pending tasks, ran them through a reviewer gate, decomposed each into steps, dispatched the steps to five free-tier providers with in-process retries, merged the outputs, posted a comment, and committed `state/`. Measured on the base commit (Phase 0 floor): 95/95 tests, an idle dry pulse in 67–74 ms, 61.7 MB peak RSS. What it could not do, measured by the harness on the baseline engine (`before.json`, 21 scenarios, 7 pass / 4 fail / 10 not supported): - A task killed mid-run restarted from zero and re-posted its comment (`kill-between-steps`, `kill-after-side-effect`: 1 duplicate comment). - Two pulses at once ran the same task twice (`overlapping-pulses`). - A provider that rejected a key with 401 was retried thro…",
+      "path": "docs/runner-upgrade/REPORT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/ROLLOUT.md",
+      "type": "doc",
+      "title": "Rollout notes",
+      "summary": "Nothing in this branch changes a repository setting, a secret, or a live",
+      "text": "# Rollout notes Nothing in this branch changes a repository setting, a secret, or a live system. Merging it changes what the next pulse does. In order: 1. **Merge the PR** (a human decision; nothing merges itself). The first pulse after merge migrates `state/tasks.json` from v1 to v2 on read and writes v2 (the v1 copy goes to `state/backup/`). `git revert` of the state commit rolls it back; v1 code ignores v2 fields. 2. **Start conservative**: Actions → *TITAN Control* → Run workflow → `autonomy` / `propose`. The runner plans, runs, verifies, and then asks on the issue before posting or opening a PR. Move to `autonomous` when the first few results look right. `kill-switch on` stops everything at any time. 3. **Repository variables** (Settings → Secrets and variables → Actions → Variables): `TITAN_TASK_AUTHORS` (extra logins allowed to file tasks; empty by default), `TITAN_EGRESS_ALLOWLIST` (hosts `http_fetch` may reach; empty by default = none). 4. **Secrets** are unchanged: the same provider keys as before. Run *Provider self-test* after setting them. 5. **Dashboard**: `cd dashboard && npm install && npm run build` locally before relying on the Pages deploy; this branch changed its types and three components without a compiler run. 6. **Watch**: `node bin/titan.js doctor`, `state/views/queue.json`, `state/views/analytics.json`, and `titan explain <taskId>` for anything that waits. The dead-man workflow is unchanged. 7. **Rollback** at any point: revert the merge commit. Sta…",
+      "path": "docs/runner-upgrade/ROLLOUT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/STRATEGY.md",
+      "type": "doc",
+      "title": "Upgrade strategy",
+      "summary": "Written from the ASFOUND map and the baseline harness numbers, and kept",
+      "text": "# Upgrade strategy Written from the AS_FOUND map and the baseline harness numbers, and kept current as the waves landed (the wave plan below is the one the task list followed; PROGRESS.md records what each wave actually shipped). ## Runtime model **A: GitHub Actions cron pulses.** One ephemeral job every 15 minutes, no server, no card, the repository as the database. Everything the engine adds must survive a job that can be killed at any instant and must never assume two pulses cannot overlap. The half-built Cloudflare Worker queue is out of scope (D-6). ## Principles 1. **Durability before cleverness.** A step boundary is the unit of progress; every boundary is a checkpoint; a killed job loses at most one step and never repeats a side effect. 2. **One place for each decision.** One transition table for status, one taxonomy for failures, one policy per failure class, one policy engine for side effects, one clock, one validated store. No string-matching at call sites. 3. **Free-tier quota is the scarce resource.** Count every call, skip a provider before it 429s, park instead of retrying into a wall, cap every loop. 4. **Honest states.** `waiting` is not `failed`; `unjudged` is not `verified`; `dead-lettered` says why. The issue comment says what the verifier found. 5. **Prove it.** A capability is declared only when a harness scenario can fail without it, and the harness fake sits under the real provider stack. ## Waves (each: green tests → commit → PROGRESS.md) | Wave | Goa…",
+      "path": "docs/runner-upgrade/STRATEGY.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/runner-upgrade/THREAT_MODEL.md",
+      "type": "doc",
+      "title": "TITAN Runner — threat model",
+      "summary": "Written before any security change. Everything here is public: the repo, every",
+      "text": "# TITAN Runner — threat model Written before any security change. Everything here is public: the repo, every commit, every state file, every workflow log, every issue and comment, and the dashboard. A push is a publication. ## Assets 1. Provider API keys and the Worker admin token (GitHub encrypted secrets, Worker secrets). Loss = paid abuse of free-tier accounts, account bans. 2. The `GITHUB_TOKEN` of the pulse job (contents/issues/pull-requests: write on this repo). Loss = arbitrary commits to `main`, spam issues/PRs. 3. Free-tier quota (the scarcest runtime resource) and Actions runner time. 4. Integrity of `state/` (the queue and the record) and of the code on `main`. 5. The owner's private repo and vault — never reachable from here; must stay that way. ## Actors and trust | Actor | Can do | Trusted for | |---|---|---| | Repo owner / collaborators with write access | open issues, add labels, comment, push branches, run workflows, merge | submitting tasks, control commands, approvals | | Any GitHub user | open issues via the template (auto-applies `titan-task`), comment on any issue, open fork PRs, react | nothing | | The models (Groq, Together, OpenRouter, Gemini, HF, OpenCode) | return arbitrary text | nothing — output is data | | Web content fetched by a tool | arbitrary bytes | nothing | | GitHub Actions platform | runs workflows, holds secrets | the platform boundary itself | | Cloudflare Worker (if deployed) | holds a PAT with Secrets write | the admin token gate |…",
+      "path": "docs/runner-upgrade/THREAT_MODEL.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_AS_FOUND.md",
+      "type": "doc",
+      "title": "Wave 12: the system as found",
+      "summary": "Date of the check: 2026-10-08. The brief names 2026-10-06. This file records what a read-only check showed at the start of the run.",
+      "text": "# Wave 12: the system as found Date of the check: 2026-10-08. The brief names 2026-10-06. This file records what a read-only check showed at the start of the run. Every check used read access only. D1 queries were SELECT statements through the Cloudflare connector. GitHub checks used `gh secret list`, `gh variable list`, and `gh run list`. Public routes were fetched with `curl`. No secret value was read, printed, or stored. ## Result for each item in Section 2.2 | Item | Claim | Result | Evidence | |---|---|---|---| | 1 | `provider_keys_meta` has five rows, all `configured = 0` and `updated_at = NULL` | Confirmed | SELECT on the live D1: gemini, groq, huggingface, openrouter, together. All five show `configured = 0` and `updated_at = null`. | | 2 | Gemini is `ok`. OpenRouter is `rate_limited` with about 84 percent errors. Four others are `not_configured`. | Confirmed, with a small change | `state/providers.json` shows Gemini `ok` (error rate 0.24). OpenRouter is `rate_limited` and its error rate is now 0.945. Groq, Together, HuggingFace, and OpenCode are `not_configured`. | | 3 | The panel shows \"Not configured\" for Gemini and OpenRouter, but both secrets exist | Confirmed | `gh secret list` shows `GEMINI_API_KEY` and `OPENROUTER_API_KEY`, both set on 2026-09-03. The panel reads only D1. | | 4 | `GROQ_API_KEY` is still not set | Confirmed, and the cause may be a typo | `gh secret list` shows `GROK_API_KEY` (set 2026-09-03). It does not show `GROQ_API_KEY`. The name `GROK_API…",
+      "path": "docs/waves/WAVE12_AS_FOUND.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_BACKLOG.md",
+      "type": "doc",
+      "title": "Wave 12 backlog: improvements the brief does not name",
+      "summary": "Written in Phase 0 after a read of the code, the workflows, the live state, and the docs. Each item has a priority and a reason. Track X builds the P1 items first and then the P2 items. The last column is updated during the run.",
+      "text": "# Wave 12 backlog: improvements the brief does not name Written in Phase 0 after a read of the code, the workflows, the live state, and the docs. Each item has a priority and a reason. Track X builds the P1 items first and then the P2 items. The last column is updated during the run. | # | Item | Priority | Reason | Status | |---|---|---|---|---| | X1 | Flag a secret with a misspelled name, such as `GROK_API_KEY` | P1 | A real case in the live repo. Groq reads `not_configured` because of it. | done | | X2 | A Worker fallback that applies missing migrations on the first tick | P1 | If the Cloudflare token cannot edit D1, the deploy step cannot make the new tables. The fallback keeps the Worker alive. | done | | X3 | A \"Run pulse now\" button that dispatches `titan-pulse` | P1 | The keeper uses the same dispatch. A person should have the same power. | done | | X4 | A `check:all` script that runs the whole push gate in one command | P1 | Section 8 asks for the same gate before each push. One command prevents a skipped step. | done | | X5 | A test that the CSP gains no new host | P1 | Decision W12-D10 is a rule. A test makes it hold. | done | | X6 | A CI job for the Worker tests | P1 | The old Worker tests never ran in CI. | done | | X7 | A \"Test all keys\" button on the Keys page | P1 | One click replaces five. It also feeds the setup checklist. | done | | X8 | Cancel a queued sub-agent from the dashboard (`POST /tasks/:id/cancel`) | P1 | Retry exists. A person also needs a way t…",
+      "path": "docs/waves/WAVE12_BACKLOG.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_BRIEF.md",
+      "type": "doc",
+      "title": "TITAN Wave 12: Keys That Work, Connectors, and a Better TITAN",
+      "summary": "Brief for Claude Code. Product owner: Shreyas. Date: 2026-10-06.",
+      "text": "# TITAN Wave 12: Keys That Work, Connectors, and a Better TITAN Brief for Claude Code. Product owner: Shreyas. Date: 2026-10-06. Repos: `shreyas-tech7/TITAN-Runner` (public, primary) and `shreyas-tech7/TITAN` (private, secondary). ## 0. Rules for this run You are Claude Code. You will do TITAN Wave 12 from start to finish in this session. Shreyas is the product owner. You are the builder. Shreyas will not read messages from you during the run. ### 0.1 Hard rules 1. Do not ask questions. Nobody will answer them. 2. Do not stop before you complete Section 10. Do not wait for approval. 3. Do not end the session without a deliverable outcome. The minimum outcome is pull requests, a final report, and a handoff prompt. 4. If a decision is not clear, choose the safest default that you can reverse. Record it in the decision log. Then continue. 5. If a human-only step blocks an item, do all the work up to that step. Record the block. Then go to the next item. 6. Report only real results. Do not write \"done\" for work that you did not run and see pass. If a test fails, say so and show the output. 7. Spend $0. Do not add a card, a paid plan, a paid API, a paid domain, or a trial that becomes paid. Use free tiers only. 8. Never print, log, commit, or echo a secret value. This rule covers API keys, tokens, OAuth secrets, webhook URLs, and bot tokens. 9. TITAN-Runner is public. Its Actions logs, `state/`, issues, and commits are public. Never put personal data there. 10. Never copy vault n…",
+      "path": "docs/waves/WAVE12_BRIEF.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_HANDOFF.md",
+      "type": "doc",
+      "title": "Wave 12 handoff",
+      "summary": "Use the block below in a session that has access to your private shreyas-tech7/TITAN checkout and your browser accounts.",
+      "text": "# Wave 12 handoff Use the block below in a session that has access to your private `shreyas-tech7/TITAN` checkout and your browser accounts. ```text Wave 12 (\"Keys That Work, Connectors, and a Better TITAN\") is live on main in shreyas-tech7/TITAN-Runner. 1. Verify the live deployment on shreyas-tech7/TITAN-Runner: - Open https://shreyas-tech7.github.io/TITAN-Runner/?demo=1 to preview the read-only demo mode across Dashboard, Chat, Connectors, Keys, Health, and How It Works. - Unlock https://shreyas-tech7.github.io/TITAN-Runner/ with your TITAN_ADMIN_TOKEN. - Open /health and check the Setup Checklist. If CONNECTOR_KEK is not set yet, run the \"Provision vault key\" workflow (.github/workflows/vault-provision.yml) once from the Actions tab. - Open /keys, add or test your free provider keys (Groq, Google Gemini, OpenRouter), and tick \"Also use for instant chat\" on the keys you want to use in /chat. 2. Optional Google OAuth setup (only if you want Google Calendar, Gmail draft/read, or Google Drive): - In Google Cloud Console, create an OAuth 2.0 Web Client with redirect URI: <YOUR_WORKER_URL>/oauth/google_calendar/callback (and /oauth/gmail/callback or /oauth/google_drive/callback as needed). - Connect the tool on /connectors. 3. Sync the private shreyas-tech7/TITAN repository (blocked in the Runner sandbox because the GitHub App token is scoped only to TITAN-Runner): - Append a Wave 12 entry to 99 System/Changelog.md in shreyas-tech7/TITAN noting that Wave 12 shipped in TITAN-Ru…",
+      "path": "docs/waves/WAVE12_HANDOFF.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_PROGRESS.md",
+      "type": "doc",
+      "title": "Wave 12 progress",
+      "summary": "",
+      "text": "# Wave 12 progress ## Status summary - **Release 1 (Keys That Work, Pulse Keeper, Security Baseline):** Merged to `main` in commit `e5f28ee` (PR #28). - **Release 2 (Connector Broker, 15 Manifests, OAuth, Webhooks, Telegram, Notify Router, Dual-Era MCP, Health Center, Sub-Agent Connector Tool):** Complete and tested in Node and `workerd`. - **Release 3 (Instant Chat SSE + Failover, 5-Field Cron Schedules, Daily Brief, Unified Approvals + Pulse Issue Comments, Activity Timeline, MCP OAuth 2.1 + PKCE, Demo Mode `?demo=1`, `/how-it-works`, Track X Backlog, Track D STE Docs):** Complete and tested in Node and `workerd`. ## Checklist by track | Track | Items | Status | |---|---|---| | Track K (Keys That Work) | K1 to K12 | done | | Track R (Reliability & Keeper) | R1 to R6 | done | | Track S (Security & Privacy) | S1 to S7 | done | | Track C (Connectors & Vault) | C1 to C10 | done | | Track T (Two-way Telegram) | T1 to T5 | done | | Track M (MCP Server & Client + OAuth 2.1) | M1 to M5 | done | | Track H (Health Center & Setup) | H1 to H4 | done | | Track A (Chat, Schedules, Brief, Approvals, Activity) | A1 to A5 | done | | Track Q (Make Current Features Work) | All 11 areas | done | | Track X (Backlog) | X1 to X33 | done | | Track V (Portfolio Polish & Demo Mode) | V1 to V5 | done | | Track D (STE Documentation) | D1 to D8 | done |",
+      "path": "docs/waves/WAVE12_PROGRESS.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/waves/WAVE12_REPORT.md",
+      "type": "doc",
+      "title": "Wave 12 final report",
+      "summary": "Wave 12 (\"Keys That Work, Connectors, and a Better TITAN\") is complete in shreyas-tech7/TITAN-Runner. All three releases (Release 1, Release 2, and Release 3) are built, verified with unit and integration tests in Node and the real Cloudflare workerd runtime, and checked against the ASD-STE100 Simplified Technical English standard.",
+      "text": "# Wave 12 final report ## Executive summary Wave 12 (\"Keys That Work, Connectors, and a Better TITAN\") is complete in `shreyas-tech7/TITAN-Runner`. All three releases (Release 1, Release 2, and Release 3) are built, verified with unit and integration tests in Node and the real Cloudflare `workerd` runtime, and checked against the ASD-STE100 Simplified Technical English standard. ## What shipped ### Release 1: Keys That Work, Pulse Keeper, and Security Baseline - **Single provider catalog (`config/providers.catalog.json`):** One source of truth for all providers, synced across the Worker, dashboard, pulse engine, `.env.example`, and workflow env maps (`npm run check:providers`). - **4-state cryptographic key pipeline (`worker/src/keys.js`, `dashboard/components/KeysPage.tsx`):** Validates format and base URLs, tests keys against the provider before saving, seals keys with X25519 + Blake2b + XSalsa20-Poly1305 (`crypto_box_seal` in WebCrypto with `tweetnacl` fallback), writes GitHub Actions secrets, and dispatches `provider-selftest.yml` for runner proof. - **Runner callback token (`worker/src/callback.js`):** Automatic 32-byte token issuance, SHA-256 hash storage in D1, 30-day rotation with a 30-minute grace window, and `TITAN_STRICT_CALLBACK_AUTH` strict mode. - **Pulse keeper (`worker/src/keeper.js`, `.github/workflows/keepalive.yml`):** 1-minute check that dispatches `titan-pulse` when the heartbeat is late and serves the public `GET /badge/pulse` SVG badge. - **Security ba…",
+      "path": "docs/waves/WAVE12_REPORT.md",
+      "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "goal:t0",
+      "type": "goal",
+      "title": "T0: Feature map and open PRs",
+      "summary": "Make one machine-checkable map of what TITAN-Runner does today, and leave no open PR without a decision.",
+      "text": "T0: Feature map and open PRs Goal number: T0 Goal: Make one machine-checkable map of what TITAN-Runner does today, and leave no open PR without a decision. Numbers to reach: - 11 feature rows in `docs/FEATURE-MAP.md` from `node scripts/feature-map.mjs --json`. - Every row has a status (works, broken, or untested) and an evidence path that exists. - 0 open PRs without a decision. FINISH WHEN: `node scripts/feature-map.mjs` exits 0 and every open PR has a decision or a comment that names the exact owner decision and the options.",
+      "path": "GOAL.md",
+      "updated_at": "2026-12-21T07:44:16.399Z"
+    },
+    {
+      "id": "goal:t1",
+      "type": "goal",
+      "title": "T1: Safety and privacy wall",
+      "summary": "Make the safety and privacy limits real code and tests. Every path that can act starts off. One allow list holds the repos, labels, senders and targets that TITAN may touch. No personal data or secret reaches a log, a workflow output or the dashboard.",
+      "text": "T1: Safety and privacy wall Goal number: T1 Goal: Make the safety and privacy limits real code and tests. Every path that can act starts off. One allow list holds the repos, labels, senders and targets that TITAN may touch. No personal data or secret reaches a log, a workflow output or the dashboard. Numbers to reach: - 1 allow list file: `config/allow.json` with a reader in `src/security/allowlist.js`. - 6 acting paths default to off: pulse writes, worker dispatch, judge comment, deploy, notifications and issue mirror. Each path has one test. - 1 privacy check step in `scripts/check-all.mjs` that fails on a token, an email address or a phone number in a log fixture. - 1 secret test that reads the changed files and fails on a key-shaped string. - 4 new deny list paths with one test for each path. - 12 feature rows in `docs/FEATURE-MAP.md` from `node scripts/feature-map.mjs --json`, with 10 works, 0 broken and 2 untested. FINISH WHEN: `node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 696 baseline.",
+      "path": "GOAL.md",
+      "updated_at": "2026-12-21T07:44:16.399Z"
+    },
+    {
+      "id": "goal:t2",
+      "type": "goal",
+      "title": "T2: Context graph",
+      "summary": "Build a deterministic context graph of TITAN work from free sources. A briefing or a question can find the right repo, issue, decision and doc. The graph holds no personal data except the owner handle.",
+      "text": "T2: Context graph Goal number: T2 Goal: Build a deterministic context graph of TITAN work from free sources. A briefing or a question can find the right repo, issue, decision and doc. The graph holds no personal data except the owner handle. Numbers to reach: - 7 node types: repo, issue, pr, doc, decision, goal and project. - 6 edge types: mentions, depends_on, blocks, decided_by, belongs_to and supersedes. - 1 graph file: `data/context-graph.json` with nodes, edges, `built_at`, sources and `sha256` of the sorted node ids. - 1 builder `scripts/context-graph.mjs` with `--build`, `--json`, `--check` and `--out`. - 1 freshness step in `scripts/check-all.mjs` that fails on an old file or a hash mismatch. - 3 read-only queries in `scripts/context-query.mjs`: `--about`, `--neighbors` and `--stale`. - 1 Context panel on the Pages dashboard that reads the graph file at build time with no new fetch. - 1 feature row for the context graph from `node scripts/feature-map.mjs --json`. FINISH WHEN: `node scripts/context-graph.mjs --check && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 716 baseline.",
+      "path": "GOAL.md",
+      "updated_at": "2026-12-21T07:44:16.399Z"
+    },
+    {
+      "id": "project:titan-runner",
+      "type": "project",
+      "title": "TITAN-Runner",
+      "summary": "The public TITAN-Runner project."
+    },
+    {
+      "id": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "repo",
+      "title": "shreyas-tech7/TITAN-Runner",
+      "summary": "Allowed public repository.",
+      "path": "shreyas-tech7/TITAN-Runner",
+      "url": "https://github.com/shreyas-tech7/TITAN-Runner",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    }
+  ],
+  "edges": [
+    {
+      "from": "decision:D-001",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:D-002",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-0781bc1a90bb",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-1dea2a61f7d8",
+      "to": "doc:docs/PRIVACY.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-1dea2a61f7d8",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-24207d2b476f",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-4908e92c2741",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-551c78e9dec9",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-563771a79861",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-6545c356b50b",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-81df485b62bf",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-876b890ae60b",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-9cce8f013137",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-9cce8f013137",
+      "to": "doc:docs/TITAN-STATE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-9cce8f013137",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-a204a2801a28",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-ad2dc305be93",
+      "to": "doc:docs/SAFETY.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-ad2dc305be93",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-aea28ad0a4a4",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-b663de3a6334",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-c81df5449968",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-c81df5449968",
+      "to": "doc:docs/TITAN-STATE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-c81df5449968",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-dd29fbecb831",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-dd29fbecb831",
+      "to": "doc:docs/TITAN-STATE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-dd29fbecb831",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-f72d0028cf4f",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-f9ac5c8a0c06",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/CONFIG.md",
+      "to": "doc:docs/OPS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/CONFIG.md",
+      "to": "doc:docs/RUNTIME.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/CONFIG.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/CONNECTORS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/CONTEXT-GRAPH.md",
+      "to": "decision:D-002",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/CONTEXT-GRAPH.md",
+      "to": "doc:docs/SAFETY.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/CONTEXT-GRAPH.md",
+      "to": "goal:t2",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/CONTEXT-GRAPH.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/CONTRACT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/DAILY_ASSISTANT_STATE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/handoff/NEXT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/handoff/after-secrets.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/handoff/cowork-1.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "doc:docs/handoff/cowork-2.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "to": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "to": "doc:docs/handoff/NEXT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "to": "doc:docs/handoff/after-secrets.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_STATE.md",
+      "to": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/DAILY_ASSISTANT_STATE.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/DATA_CONTRACT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/FEATURE-MAP.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/GODS-EYE-VIEW.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/HEALTH.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/HUD.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/KEYS.md",
+      "to": "doc:docs/CONFIG.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/KEYS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/MCP.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/OPS.md",
+      "to": "doc:docs/CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/OPS.md",
+      "to": "doc:docs/RUNTIME.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/OPS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/PRIVACY.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/RUNBOOK.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "doc:docs/CONFIG.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "doc:docs/CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "doc:docs/DATA_CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "doc:docs/RUNBOOK.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "doc:docs/ZAPIER_MAKE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/RUNTIME.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/SAFETY.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/SECURITY-WAVE11.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/SECURITY.md",
+      "to": "doc:docs/SECURITY-WAVE11.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/SECURITY.md",
+      "to": "doc:docs/runner-upgrade/THREAT_MODEL.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/SECURITY.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/STE.md",
+      "to": "doc:docs/waves/WAVE12_BRIEF.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/STE.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/TITAN-STATE.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/ZAPIER_MAKE.md",
+      "to": "doc:docs/RUNBOOK.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/ZAPIER_MAKE.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/handoff/NEXT.md",
+      "to": "doc:docs/handoff/after-secrets.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/handoff/NEXT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/handoff/after-secrets.md",
+      "to": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/handoff/after-secrets.md",
+      "to": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/handoff/after-secrets.md",
+      "to": "doc:docs/handoff/NEXT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/handoff/after-secrets.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/handoff/cowork-1.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/handoff/cowork-2.md",
+      "to": "doc:docs/handoff/cowork-1.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/handoff/cowork-2.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/AS_FOUND.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/DECISIONS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/CONFIG.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/DATA_CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/RUNBOOK.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/RUNTIME.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/runner-upgrade/REPORT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "doc:docs/runner-upgrade/STRATEGY.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/PROGRESS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/REPORT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/ROLLOUT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/STRATEGY.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/runner-upgrade/THREAT_MODEL.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_AS_FOUND.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BACKLOG.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/CONFIG.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/CONNECTORS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/DATA_CONTRACT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/GODS-EYE-VIEW.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/HEALTH.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/KEYS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/MCP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/RUNBOOK.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/RUNTIME.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/SECURITY-WAVE11.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/STE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/runner-upgrade/DECISIONS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/runner-upgrade/THREAT_MODEL.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/waves/WAVE12_AS_FOUND.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/waves/WAVE12_BACKLOG.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/waves/WAVE12_HANDOFF.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/waves/WAVE12_PROGRESS.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "doc:docs/waves/WAVE12_REPORT.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_BRIEF.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_HANDOFF.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_PROGRESS.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_REPORT.md",
+      "to": "doc:docs/waves/WAVE12_HANDOFF.md",
+      "type": "mentions"
+    },
+    {
+      "from": "doc:docs/waves/WAVE12_REPORT.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "goal:t0",
+      "to": "decision:build-4908e92c2741",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t0",
+      "to": "decision:build-81df485b62bf",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t0",
+      "to": "decision:build-9cce8f013137",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t0",
+      "to": "decision:build-a204a2801a28",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t0",
+      "to": "decision:build-aea28ad0a4a4",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t0",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "goal:t0",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-1dea2a61f7d8",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-24207d2b476f",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-551c78e9dec9",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-6545c356b50b",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-ad2dc305be93",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-dd29fbecb831",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "decision:build-f72d0028cf4f",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t1",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "goal:t1",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-0781bc1a90bb",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-563771a79861",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-876b890ae60b",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-b663de3a6334",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-c81df5449968",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "decision:build-f9ac5c8a0c06",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t2",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "repo:shreyas-tech7/TITAN-Runner",
+      "to": "project:titan-runner",
+      "type": "belongs_to"
+    }
+  ],
+  "sources": [
+    "DECISIONS.md",
+    "GOAL.md",
+    "config/allow.json",
+    "docs/CONFIG.md",
+    "docs/CONNECTORS.md",
+    "docs/CONTEXT-GRAPH.md",
+    "docs/CONTRACT.md",
+    "docs/DAILY_ASSISTANT_PROGRESS.md",
+    "docs/DAILY_ASSISTANT_REPORT.md",
+    "docs/DAILY_ASSISTANT_STATE.md",
+    "docs/DATA_CONTRACT.md",
+    "docs/FEATURE-MAP.md",
+    "docs/GODS-EYE-VIEW.md",
+    "docs/HEALTH.md",
+    "docs/HUD.md",
+    "docs/KEYS.md",
+    "docs/MCP.md",
+    "docs/OPS.md",
+    "docs/PRIVACY.md",
+    "docs/RUNBOOK.md",
+    "docs/RUNTIME.md",
+    "docs/SAFETY.md",
+    "docs/SECURITY-WAVE11.md",
+    "docs/SECURITY.md",
+    "docs/STE.md",
+    "docs/TITAN-STATE.md",
+    "docs/ZAPIER_MAKE.md",
+    "docs/handoff/NEXT.md",
+    "docs/handoff/after-secrets.md",
+    "docs/handoff/cowork-1.md",
+    "docs/handoff/cowork-2.md",
+    "docs/runner-upgrade/AS_FOUND.md",
+    "docs/runner-upgrade/DECISIONS.md",
+    "docs/runner-upgrade/PROGRESS.md",
+    "docs/runner-upgrade/REPORT.md",
+    "docs/runner-upgrade/ROLLOUT.md",
+    "docs/runner-upgrade/STRATEGY.md",
+    "docs/runner-upgrade/THREAT_MODEL.md",
+    "docs/waves/WAVE12_AS_FOUND.md",
+    "docs/waves/WAVE12_BACKLOG.md",
+    "docs/waves/WAVE12_BRIEF.md",
+    "docs/waves/WAVE12_HANDOFF.md",
+    "docs/waves/WAVE12_PROGRESS.md",
+    "docs/waves/WAVE12_REPORT.md"
+  ],
+  "sha256": "9d1f6b384e9071876571b6429acd27ccb18a77b65e68525324bf5c143569fc37"
+}

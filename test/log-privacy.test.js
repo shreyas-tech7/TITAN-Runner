@@ -51,8 +51,24 @@ test('log privacy check fails on a phone number in a log fixture', () => {
   assert.equal(res.stdout.includes(phone), false);
 });
 
+test('log privacy check scans the context graph file and fails on an email address', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'titan-graph-privacy-'));
+  try {
+    const email = ['person', 'example.invalid'].join('@');
+    writeFileSync(join(dir, 'context-graph.json'), JSON.stringify({ nodes: [{ id: 'issue:demo#1', title: `Contact ${email}` }] }));
+    const res = spawnSync(process.execPath, [SCRIPT, '--dir', dir], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(res.status, 1);
+    assert.match(res.stdout, /context-graph\.json:1 email-address/);
+    assert.equal(res.stdout.includes(email), false, 'the matched value must not be printed');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('log privacy check is wired into scripts/check-all.mjs', () => {
   const text = readFileSync(join(ROOT, 'scripts', 'check-all.mjs'), 'utf8');
   assert.match(text, /scripts\/check-log-privacy\.mjs/);
+  const privacy = readFileSync(SCRIPT, 'utf8');
+  assert.match(privacy, /join\('data'\)/);
   assert.ok(scanLogText('clean line').length === 0);
 });

@@ -24,6 +24,7 @@ const steps = [
   { name: 'data contract', cmd: 'node', args: ['scripts/export-schemas.mjs', '--check'] },
   { name: 'secret scan of state/', cmd: 'node', args: ['scripts/check-secrets-in-state.mjs'] },
   { name: 'log privacy check', cmd: 'node', args: ['scripts/check-log-privacy.mjs'] },
+  { name: 'context graph freshness', cmd: 'node', args: ['scripts/context-graph.mjs', '--check'] },
   { name: 'state schemas', cmd: 'node', args: ['scripts/check-state.mjs'] },
   { name: 'documentation standard', cmd: 'node', args: ['scripts/check-ste.mjs', '--base', base, '--worktree', '--quiet'] },
   { name: 'denylist gate', cmd: 'node', args: ['scripts/check-denylist.mjs', base, 'HEAD'] },

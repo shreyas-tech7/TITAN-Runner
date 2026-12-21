@@ -1,5 +1,43 @@
 # GOAL.md
 
+## T2: Context graph
+
+Goal number: T2
+
+Goal: Build a deterministic context graph of TITAN work from free sources. A briefing or a question can find the right repo, issue, decision and doc. The graph holds no personal data except the owner handle.
+
+Numbers to reach:
+- 7 node types: repo, issue, pr, doc, decision, goal and project.
+- 6 edge types: mentions, depends_on, blocks, decided_by, belongs_to and supersedes.
+- 1 graph file: `data/context-graph.json` with nodes, edges, `built_at`, sources and `sha256` of the sorted node ids.
+- 1 builder `scripts/context-graph.mjs` with `--build`, `--json`, `--check` and `--out`.
+- 1 freshness step in `scripts/check-all.mjs` that fails on an old file or a hash mismatch.
+- 3 read-only queries in `scripts/context-query.mjs`: `--about`, `--neighbors` and `--stale`.
+- 1 Context panel on the Pages dashboard that reads the graph file at build time with no new fetch.
+- 1 feature row for the context graph from `node scripts/feature-map.mjs --json`.
+
+FINISH WHEN: `node scripts/context-graph.mjs --check && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 716 baseline.
+
+## Checks
+
+- `node scripts/context-graph.mjs --build` writes `data/context-graph.json` and prints a one-line summary.
+- `node scripts/context-graph.mjs --check` exits 0 on a fresh file and exits 1 on an old file or a hash mismatch.
+- Two builds on the same inputs give the same node ids and the same sha256. A timestamp never enters the hash.
+- `node scripts/context-query.mjs --about`, `--neighbors` and `--stale` each pass on the fixture graph.
+- The Context panel reads `data/context-graph.json` and shows nothing when the file is missing.
+- A repo off the allow list is refused. The graph holds no email address, phone number, client name or secret.
+- `node scripts/check-all.mjs` exits 0. `npm test` exits 0 with real counts against the 716 baseline. Worker tests stay at 318 pass.
+- `node scripts/feature-map.mjs --json` exits 0 and every number in `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` comes from that output.
+- Security gate on changed files: gitleaks, osv-scanner and semgrep with 0 new Critical or High findings. No secret in a file.
+- Hostile judge scores every rubric check yes with the prompt "Assume flaws exist. Grade each check yes or no with one line of evidence. No partial credit."
+
+## Stop rules
+
+- The same error 3 times: write the item in FOOTGUNS.md and HANDOVER.md, stop the milestone, and report.
+- A usage limit stops the work: write HANDOVER.md with the exact next step and push.
+- A judge "no" after 2 re-judge rounds: write the open item in FOOTGUNS.md and HANDOVER.md, leave the PR open, and report.
+- Never weaken a check to get a pass. Never merge with a red or missing check. Never force push. Never change repo settings, visibility, Pages, Actions, or branch protection. Never delete an issue, a release, or a branch not created in this run. Never spend money.
+
 ## T1: Safety and privacy wall
 
 Goal number: T1
