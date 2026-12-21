@@ -93,12 +93,13 @@ before(async () => {
 
 after(() => new Promise((resolve) => server.close(resolve)));
 
-function runJudge({ prUrl, rubric = RUBRIC, stub = true, owner = OWNER }) {
+function runJudge({ prUrl, rubric = RUBRIC, stub = true, owner = OWNER, comment = true }) {
   const env = {
     ...process.env,
     PR_URL: prUrl,
     RUBRIC: rubric,
     PR_JUDGE_OWNER: owner,
+    TITAN_ENABLE_JUDGE_COMMENT: comment ? '1' : '',
     GITHUB_TOKEN: 'test-token-not-a-real-secret',
     GITHUB_API_BASE: `${baseUrl}/github`,
     PR_JUDGE_STUB_BASE_URL: stub ? `${baseUrl}/v1` : '',
@@ -178,6 +179,17 @@ test('refuses a repository that the owner does not own and posts no comment', as
   const res = await runJudge({ prUrl: 'https://github.com/someone-else/repo/pull/41' });
   assert.notEqual(res.status, 0);
   assert.match(res.stderr, /not the owner/);
+  assert.equal(comments.length, 0);
+  assert.deepEqual(writes, []);
+});
+
+test('with the comment switch off: exits with a clear message and posts no comment', async () => {
+  comments.length = 0;
+  writes.length = 0;
+  const res = await runJudge({ prUrl: `https://github.com/${OWNER}/TITAN-Runner/pull/41`, comment: false });
+  assert.notEqual(res.status, 0);
+  assert.match(res.stderr, /TITAN_ENABLE_JUDGE_COMMENT/);
+  assert.match(res.stderr, /No comment was posted/);
   assert.equal(comments.length, 0);
   assert.deepEqual(writes, []);
 });

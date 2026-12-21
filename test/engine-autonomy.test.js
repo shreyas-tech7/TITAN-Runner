@@ -15,7 +15,7 @@ import { FakeGitHub } from '../src/fakes/fakeGitHub.js';
 import { StateStore } from '../src/state/store.js';
 import { readEventsDir } from '../src/observability/events.js';
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 function issue(number, title, body, extra = {}) {
   return { number, title, body, user: OWNER, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [], ...extra };
 }
@@ -45,7 +45,7 @@ function world({ issues, script: s, control = null }) {
   writeFileSync(join(repoRoot, 'src', 'a.js'), 'export const a = 1;\n');
   // The fake GitHub shares the pulse's fixed clock, so an engine comment's
   // `updated_at` sits before the comments the test adds "later".
-  const github = new FakeGitHub({ fixture: { issues }, repository: 'owner-login/repo', now: () => new Date('2026-04-01T09:00:00.000Z') });
+  const github = new FakeGitHub({ fixture: { issues }, repository: 'shreyas-tech7/TITAN-Runner', now: () => new Date('2026-04-01T09:00:00.000Z') });
   const fake = new FakeProviderAgent({ script: s, quiet: true });
   if (control) {
     const store = new StateStore({ stateDir });
@@ -168,7 +168,7 @@ test('approval autonomy: a local write parks the task on waiting(approval) with 
     assert.equal(t.waitReason, 'approval');
     assert.equal(t.approvals[key].decision, 'approved');
     assert.equal(readFileSync(join(w.stateDir, 'workspaces', 'issue-1', 'draft.md'), 'utf8'), 'hello');
-    assert.ok(w.events().some((e) => e.type === 'policy.decision' && e.outcome === 'allow' && /approved by owner-login/.test(e.reason)));
+    assert.ok(w.events().some((e) => e.type === 'policy.decision' && e.outcome === 'allow' && /approved by shreyas-tech7/.test(e.reason)));
     assert.ok(w.events().some((e) => e.type === 'verify.finished' && e.outcome === 'pass'));
     const deliverAsk = w.github.data.issues[0].comments.find((c) => c.body.includes('/titan approve deliver:'));
     assert.ok(deliverAsk, 'delivery asked for approval');

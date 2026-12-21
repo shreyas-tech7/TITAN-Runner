@@ -1,0 +1,17 @@
+{
+  "repos": [
+    "shreyas-tech7/TITAN-Runner"
+  ],
+  "labels": [
+    "titan-task",
+    "titan-self-improve",
+    "titan-ignored"
+  ],
+  "senders": [
+    "shreyas-tech7"
+  ],
+  "targets": [
+    "github.com/shreyas-tech7/TITAN-Runner",
+    "api.github.com/repos/shreyas-tech7/TITAN-Runner"
+  ]
+}

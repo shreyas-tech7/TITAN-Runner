@@ -21,7 +21,7 @@ import { mulberry32 } from '../src/fakes/rng.js';
 import { check } from '../src/lib/validate.js';
 import { SCHEMA_FILES, TASK_STATUSES } from '../src/state/schema.js';
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 const FAULTS = ['http-503', 'http-500', 'http-429', 'quota-402', 'malformed-json', 'truncated', 'empty', 'refusal', 'error', 'dropped-connection', 'unauthorized-401'];
 const T0 = Date.parse('2026-06-01T08:00:00.000Z');
 
@@ -59,7 +59,7 @@ for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const stateDir = mkdtempSync(join(tmpdir(), 'titan-chaos-'));
     const taskCount = 2;
     const issues = Array.from({ length: taskCount }, (_, i) => ({ number: i + 1, title: `chaos task ${i + 1}`, body: `Do chaos task ${i + 1}.`, user: OWNER, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] }));
-    const github = new FakeGitHub({ fixture: { issues }, repository: 'owner-login/repo', now: () => new Date(T0) });
+    const github = new FakeGitHub({ fixture: { issues }, repository: 'shreyas-tech7/TITAN-Runner', now: () => new Date(T0) });
     let totalCalls = 0;
     try {
       for (let p = 1; p <= 3; p += 1) {

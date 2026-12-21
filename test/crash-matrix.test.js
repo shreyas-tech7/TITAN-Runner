@@ -51,9 +51,10 @@ function world() {
   mkdirSync(stateDir, { recursive: true });
   mkdirSync(logs, { recursive: true });
   const githubPath = join(scratch, 'github.json');
-  writeFileSync(githubPath, JSON.stringify({ issues: [{ number: 1, title: 'Crash', body: 'Four steps.', user: { login: 'owner' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] }] }));
+  writeFileSync(githubPath, JSON.stringify({ issues: [{ number: 1, title: 'Crash', body: 'Four steps.', user: { login: 'shreyas-tech7' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] }] }));
   const env = (p, scriptPath) => ({
-    PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_REPOSITORY: 'owner/repo', GITHUB_RUN_ID: `crash-${p}`,
+    PATH: process.env.PATH, HOME: process.env.HOME, GITHUB_REPOSITORY: 'shreyas-tech7/TITAN-Runner', GITHUB_RUN_ID: `crash-${p}`,
+    TITAN_ENABLE_PULSE_WRITES: '1',
     TITAN_FAKE_PROVIDER: scriptPath, TITAN_FAKE_GITHUB: githubPath, TITAN_FAKE_LOG_DIR: logs, TITAN_FAKE_PULSE_INDEX: String(p), TITAN_FAKE_QUIET: '1',
     TITAN_CLOCK_OFFSET_MS: String((p - 1) * 15 * 60_000), TITAN_LEASE_TTL_MS: '300000',
     GROQ_API_KEY: 'fake-not-a-real-key', TOGETHER_API_KEY: 'fake-not-a-real-key', OPENROUTER_API_KEY: 'fake-not-a-real-key', GEMINI_API_KEY: 'fake-not-a-real-key', HF_API_KEY: 'fake-not-a-real-key',

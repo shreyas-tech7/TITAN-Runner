@@ -1,0 +1,2 @@
+2026-12-21T00:00:00Z level=info scope=pulse message="pulse complete" tasksClaimed=0 tasksCompleted=0
+2026-12-21T00:00:01Z level=info scope=worker message="log privacy sample" status=ok

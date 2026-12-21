@@ -1,10 +1,10 @@
-# TITAN state after T0
+# TITAN state after T1
 
 ## What TITAN is today
 
 TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store.
 
-The T0 feature map has 11 rows. It comes from `node scripts/feature-map.mjs --json`. Of the 11 rows, 9 work, 0 are broken, and 2 are untested.
+The T1 feature map has 12 rows. It comes from `node scripts/feature-map.mjs --json`. Of the 12 rows, 10 work, 0 are broken, and 2 are untested.
 
 ## What works
 
@@ -15,6 +15,7 @@ The T0 feature map has 11 rows. It comes from `node scripts/feature-map.mjs --js
 - Judge workflow: the strict judge runs against a local stub provider in tests. It refuses a repo that is not public or not owned. It posts one comment and never edits code.
 - Deploy path: the Worker deploy and the Pages deploy workflows pass the workflow checks. The latest Pages run succeeded on 2026-12-20. The Worker at /version reports commit f53471cf, built 2026-12-11.
 - Notification path: events go through notify rules to Telegram, Discord, Slack, ntfy, and outbound webhooks. Host alerts open and close GitHub Issues.
+- Safety and privacy wall: every acting path starts off. One allow list holds repos, labels, senders and targets. The owner and label check guards issue intake and the Worker mirror. The log privacy check runs in `scripts/check-all.mjs`. The deny list covers protected paths and branches.
 - Safety rules and Reviewer Gate: the policy engine and the Reviewer Gate decide every action and gate every GitHub write.
 - Provider canary: the nightly canary checks each provider and writes the public health mirror.
 
@@ -34,7 +35,7 @@ The T0 feature map has 11 rows. It comes from `node scripts/feature-map.mjs --js
 
 ## Next milestone plan
 
-- T1: Build the safety and privacy wall. Tighten the rules, scans, and approval gates that already cover the pulse and the Worker.
-- T2: Move the untested rows to works or remove them. Decide the radar scan and add a test for the system memory write path.
+- T1: Build the safety and privacy wall. This milestone is complete.
+- T2: Build the context graph. Move the untested rows to works or remove them. Decide the radar scan and add a test for the system memory write path.
 - T3: Prove the live paths. Run the judge with one provider key and prove the brief and notification send path with one connected channel.
 - T4: Re-run the feature map and close the open decisions. Keep the deploy path and the dashboard under the same checks.

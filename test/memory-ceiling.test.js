@@ -39,10 +39,11 @@ test(`one full pulse (six-step task, verification, judge) peaks under ${PEAK_RSS
       ],
     };
     writeFileSync(join(scratch, 'script.json'), JSON.stringify(script));
-    writeFileSync(join(scratch, 'github.json'), JSON.stringify({ issues: [{ number: 1, title: 'Memory', body: 'Six steps.', user: { login: 'owner' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] }] }));
+    writeFileSync(join(scratch, 'github.json'), JSON.stringify({ issues: [{ number: 1, title: 'Memory', body: 'Six steps.', user: { login: 'shreyas-tech7' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] }] }));
     const env = {
       PATH: process.env.PATH, HOME: process.env.HOME,
-      GITHUB_REPOSITORY: 'owner/repo', TITAN_FAKE_PROVIDER: join(scratch, 'script.json'), TITAN_FAKE_GITHUB: join(scratch, 'github.json'), TITAN_FAKE_QUIET: '1',
+      TITAN_ENABLE_PULSE_WRITES: '1',
+      GITHUB_REPOSITORY: 'shreyas-tech7/TITAN-Runner', TITAN_FAKE_PROVIDER: join(scratch, 'script.json'), TITAN_FAKE_GITHUB: join(scratch, 'github.json'), TITAN_FAKE_QUIET: '1',
       GROQ_API_KEY: 'fake-not-a-real-key', TOGETHER_API_KEY: 'fake-not-a-real-key', OPENROUTER_API_KEY: 'fake-not-a-real-key', GEMINI_API_KEY: 'fake-not-a-real-key', HF_API_KEY: 'fake-not-a-real-key',
       TITAN_QUOTA_GROQ_PER_MINUTE: '1000', TITAN_QUOTA_TOGETHER_PER_MINUTE: '1000', TITAN_QUOTA_OPENROUTER_PER_MINUTE: '1000', TITAN_QUOTA_GEMINI_PER_MINUTE: '1000', TITAN_QUOTA_HUGGINGFACE_PER_MINUTE: '1000',
     };

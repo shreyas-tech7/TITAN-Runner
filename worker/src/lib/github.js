@@ -7,6 +7,7 @@
  */
 import { SafeFetchError, safeFetch } from './safeFetch.js';
 import { WorkerGateError, gateOwnRepoWrite } from './githubGate.js';
+import { switchOn } from './switches.js';
 
 export const GITHUB_API = 'https://api.github.com';
 const GITHUB_HOSTS = ['api.github.com', 'raw.githubusercontent.com'];
@@ -152,6 +153,9 @@ export function githubClient(env) {
     },
 
     async dispatch(eventType, payload = {}) {
+      if (!switchOn(env, 'TITAN_ENABLE_WORKER_DISPATCH')) {
+        throw new GitHubError('Workflow dispatch is off. Set TITAN_ENABLE_WORKER_DISPATCH=1 to enable it.', { status: 503, code: 'dispatch_disabled' });
+      }
       const res = await call('repository_dispatch', 'POST', `${repoPath}/dispatches`, {
         body: { event_type: eventType, client_payload: payload },
         permission: PERMISSIONS.contentsWrite,

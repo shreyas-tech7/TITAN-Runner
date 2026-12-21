@@ -14,7 +14,7 @@ import { FakeGitHub } from '../src/fakes/fakeGitHub.js';
 import { readEventsDir } from '../src/observability/events.js';
 import { PARK_BACKOFF_MS } from '../src/reliability/retryPolicy.js';
 
-const OWNER = { login: 'owner-login' };
+const OWNER = { login: 'shreyas-tech7' };
 const T0 = Date.parse('2026-04-01T09:00:00.000Z');
 const at = (offsetMs) => () => new Date(T0 + offsetMs);
 
@@ -38,7 +38,7 @@ function script(rules) {
 
 function world({ issues, script: s }) {
   const stateDir = mkdtempSync(join(tmpdir(), 'titan-reliability-'));
-  const github = new FakeGitHub({ fixture: { issues }, repository: 'owner-login/repo' });
+  const github = new FakeGitHub({ fixture: { issues }, repository: 'shreyas-tech7/TITAN-Runner' });
   const fake = new FakeProviderAgent({ script: s, quiet: true });
   const deps = (extra = {}) => ({ stateDir, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, now: at(0), ...extra });
   const tasks = () => JSON.parse(readFileSync(join(stateDir, 'tasks.json'), 'utf8')).tasks;

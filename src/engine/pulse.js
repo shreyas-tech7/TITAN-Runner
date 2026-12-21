@@ -69,9 +69,11 @@ import { runDailyResearch, researchEnabledFromEnv } from '../research/dailyResea
 import { ApprovalLog } from '../policy/approvalLog.js';
 import { writeViews } from '../observability/views.js';
 
-import { syncIssuesIntoTasks, reconcileIssueState, addManualTask, IGNORED_LABEL } from '../issueSync.js';
+import { syncIssuesIntoTasks, reconcileIssueState, addManualTask } from '../issueSync.js';
 import { defaultGitHubClient } from '../github.js';
 import { authorizationContextFrom } from '../security/authorization.js';
+import { ALLOW_LIST, ignoredLabelFrom, taskLabelFrom } from '../security/allowlist.js';
+import { isSwitchOn } from '../security/switches.js';
 import { proposeSelfImprovement, checkSelfImprovePrStatus } from '../selfImprove.js';
 import { reviewAction } from '../reviewer/reviewer.js';
 import { capabilityRegistry } from '../orchestrator/capabilityRegistry.js';
@@ -213,7 +215,9 @@ function primeProviderHealth() {
 export async function runPulse(deps = {}) {
   const now = deps.now ?? clockNow;
   const github = deps.github ?? defaultGitHubClient;
-  const dryRun = deps.dryRun ?? config.dryRun;
+  // Every acting path starts off. A caller can pass dryRun, and the CLI uses
+  // the repository variable TITAN_ENABLE_PULSE_WRITES so writes stay off.
+  const dryRun = deps.dryRun ?? (config.dryRun || !isSwitchOn(process.env, 'pulseWrites'));
   const manualTask = deps.manualTask ?? process.env.TITAN_MANUAL_TASK ?? '';
   const stateDir = resolveStateDir(deps.stateDir);
   // The lease owner id. Includes a per-process nonce so two processes that
@@ -359,14 +363,15 @@ export async function runPulse(deps = {}) {
         const intake = await syncIssuesIntoTasks(tasksFile, {
           listIssues: github.listOpenTaskIssues.bind(github),
           authz: intakeAuthz,
+          allow: ALLOW_LIST,
           now,
           events,
           maxAttempts,
-          // RT2: a stranger's Issue gets the titan-ignored label and loses titan-task. Nothing else.
+          // RT2: a stranger's Issue gets the ignored label and loses the task label. Nothing else.
           labelIgnored: github.addLabels
             ? async (number) => {
-                await github.addLabels(number, [IGNORED_LABEL]);
-                await github.removeLabel?.(number, 'titan-task');
+                await github.addLabels(number, [ignoredLabelFrom(ALLOW_LIST)]);
+                await github.removeLabel?.(number, taskLabelFrom(ALLOW_LIST));
               }
             : undefined,
         });
@@ -389,8 +394,10 @@ export async function runPulse(deps = {}) {
         log.info('added manual task from workflow_dispatch input', { id });
       }
 
-      for (const task of tasksFile.tasks.filter((t) => t.status === 'pr-open')) {
-        await revisitSelfImprovePr(task, ctx);
+      if (!dryRun) {
+        for (const task of tasksFile.tasks.filter((t) => t.status === 'pr-open')) {
+          await revisitSelfImprovePr(task, ctx);
+        }
       }
 
       if (!control.drain) {

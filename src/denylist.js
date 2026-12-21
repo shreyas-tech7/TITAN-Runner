@@ -55,6 +55,9 @@ export const DENYLIST = Object.freeze([
   // The ops routing rules and the quota limits (RO1).
   'src/ops/',
   'config/quotas.json',
+  // T1: the allow list itself. A job never edits its own limits.
+  // `.github/` already denies `.github/workflows/judge.yml` and `worker/` already denies worker secrets.
+  'config/allow.json',
 ]);
 
 /**

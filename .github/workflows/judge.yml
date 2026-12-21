@@ -51,6 +51,8 @@ jobs:
           RUBRIC: ${{ github.event.client_payload.rubric || inputs.rubric }}
           PR_JUDGE_OWNER: shreyas-tech7
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Posting a comment is off unless this repository variable is "1".
+          TITAN_ENABLE_JUDGE_COMMENT: ${{ vars.TITAN_ENABLE_JUDGE_COMMENT }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

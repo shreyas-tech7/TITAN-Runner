@@ -8,6 +8,8 @@
 import { githubClient } from './lib/github.js';
 import { json, jsonError, nowIso, readJson } from './lib/util.js';
 import { emitEvent } from './notify.js';
+import { switchOn } from './lib/switches.js';
+import { TASK_LABEL, isAllowedWorkerRepo, isAllowedIssue, workerRepo } from './lib/allow.js';
 
 /** A task that stays `dispatched` or `running` longer than this is marked `failed`. */
 export const STUCK_AFTER_MINUTES = 25;
@@ -117,9 +119,14 @@ export function isTrustedIssueAuthor(issue, env) {
 
 export async function mirrorGithubIssues(env) {
   if (!env.GITHUB_PAT) return { mirrored: 0 };
+  if (!switchOn(env, 'TITAN_ENABLE_WORKER_MIRROR')) return { mirrored: 0, disabled: true };
+  if (!isAllowedWorkerRepo(env)) {
+    console.warn(`titan-runner-brain: allowlist refused repo: ${workerRepo(env).slice(0, 120)}`);
+    return { mirrored: 0, refused: true };
+  }
   let issues;
   try {
-    issues = await githubClient(env).listIssues('labels=titan-task&state=open&per_page=20');
+    issues = await githubClient(env).listIssues(`labels=${TASK_LABEL}&state=open&per_page=20`);
   } catch (err) {
     console.error('titan-runner-brain: issue mirror failed:', err instanceof Error ? err.message : err);
     return { mirrored: 0, error: true };
@@ -128,7 +135,7 @@ export async function mirrorGithubIssues(env) {
   let mirrored = 0;
   for (const issue of issues) {
     if (issue.pull_request) continue; // the issues endpoint also returns pull requests with this label
-    if (!isTrustedIssueAuthor(issue, env)) continue; // anyone can file a titan-task issue on a public repo
+    if (!isAllowedIssue(issue, env)) continue; // only the owner account, an allowed label and an allowed repo count
     const id = `gh-issue-${issue.number}`;
     const brief = `${issue.title ?? ''}\n\n${issue.body ?? ''}`.trim().slice(0, 4000);
     try {
@@ -145,6 +152,7 @@ export async function mirrorGithubIssues(env) {
 }
 
 export async function dispatchQueuedTasks(env) {
+  if (!switchOn(env, 'TITAN_ENABLE_WORKER_DISPATCH')) return { dispatched: 0, disabled: true };
   if (!env.GITHUB_PAT) return { dispatched: 0 };
   // The cap stays well under the 20 concurrent job ceiling of a GitHub account.
   const { results } = await env.DB.prepare("SELECT id, task_type, brief FROM subagents WHERE status = 'queued' ORDER BY queued_at ASC LIMIT 5").all();

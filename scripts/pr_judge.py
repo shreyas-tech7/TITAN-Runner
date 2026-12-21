@@ -396,6 +396,15 @@ def main():
         )
         return 1
 
+    comment_switch = os.environ.get("TITAN_ENABLE_JUDGE_COMMENT", "").strip().lower()
+    if comment_switch not in ("1", "true"):
+        print(
+            "pr-judge: comment posting is off. Set repository variable "
+            "TITAN_ENABLE_JUDGE_COMMENT=1 to enable it. No comment was posted.",
+            file=sys.stderr,
+        )
+        return 1
+
     chosen = None
     failures = []
     for provider in candidates:

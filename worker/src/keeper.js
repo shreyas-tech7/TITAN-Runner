@@ -10,6 +10,7 @@ import { getSettings, setSetting } from './lib/db.js';
 import { githubClient } from './lib/github.js';
 import { json, nowIso } from './lib/util.js';
 import { emitEvent } from './notify.js';
+import { switchOn } from './lib/switches.js';
 
 export const HEARTBEAT_STALE_MS = 15 * 60_000;
 export const DISPATCH_GAP_MS = 14 * 60_000;
@@ -46,6 +47,7 @@ async function rawHeartbeatAt(env) {
 
 /** The upkeep step of the 1-minute tick. */
 export async function tickKeeper(env, now = new Date()) {
+  if (!switchOn(env, 'TITAN_ENABLE_WORKER_DISPATCH')) return { action: 'disabled', reason: 'dispatch is off' };
   if (!env.GITHUB_PAT) return { action: 'skip', reason: 'no_pat' };
   const s = await getSettings(env, KEYS);
   let lastHeartbeatAt = s['pulse.lastHeartbeatAt'];
@@ -84,6 +86,9 @@ export async function handlePulseHeartbeat(c) {
 
 /** POST /admin/pulse/run: the same dispatch that the keeper uses, for a person (backlog X3). */
 export async function handleRunPulseNow(c) {
+  if (!switchOn(c.env, 'TITAN_ENABLE_WORKER_DISPATCH')) {
+    return json({ error: 'dispatch_disabled', message: 'Workflow dispatch is off. Set TITAN_ENABLE_WORKER_DISPATCH=1 to enable it.' }, 503);
+  }
   if (!c.env.GITHUB_PAT) return json({ error: 'pat_missing', message: 'GITHUB_PAT is not configured on this Worker yet.' }, 503);
   try {
     await githubClient(c.env).dispatch('titan-pulse', { source: 'dashboard' });

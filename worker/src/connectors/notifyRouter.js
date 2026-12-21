@@ -10,6 +10,7 @@
  */
 import { nowIso, randomHex } from '../lib/util.js';
 import { invokeAction } from './broker.js';
+import { switchOn } from '../lib/switches.js';
 import { manifestById } from './core.js';
 import { getConnection, listConnections } from './store.js';
 
@@ -77,6 +78,10 @@ async function deliveredRecently(env, rule, connectionId, event, now) {
 
 /** Send one event through one connection. @returns {Promise<{ ok: boolean, error?: string }>} */
 export async function deliver(env, connection, event, origin) {
+  if (!switchOn(env, 'TITAN_ENABLE_NOTIFY')) {
+    console.warn('titan-runner-brain: notifications are off. Set TITAN_ENABLE_NOTIFY=1 to enable them.');
+    return { ok: false, error: 'notifications are off' };
+  }
   const make = CHANNELS[connection.connectorId];
   if (!make) return { ok: false, error: 'This connection is not a notification channel.' };
   const call = make(event);
@@ -93,6 +98,10 @@ export async function deliver(env, connection, event, origin) {
  * @returns {Promise<{ routed: number, sent: number, failed: number, skipped: number }>}
  */
 export async function routeEvents(env, now = new Date(), origin = env.WORKER_URL ?? '') {
+  if (!switchOn(env, 'TITAN_ENABLE_NOTIFY')) {
+    console.warn('titan-runner-brain: notifications are off. Set TITAN_ENABLE_NOTIFY=1 to enable them.');
+    return { routed: 0, sent: 0, failed: 0, skipped: 0, disabled: true };
+  }
   const { results: events } = await env.DB.prepare('SELECT * FROM events WHERE routed = 0 ORDER BY id ASC LIMIT ?').bind(BATCH).all();
   if (!events?.length) return { routed: 0, sent: 0, failed: 0, skipped: 0 };
   const { results: rules } = await env.DB.prepare('SELECT * FROM notify_rules WHERE enabled = 1').all();

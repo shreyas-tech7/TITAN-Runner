@@ -239,6 +239,10 @@ export class FakeWorld {
       GITHUB_OWNER: this.github.owner,
       GITHUB_REPO: this.github.repo,
       GITHUB_PAT: 'fake-pat-for-tests',
+      // Tests opt in to each acting path. The production default is off.
+      TITAN_ENABLE_NOTIFY: '1',
+      TITAN_ENABLE_WORKER_DISPATCH: '1',
+      TITAN_ENABLE_WORKER_MIRROR: '1',
       DB: makeD1(),
       ...extra,
     };

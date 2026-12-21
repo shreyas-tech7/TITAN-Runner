@@ -98,6 +98,8 @@ jobs:
           # Stop taking work well before timeout-minutes (10) kills the job,
           # leaving time to checkpoint. Milliseconds.
           TITAN_PULSE_BUDGET_MS: "420000"
+          # Writes, comments, labels and state commits are off unless this repository variable is "1".
+          TITAN_ENABLE_PULSE_WRITES: ${{ vars.TITAN_ENABLE_PULSE_WRITES }}
           # Hosts the http_fetch tool may reach (repo VARIABLE, comma-separated,
           # `.example.com` allows subdomains). Empty = the tool allows nothing.
           # See src/tools/ssrf.js and docs/CONFIG.md.
@@ -165,6 +167,7 @@ jobs:
       # tolerance: a push that still fails after the retries is a warning, because the next pulse recomputes the
       # state. The strict schema check runs in its own step below and only warns, so a new field never stops a pulse.
       - name: Commit and push state changes
+        if: vars.TITAN_ENABLE_PULSE_WRITES == '1'
         run: |
           node scripts/publish-state.mjs --no-validate --message "chore(state): pulse $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             || echo "::warning::The state push failed after three tries. The next pulse recomputes fresh state."
@@ -176,7 +179,7 @@ jobs:
       # Tell the Worker that this pulse finished. The pulse keeper reads the heartbeat. If this call fails, the pulse still
       # passes: the script always exits 0, and the keeper falls back to state/heartbeat.json on main.
       - name: Send the heartbeat to the Worker
-        if: always()
+        if: always() && vars.TITAN_ENABLE_PULSE_WRITES == '1'
         continue-on-error: true
         env:
           TITAN_WORKER_URL: ${{ vars.TITAN_WORKER_URL }}

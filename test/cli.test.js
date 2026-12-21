@@ -23,7 +23,7 @@ const lastJson = (stdout) => JSON.parse(stdout.trim().split('\n').pop());
 test('titan simulate runs the happy path against the fakes with no network, then explain and replay describe the task', () => {
   const dir = mkdtempSync(join(tmpdir(), 'titan-cli-'));
   try {
-    const sim = titan(['simulate', '--pulses', '2', '--state', dir, '--json']);
+    const sim = titan(['simulate', '--pulses', '2', '--state', dir, '--json'], { TITAN_ENABLE_PULSE_WRITES: '1' });
     assert.equal(sim.code, 0, sim.stderr);
     const out = lastJson(sim.stdout);
     assert.equal(out.tasks.length, 1);
@@ -53,7 +53,7 @@ test('titan simulate runs the happy path against the fakes with no network, then
 test('titan control applies an audited action and titan doctor reports the checkout and state honestly', () => {
   const dir = mkdtempSync(join(tmpdir(), 'titan-cli-'));
   try {
-    titan(['simulate', '--state', dir, '--json']);
+    titan(['simulate', '--state', dir, '--json'], { TITAN_ENABLE_PULSE_WRITES: '1' });
     const ctl = titan(['control', 'autonomy', 'propose', '--reason', 'testing', '--state', dir], { TITAN_CONTROL_ACTOR: 'tester' });
     assert.equal(ctl.code, 0, ctl.stderr);
     assert.match(ctl.stdout, /autonomy is now propose/);

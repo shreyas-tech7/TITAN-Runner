@@ -22,6 +22,7 @@ before(async () => {
   worker = await startWorkerd({
     vars: {
       TITAN_ADMIN_TOKEN: ADMIN,
+      TITAN_ENABLE_WORKER_DISPATCH: '1',
       GITHUB_PAT: 'fake-pat-for-workerd-tests',
       CONNECTOR_KEK: KEK,
       TITAN_TEST_MODE: '1',

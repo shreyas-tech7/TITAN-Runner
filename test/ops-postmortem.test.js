@@ -16,7 +16,8 @@ import { checkStateFile } from '../scripts/check-state.mjs';
 const NOW = new Date('2026-10-12T10:00:00Z');
 const tmp = () => { const d = mkdtempSync(join(tmpdir(), 'titan-pm-')); return { d, path: join(d, 'lessons.jsonl'), done: () => rmSync(d, { recursive: true, force: true }) }; };
 const failure = (over = {}) => ({ class: 'rate_limited', code: 'RATE_LIMITED', message: 'Groq rate limited (429): try again in 12s', at: '2026-10-12T09:00:00.000Z', ...over });
-const failedTask = (id, over = {}) => ({ id, type: 'task', status: 'failed', title: 'PRIVATE-TITLE-XYZ', prompt: 'PRIVATE-PROMPT-XYZ please email bob@example.com', attempts: 3, parks: 1, failure: failure(), ...over });
+const FAKE_ADDRESS = ['bob', 'example.com'].join('@');
+const failedTask = (id, over = {}) => ({ id, type: 'task', status: 'failed', title: 'PRIVATE-TITLE-XYZ', prompt: `PRIVATE-PROMPT-XYZ please email ${FAKE_ADDRESS}`, attempts: 3, parks: 1, failure: failure(), ...over });
 
 test('RO4 signature: the same kind of failure has the same signature, whatever the numbers, ids, and quoted text', () => {
   const a = errorSignature(failure());
@@ -73,13 +74,14 @@ test('RO4 model: it falls back to the template when the model fails, answers bad
     'not json': async () => ({ text: 'I think it was the rate limit.' }),
     'a field is missing': async () => ({ text: '{"likely_cause": "The limit was reached."}' }),
     'a secret': async () => ({ text: JSON.stringify({ likely_cause: `The key ${key} hit the limit.`, suggested_fix: 'Wait for the reset today.' }) }),
-    'an address': async () => ({ text: JSON.stringify({ likely_cause: 'Ask bob@example.com about the limit.', suggested_fix: 'Wait for the reset today.' }) }),
+    'an address': async () => ({ text: JSON.stringify({ likely_cause: `Ask ${FAKE_ADDRESS} about the limit.`, suggested_fix: 'Wait for the reset today.' }) }),
     'too short': async () => ({ text: '{"likely_cause": "x", "suggested_fix": "y"}' }),
   };
   for (const [name, chat] of Object.entries(cases)) {
     const pm = await writePostmortem(facts, { chat, scan: () => ({ clean: true }) });
     assert.equal(pm.source, 'template', name);
     assert.ok(!pm.likely_cause.includes(key) && !pm.likely_cause.includes('bob@'), name);
+    assert.ok(!pm.likely_cause.includes(FAKE_ADDRESS), name);
   }
   const dirty = await writePostmortem(facts, { chat: async () => ({ text: '{"likely_cause": "The limit was reached for this account.", "suggested_fix": "Wait for the reset."}' }), scan: () => ({ clean: false }) });
   assert.equal(dirty.source, 'template', 'a finding of the scan drops the model text');
@@ -194,13 +196,13 @@ test('RO4 decomposer: the lessons go into the planning prompt, and a prompt with
 // ---------------------------------------------------------------------
 
 const ONE_STEP = { reply: 'graph', graph: { sharedContext: 'ctx', tasks: [{ id: 'only', title: 'Only', aspect: 'code-generation', description: 'Do it.', dependsOn: [], estimatedComplexity: 'low', deliverable: 'src/only.js' }] } };
-const issue = (number, title, body) => ({ number, title, body, user: { login: 'owner-login' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] });
+const issue = (number, title, body) => ({ number, title, body, user: { login: 'shreyas-tech7' }, author_association: 'OWNER', created_at: '2026-01-01T00:00:00.000Z', updated_at: '2026-01-01T00:00:00.000Z', labels: [{ name: 'titan-task' }], state: 'open', comments: [] });
 const script = (rules) => ({ seed: 3, latencyMs: [1, 3], rules: [{ kind: 'review', sequence: [{ reply: 'verdict', verdict: 'allow' }] }, { kind: 'probe', sequence: [{ reply: 'raw', text: '{"strengths":["code-generation"],"weaknesses":[],"latencyClass":"fast","contextWindow":32768}' }] }, ...rules, { kind: '*', sequence: [{ reply: 'prose', text: 'Done.' }] }] });
 
 test('RO4 pulse: two failures of one kind become one lesson with a count of 2, and the next plan reads it', async () => {
   const stateDir = mkdtempSync(join(tmpdir(), 'titan-pm-pulse-'));
   try {
-    const github = new FakeGitHub({ fixture: { issues: [issue(1, 'First doomed task PRIVATE-TITLE-XYZ', 'Build a parser.'), issue(2, 'Second doomed task', 'Build another parser.')] }, repository: 'owner-login/repo' });
+    const github = new FakeGitHub({ fixture: { issues: [issue(1, 'First doomed task PRIVATE-TITLE-XYZ', 'Build a parser.'), issue(2, 'Second doomed task', 'Build another parser.')] }, repository: 'shreyas-tech7/TITAN-Runner' });
     const fake = new FakeProviderAgent({ script: script([{ kind: 'decompose', sequence: [ONE_STEP, ONE_STEP, ONE_STEP] }, { kind: 'subtask', sequence: [{ fault: 'unauthorized-401' }, { fault: 'unauthorized-401' }, { fault: 'unauthorized-401' }, { fault: 'unauthorized-401' }] }]), quiet: true });
     const deps = (id) => ({ stateDir, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, pulseId: id, now: () => new Date('2026-10-12T10:00:00Z') });
     await runPulse(deps('p1'));
@@ -232,7 +234,7 @@ test('RO4 pulse: TITAN_POSTMORTEM=0 turns the sweep off', async () => {
   const old = process.env.TITAN_POSTMORTEM;
   process.env.TITAN_POSTMORTEM = '0';
   try {
-    const github = new FakeGitHub({ fixture: { issues: [issue(1, 'Doomed', 'Build it.')] }, repository: 'owner-login/repo' });
+    const github = new FakeGitHub({ fixture: { issues: [issue(1, 'Doomed', 'Build it.')] }, repository: 'shreyas-tech7/TITAN-Runner' });
     const fake = new FakeProviderAgent({ script: script([{ kind: 'decompose', sequence: [ONE_STEP] }, { kind: 'subtask', sequence: [{ fault: 'unauthorized-401' }] }]), quiet: true });
     await runPulse({ stateDir, github, pools: { phase2: fake }, reviewerChat: fake.chat.bind(fake), dryRun: false, pulseId: 'p', now: () => new Date('2026-10-12T10:00:00Z') });
     assert.equal(existsSync(join(stateDir, 'lessons.jsonl')), false);
