@@ -192,12 +192,25 @@ export function createGitHubClient(opts = {}) {
     return call('GET', `/repos/${owner}/${repo}/issues?labels=${encodeURIComponent(label)}&state=${state}&per_page=100`);
   }
 
+  /** Open issues, without pull requests. Reads only. Needs a token. */
+  async function listOpenIssues() {
+    if (!ready()) return [];
+    const rows = await call('GET', `/repos/${owner}/${repo}/issues?state=open&per_page=100`);
+    return rows.filter((row) => !row.pull_request);
+  }
+
+  /** Open pull requests. Reads only. Needs a token. */
+  async function listOpenPulls() {
+    if (!ready()) return [];
+    return call('GET', `/repos/${owner}/${repo}/pulls?state=open&per_page=100`);
+  }
+
   return {
     ready,
     repository,
     listOpenTaskIssues, listIssueComments, commentOnIssue, closeIssue, createPullRequest, closePullRequest,
     getPullRequest, getCombinedStatus, createIssue, createIssueForDeadman,
-    addLabels, removeLabel, reopenIssue, listIssuesByLabel, getLastSuccessfulRun,
+    addLabels, removeLabel, reopenIssue, listIssuesByLabel, listOpenIssues, listOpenPulls, getLastSuccessfulRun,
   };
 }
 

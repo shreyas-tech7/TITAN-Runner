@@ -37,6 +37,6 @@ TITAN-Runner is a public repository. No client data and no personal data may rea
 ## Checks
 
 - `scripts/check-public-pii.mjs` scans `state/`, the Pages export and, with `--issues`, issues and comments. It looks for phone numbers, chat ids, social security numbers, card numbers and key-shaped strings.
-- `scripts/check-log-privacy.mjs` scans log fixtures and `state/` for tokens, email addresses and phone number patterns. It prints the rule and the place, never the matched text. `scripts/check-all.mjs` runs this check.
+- `scripts/check-log-privacy.mjs` scans log fixtures, `state/` and `data/` for tokens, email addresses and phone number patterns. The `data/` scan covers `data/context-graph.json`. It prints the rule and the place, never the matched text. `scripts/check-all.mjs` runs this check.
 - `test/log-privacy.test.js` proves the check fails on a token, an email address and a phone number, and passes on a clean fixture.
 - `test/safety-wall.test.js` reads the changed files and fails on a key-shaped string.

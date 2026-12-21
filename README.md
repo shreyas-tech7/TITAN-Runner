@@ -59,6 +59,10 @@ flowchart LR
 - [MCP guide](docs/MCP.md) covers Claude Code Bearer setup and Claude app OAuth 2.1 with PKCE.
 - [Health Center guide](docs/HEALTH.md) covers the setup checklist, callback tokens, and the pulse keeper.
 
+## Context graph
+
+The context graph shows how TITAN work fits together. It joins the allowed repo, open issues, open pull requests, docs, decisions and goals into `data/context-graph.json`. The builder uses free local inputs and the existing GitHub client with a token for GitHub reads. The file has sorted nodes and edges, a build stamp and a hash of the sorted node ids. Run `node scripts/context-graph.mjs --build` to build it and `node scripts/context-graph.mjs --check` to check freshness. Read-only queries are in `scripts/context-query.mjs`. The Pages dashboard has a Context panel that reads the file at build time. See [Context graph](docs/CONTEXT-GRAPH.md).
+
 ## Daily assistant guides
 
 - [Assistant home screen](docs/HUD.md) describes the AI core, the Systems Deck, and the system pill.

@@ -113,6 +113,18 @@ export const FEATURES = [
     proof: { path: 'test/safety-wall.test.js', kind: 'test' },
   },
   {
+    id: 'context-graph',
+    name: 'Context graph',
+    what: 'Builds a deterministic graph of allowed repos, open issues, open PRs, docs, decisions and goals into data/context-graph.json. It checks freshness, answers read-only queries and shows a Context panel on the dashboard.',
+    code: [
+      { path: 'scripts/context-graph.mjs', symbol: 'buildContextGraph' },
+      { path: 'scripts/context-query.mjs', symbol: 'queryAbout' },
+      { path: 'dashboard/components/ContextPanel.tsx', symbol: 'ContextPanel' },
+      { path: 'dashboard/lib/contextView.ts', symbol: 'topConnected' },
+    ],
+    proof: { path: 'test/context-graph.test.js', kind: 'test' },
+  },
+  {
     id: 'safety-rules-reviewer',
     name: 'Safety rules and Reviewer Gate',
     what: 'Classifies every action, applies the safety rules and the autonomy level, and asks a model to judge actions that are not obviously safe. It gates every GitHub write.',
