@@ -1,0 +1,169 @@
+{
+  "contract": "1",
+  "built_at": "2026-12-21T12:00:00.000Z",
+  "now": "2026-12-21T12:00:00.000Z",
+  "date": "2026-12-21",
+  "scan_seconds": 0.27,
+  "counts": {
+    "signals": 61,
+    "ranked": 61,
+    "top": 5,
+    "wait": 3
+  },
+  "top": [
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:D-001",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:D-001",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:D-001",
+        "title": "D-001: December 2026 cleanup"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:D-002",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:D-002",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:D-002",
+        "title": "D-002: Judge workflow calls a free provider from a non-Freebuff family"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-0781bc1a90bb",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-0781bc1a90bb",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-0781bc1a90bb",
+        "title": "Sanitize graph text and run the log privacy scan on the graph. Add `data/` to `scripts/check-log-privacy.mjs` and add the graph freshness check to `scripts/check-all.mjs`."
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-1dea2a61f7d8",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-1dea2a61f7d8",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-1dea2a61f7d8",
+        "title": "Add `scripts/check-log-privacy.mjs` and the log privacy step in `scripts/check-all.mjs`. Add `test/log-privacy.test.js` and `test/fixtures/privacy`. Write `docs/PRIVACY.md`."
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-24207d2b476f",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-24207d2b476f",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-24207d2b476f",
+        "title": "Add default-off switches in `src/security/switches.js` and `worker/src/lib/switches.js`. The pulse, Worker dispatch, Worker mirror, judge comment, deploy and notification paths st…"
+      }
+    }
+  ],
+  "wait": [
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-4908e92c2741",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-4908e92c2741",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-4908e92c2741",
+        "title": "Keep PR 5 open with a comment that names the owner decision and three options."
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-551c78e9dec9",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-551c78e9dec9",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-551c78e9dec9",
+        "title": "Add `config/allow.json` and the reader in `src/security/allowlist.js`. The list holds repos, labels, senders and targets. `guardTarget` refuses an unlisted target with one log lin…"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:build-563771a79861",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "next": "Review DECISIONS.md and run: node scripts/context-graph.mjs --build",
+      "evidence": {
+        "node_id": "decision:build-563771a79861",
+        "path": "DECISIONS.md",
+        "updated_at": "2026-12-21T08:01:41.983Z"
+      },
+      "deadline_days": null,
+      "context": {
+        "node_id": "decision:build-563771a79861",
+        "title": "Read local inputs with no token. Use `GITHUB_TOKEN` only for open issue and pull request reads through new `listOpenIssues` and `listOpenPulls` methods in `src/github.js`. Every r…"
+      }
+    }
+  ]
+}

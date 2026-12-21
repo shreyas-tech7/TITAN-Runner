@@ -147,13 +147,14 @@ export const FEATURES = [
   {
     id: 'radar-scan',
     name: 'Radar scan',
-    what: 'The milestone names a radar scan. No radar feature exists in this repo. The nearest scanner is scripts/scan-issues.mjs, which scans Issue and pull request text for secrets with gitleaks. It is not a radar.',
-    code: [{ path: 'scripts/scan-issues.mjs', symbol: 'collectTexts' }],
-    proof: { path: 'test/scan-issues.test.js', kind: 'test' },
-    declared: {
-      status: 'untested',
-      reason: 'No radar feature exists in the repo. Only the issue text secret scan (scan-issues.mjs) is present.',
-    },
+    what: 'Scans allowed repos for 10 signal kinds, scores 20 planted fixture problems with at least 18 true positives and at most 2 false alarms, builds the daily brief with top 5 items and 3 that can wait, runs a scheduled brief workflow and shows a Today panel on the dashboard.',
+    code: [
+      { path: 'scripts/radar.mjs', symbol: 'scanAll' },
+      { path: 'scripts/brief.mjs', symbol: 'buildBrief' },
+      { path: '.github/workflows/brief.yml', symbol: 'Morning brief' },
+      { path: 'dashboard/components/TodayPanel.tsx', symbol: 'TodayPanel' },
+    ],
+    proof: { path: 'test/radar-brief.test.js', kind: 'test' },
   },
   {
     id: 'system-memory',

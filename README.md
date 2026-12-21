@@ -63,6 +63,10 @@ flowchart LR
 
 The context graph shows how TITAN work fits together. It joins the allowed repo, open issues, open pull requests, docs, decisions and goals into `data/context-graph.json`. The builder uses free local inputs and the existing GitHub client with a token for GitHub reads. The file has sorted nodes and edges, a build stamp and a hash of the sorted node ids. Run `node scripts/context-graph.mjs --build` to build it and `node scripts/context-graph.mjs --check` to check freshness. Read-only queries are in `scripts/context-query.mjs`. The Pages dashboard has a Context panel that reads the file at build time. See [Context graph](docs/CONTEXT-GRAPH.md).
 
+## Morning brief
+
+The radar scan finds what needs attention and the brief builder ranks the results. Run `node scripts/radar.mjs --scan` to write `data/radar.json` and run `node scripts/brief.mjs --build` to write `data/brief.json` and `docs/briefs/<YYYY-MM-DD>.md`. The brief has the top 5 items, 3 items that can wait, one repo per item and one next command or link per item. The workflow `.github/workflows/brief.yml` runs at 6:30 AM Chicago in winter and commits the brief files only when they changed. The Pages dashboard has a Today panel that reads `data/brief.json` and hides when the file is missing. Score the fixture set with `node scripts/finish-check-radar.mjs`. See [Radar fixtures](test/fixtures/radar/README.md).
+
 ## Daily assistant guides
 
 - [Assistant home screen](docs/HUD.md) describes the AI core, the Systems Deck, and the system pill.

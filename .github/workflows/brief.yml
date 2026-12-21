@@ -1,0 +1,49 @@
+name: Morning brief
+
+# Runs at 12:30 UTC, which is 6:30 AM Chicago in winter. It must finish before 7:30 AM Chicago.
+# The schedule run commits data/brief.json and docs/briefs/<date>.md only when the content changed.
+# Manual dispatch builds the brief and does not commit.
+on:
+  schedule:
+    - cron: "30 12 * * *" # 6:30 AM Chicago in winter
+  workflow_dispatch: {}
+
+# Skills in Actions run at T0 and T1 only (docs/CONTRACT.md, docs/RUNNER_HANDOFF.md).
+env:
+  TITAN_COMPUTER_MAX_TIER: "1"
+
+permissions:
+  contents: read
+
+# The shared group of every workflow that commits repo state.
+concurrency:
+  group: titan-state
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # commit the brief on the scheduled run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "20"
+
+      - name: Scan the radar
+        run: node scripts/radar.mjs --scan --out "$RUNNER_TEMP/radar.json"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the morning brief
+        run: node scripts/brief.mjs --build --radar "$RUNNER_TEMP/radar.json"
+
+      - name: Commit the brief on the scheduled run
+        if: github.event_name == 'schedule'
+        run: |
+          node scripts/publish-brief.mjs --message "chore(brief): morning brief $(date -u +%Y-%m-%d)"

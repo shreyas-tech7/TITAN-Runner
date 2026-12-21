@@ -1,0 +1,16 @@
+{
+  "repos": [
+    "shreyas-tech7/TITAN-Runner",
+    "shreyas-tech7/radar-demo"
+  ],
+  "labels": [
+    "titan-task"
+  ],
+  "senders": [
+    "shreyas-tech7"
+  ],
+  "targets": [
+    "github.com/shreyas-tech7/TITAN-Runner",
+    "github.com/shreyas-tech7/radar-demo"
+  ]
+}

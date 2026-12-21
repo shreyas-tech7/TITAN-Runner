@@ -1,0 +1,126 @@
+{
+  "contract": "1",
+  "now": "2026-12-21T12:00:00Z",
+  "total": 20,
+  "expected": [
+    {
+      "id": "ci:shreyas-tech7/TITAN-Runner:main",
+      "kind": "ci-default",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "ci:shreyas-tech7/radar-demo:main",
+      "kind": "ci-default",
+      "repo": "shreyas-tech7/radar-demo"
+    },
+    {
+      "id": "dependabot:shreyas-tech7/TITAN-Runner#101",
+      "kind": "dependabot-pr",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "dependabot:shreyas-tech7/TITAN-Runner#102",
+      "kind": "dependabot-pr",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "pr-inactive:shreyas-tech7/TITAN-Runner#106",
+      "kind": "stale-pr",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "pr-inactive:shreyas-tech7/TITAN-Runner#107",
+      "kind": "stale-pr",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "workflow-fail:shreyas-tech7/TITAN-Runner:CI",
+      "kind": "workflow-failures",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "workflow-fail:shreyas-tech7/TITAN-Runner:Nightly",
+      "kind": "workflow-failures",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "secret:shreyas-tech7/TITAN-Runner:src/app.js",
+      "kind": "secret",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "sentinel:shreyas-tech7/TITAN-Runner:src/config.js:hardcoded-key",
+      "kind": "sentinel-high",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "sentinel:shreyas-tech7/TITAN-Runner:scripts/run.sh:unsafe-shell",
+      "kind": "sentinel-high",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "advisory:shreyas-tech7/TITAN-Runner:package-lock.json:left-pad:GHSA-fake-1111",
+      "kind": "lockfile-advisory",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "advisory:shreyas-tech7/TITAN-Runner:package-lock.json:tiny-http:GHSA-fake-2222",
+      "kind": "lockfile-advisory",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/OLD.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:decision:D-900",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "goal-date:shreyas-tech7/TITAN-Runner:t4:2026-12-15",
+      "kind": "goal-date",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "goal-date:shreyas-tech7/TITAN-Runner:t5:2026-12-26",
+      "kind": "goal-date",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "issue-stale:shreyas-tech7/TITAN-Runner#201",
+      "kind": "stale-issue",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "issue-stale:shreyas-tech7/TITAN-Runner#202",
+      "kind": "stale-issue",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "repo-docs:shreyas-tech7/radar-demo",
+      "kind": "repo-docs",
+      "repo": "shreyas-tech7/radar-demo"
+    }
+  ],
+  "noise": [
+    "closed issue #203",
+    "fresh issue #204",
+    "owner replied issue #205",
+    "fresh PR #104",
+    "fresh dependabot PR #103",
+    "PR #105 with review request",
+    "PR #108 with review request",
+    "green workflow Green",
+    "single failure workflow Deploy",
+    "old workflow failures",
+    "clean lockfiles",
+    "documented example key",
+    "Low and Medium sentinel findings",
+    "fresh doc docs/FRESH.md",
+    "far goal date T6",
+    "complete repo docs on repo A",
+    "unlisted repo stranger/unlisted must be refused"
+  ]
+}

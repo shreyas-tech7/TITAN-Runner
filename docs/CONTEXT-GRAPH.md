@@ -75,7 +75,7 @@ The graph file is `data/context-graph.json`. It holds one object with these fiel
 
 ## GitHub reads
 
-The local part needs no token. It reads `config/allow.json`, `DECISIONS.md`, `GOAL.md` and `docs/**/*.md`.
+The local part needs no token. It reads `config/allow.json`, `DECISIONS.md`, `GOAL.md` and `docs/**/*.md`. The generated daily briefs under `docs/briefs/` are output, not graph input, so the graph ignores them.
 
 The builder reads open issues and open pull requests through `src/github.js` only when `GITHUB_TOKEN` is set. The token goes in GitHub Actions secrets only. It never goes into the graph file. The repo loop uses `guardTarget('repo', ...)` so a repo off the allow list is refused with one log line.
 
