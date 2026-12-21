@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9006,
+    "title": "Review map counts",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: Refresh the feature map from script output.\ndone when:\n- The map has an intake row.\ndeadline: 2026-12-30\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}

@@ -157,6 +157,18 @@ export const FEATURES = [
     proof: { path: 'test/radar-brief.test.js', kind: 'test' },
   },
   {
+    id: 'task-intake',
+    name: 'Task intake from issues',
+    what: 'Reads one issue with the label buffy:task from projects-hq, checks the owner list, the repo allow list, the required fields and private data, ignores PRs, drafts, closed issues and edits with no title change, and updates one stable queue. The brief lists queued and refused tasks. The fetch path is read only and stays off by default.',
+    code: [
+      { path: 'scripts/intake.mjs', symbol: 'evaluateIssue' },
+      { path: 'scripts/intake-fetch.mjs', symbol: 'fetchIssues' },
+      { path: 'scripts/check-intake.mjs', symbol: 'runIntakeCheck' },
+      { path: 'scripts/brief.mjs', symbol: 'queuedForBrief' },
+    ],
+    proof: { path: 'test/intake.test.js', kind: 'test' },
+  },
+  {
     id: 'system-memory',
     name: 'System memory (lessons)',
     what: 'Stores lessons from failed or slow sub-agent tasks in D1 system_memory, writes an audit row, prepends lessons to new task briefs, and shows them in the dashboard. The 6-hour meta-agent queues the analysis tasks.',

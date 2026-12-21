@@ -1,6 +1,6 @@
 {
   "contract": "1",
-  "built_at": "2026-12-21T08:36:52.961Z",
+  "built_at": "2026-12-21T09:03:53.927Z",
   "nodes": [
     {
       "id": "decision:D-001",
@@ -9,7 +9,7 @@
       "summary": "December 2026 cleanup: standard files, CI checks, fixes listed in PR.",
       "text": "## D-001: December 2026 cleanup - Date: 2026-12-02 - Status: Accepted - Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. - Why: Every project gets the same agent rules, docs, and safety checks. This repo also had a test that failed after a fixed date, and approvals that could stay approved for ever. - Options we skipped: A new hygiene workflow (the steps fit in the existing CI job). A path allowlist in .gitleaks.toml (the repo rule allows exact fake values only, so a real key in a test file still fails). A rewrite of the 21 workflows (they work and they pass the workflow gate). - Undo cost: low. Revert the merge commit.",
       "path": "DECISIONS.md",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:D-002",
@@ -18,17 +18,7 @@
       "summary": "Add `.github/workflows/judge.yml` and `scripts/pr_judge.py`. The script calls Groq, OpenRouter, Gemini, then HF in that order. It posts one comment on the pull request and never edits code.",
       "text": "## D-002: Judge workflow calls a free provider from a non-Freebuff family - Date: 2026-12-21 - Status: Accepted - Decision: Add `.github/workflows/judge.yml` and `scripts/pr_judge.py`. The script calls Groq, OpenRouter, Gemini, then HF in that order. It posts one comment on the pull request and never edits code. - Why: Freebuff offers one model family. A judge from the same family grades on a curve. The judge needs a model from another family. - Options we skipped: A Node script. The brief asks for a small stdlib Python script. A new Worker route. The brief limits the change to the workflow, the script, tests, and fixtures. actions/github-script for the comment. The workflow gate forbids it, so the script posts through the GitHub API with the workflow token. - Undo cost: low. Revert the merge commit.",
       "path": "DECISIONS.md",
-      "updated_at": "2026-12-21T08:36:33.717Z"
-    },
-    {
-      "id": "decision:build-0137445c0be8",
-      "type": "decision",
-      "title": "Round 1 judge fixes: make every brief next hint an exact `Run:` command or `Open:` link for secret, goal date, missing CI and repo docs. Add visible evidence to the markdown wait…",
-      "summary": "The judge found prose next hints and wait lines without evidence.",
-      "text": "Round 1 judge fixes: make every brief next hint an exact `Run:` command or `Open:` link for secret, goal date, missing CI and repo docs. Add visible evidence to the markdown wait list lines and assert exact next prefixes and evidence in the brief test. The judge found prose next hints and wait lines without evidence.",
-      "path": "DECISIONS.md",
-      "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-0781bc1a90bb",
@@ -38,7 +28,17 @@
       "text": "Sanitize graph text and run the log privacy scan on the graph. Add `data/` to `scripts/check-log-privacy.mjs` and add the graph freshness check to `scripts/check-all.mjs`. The graph is public data. Private text must not enter it, and the file must stay fresh.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-07c3f194e464",
+      "type": "decision",
+      "title": "Use `repo#issue_number` as the queue id and write `data/task-queue.json` sorted by deadline then id with no timestamps. Build the queue twice in a test and compare the sha256. Pre…",
+      "summary": "The same issue twice must give one item and a stable file hash.",
+      "text": "Use `repo#issue_number` as the queue id and write `data/task-queue.json` sorted by deadline then id with no timestamps. Build the queue twice in a test and compare the sha256. Preserve a `done` state in place on a repeat issue. The same issue twice must give one item and a stable file hash.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-0a48b0450444",
@@ -48,7 +48,17 @@
       "text": "Replace the radar row in `scripts/feature-map.mjs` with the real radar code and test, refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md` and `README.md` from script output and add the T3 goal block to `GOAL.md`. Every count comes from a script. The map now has 13 rows: 12 works, 0 broken and 1 untested.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-16afbb7552e4",
+      "type": "decision",
+      "title": "Add `docs/intake-rules.md`, one short README tasks section, the task intake row in `scripts/feature-map.mjs`, the T4 GOAL block, the SAFETY switch row and refreshed `docs/FEATURE-…",
+      "summary": "Every count and rule has one source and the docs match the code.",
+      "text": "Add `docs/intake-rules.md`, one short README tasks section, the task intake row in `scripts/feature-map.mjs`, the T4 GOAL block, the SAFETY switch row and refreshed `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` from script output. Every count and rule has one source and the docs match the code.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-1dea2a61f7d8",
@@ -58,7 +68,7 @@
       "text": "Add `scripts/check-log-privacy.mjs` and the log privacy step in `scripts/check-all.mjs`. Add `test/log-privacy.test.js` and `test/fixtures/privacy`. Write `docs/PRIVACY.md`. The privacy rule now has a check that fails on a token, an email address or a phone number in a log fixture.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-24207d2b476f",
@@ -68,7 +78,7 @@
       "text": "Add default-off switches in `src/security/switches.js` and `worker/src/lib/switches.js`. The pulse, Worker dispatch, Worker mirror, judge comment, deploy and notification paths stay off until a repository variable is `1`. Tests opt in with the same variables. Every path that can act starts off. A test proves each default.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-2ae2573b647d",
@@ -78,7 +88,17 @@
       "text": "Add `scripts/brief.mjs` with top 5 items, 3 items that can wait, one repo per item, one next command or link per item, evidence on every item and a 40 line hard cap. Rank by severity then deadline closeness. Read the context graph for each item context. Ignore generated `docs/briefs/` in the context graph input. The daily brief must be short, useful and fresh. Generated brief notes must not make the graph stale.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-4512adbdafdc",
+      "type": "decision",
+      "title": "Round 1 judge fixes: reject impossible calendar dates like `2026-02-31`, keep a repo value only when it has safe owner/repo shape and no private data, scan ignored rows too, and a…",
+      "summary": "The judge found that an impossible date could pass and a private value in the repo line could reach the item id or output.",
+      "text": "Round 1 judge fixes: reject impossible calendar dates like `2026-02-31`, keep a repo value only when it has safe owner/repo shape and no private data, scan ignored rows too, and add tests for a private value in the repo line or title and for the CLI output. Strengthen the fixture score leak scan to reject any private pattern in parser output. The judge found that an impossible date could pass and a private value in the repo line could reach the item id or output.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-4908e92c2741",
@@ -88,7 +108,17 @@
       "text": "Keep PR 5 open with a comment that names the owner decision and three options. The PR is a draft, touches protected paths, and the denylist gate fails by design.",
       "path": "DECISIONS.md",
       "metric": "T0",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-49b4bd7178cb",
+      "type": "decision",
+      "title": "Add `test/fixtures/intake/` with 12 scored fake cases, 1 PR payload, 1 closed issue and `expected.json`. Add `scripts/check-intake.mjs` and `scripts/finish-check-intake.mjs` that…",
+      "summary": "A known answer and a real command prove the intake rules without a secret scan false positive.",
+      "text": "Add `test/fixtures/intake/` with 12 scored fake cases, 1 PR payload, 1 closed issue and `expected.json`. Add `scripts/check-intake.mjs` and `scripts/finish-check-intake.mjs` that print the case table and exit 0 only when 12 match, both ignored cases stay ignored and no private value leaks. Use a JSON unicode escape for the fake private email and add no gitleaks ignore. A known answer and a real command prove the intake rules without a secret scan false positive.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-551c78e9dec9",
@@ -98,7 +128,7 @@
       "text": "Add `config/allow.json` and the reader in `src/security/allowlist.js`. The list holds repos, labels, senders and targets. `guardTarget` refuses an unlisted target with one log line. The Worker mirror refuses an unlisted repo and checks the owner account and label. One list controls what TITAN may touch. No hard-coded target name sits in the intake code.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-563771a79861",
@@ -108,7 +138,7 @@
       "text": "Read local inputs with no token. Use `GITHUB_TOKEN` only for open issue and pull request reads through new `listOpenIssues` and `listOpenPulls` methods in `src/github.js`. Every requested repo goes through `guardTarget('repo', ...)`. No new secret and no paid source. The builder needs no token for local work and refuses a repo off the allow list.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-6545c356b50b",
@@ -118,7 +148,7 @@
       "text": "Round 1 judge fixes: gate `githubClient().dispatch` centrally, enforce the allow list repo, target, sender and label on every issue intake call, remove the label fallbacks, and update fixtures to the allowed repo and owner. The hostile judge found four gaps: ungated Worker dispatch paths, an unused target guard and sender check, and an owner fallback path.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-7e24c0c188e1",
@@ -128,7 +158,17 @@
       "text": "Add `test/fixtures/radar/` with 20 planted problems across 10 kinds, noise cases, an answer key and a fixture allow list. Add `scripts/check-radar.mjs` and `scripts/finish-check-radar.mjs` that print TP, FP and FN and exit 0 only when TP is 18 or more out of 20 and FP is 2 or less. Write the fake keys as JSON unicode escapes. A known answer proves the radar score. The score command is the single source of truth for the milestone.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-7f1a1b9fc4fb",
+      "type": "decision",
+      "title": "Round 1 judge fix: make every brief next hint an exact command or link for secret, goal date, missing CI and repo docs. Add visible evidence to the markdown wait list lines and as…",
+      "summary": "The judge found prose next hints and wait lines without evidence.",
+      "text": "Round 1 judge fix: make every brief next hint an exact command or link for secret, goal date, missing CI and repo docs. Add visible evidence to the markdown wait list lines and assert exact next prefixes and evidence in the brief test. The judge found prose next hints and wait lines without evidence.",
+      "path": "DECISIONS.md",
+      "metric": "T3",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-81df485b62bf",
@@ -138,7 +178,7 @@
       "text": "Add `scripts/feature-map.mjs` with 11 rows. A row is works when the code file, the code symbol, and the proof path exist. A missing proof folder gives untested with the exact reason. The script prints a table or JSON and exits 0 only when every row has a status and an existing evidence path. One machine-checkable map of what really works.",
       "path": "DECISIONS.md",
       "metric": "T0",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-876b890ae60b",
@@ -148,7 +188,7 @@
       "text": "Bundle `data/context-graph.json` into the dashboard at build time through `dashboard/lib/contextGraph.ts`. Add a Context panel with counts, stamp, hash and 10 most connected nodes. Return nothing when the graph is missing. The panel adds no fetch at render time and no new connected host.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-9b4b31fd56ee",
@@ -158,7 +198,7 @@
       "text": "Add the Today panel in `dashboard/components/TodayPanel.tsx` with server-side `readBriefFile`. It shows the top items and returns nothing when the brief file is missing. The panel adds no fetch at render time and hides cleanly when no brief exists.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-9cce8f013137",
@@ -168,7 +208,7 @@
       "text": "Write `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` from the feature map JSON. Park the system memory and radar scan decisions for the owner. T0 gives a clear state page and leaves open decisions to the owner.",
       "path": "DECISIONS.md",
       "metric": "T0",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-a204a2801a28",
@@ -178,7 +218,7 @@
       "text": "Merge PR 80 (dashboard lockfile semver 7.8.5 to 7.8.6). Dashboard typecheck passed and 135 dashboard tests passed on the PR branch. Small dependency bump with green checks and a passing local test.",
       "path": "DECISIONS.md",
       "metric": "T0",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-ad2dc305be93",
@@ -188,7 +228,7 @@
       "text": "Add `test/safety-wall.test.js`. It reads the changed files and fails on a key-shaped string. Add `config/allow.json` to the deny list. Test each protected path and a push to another branch. Write `docs/SAFETY.md`. Safety claims need tests. The table names the test that proves each stop.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-adae11181523",
@@ -198,7 +238,7 @@
       "text": "Add `scripts/radar.mjs` with 10 pure signal functions, fixture and live scan modes, allow list repo refusal, dedupe by id and sort by severity then id. Each signal returns the 8 fixed fields and keeps the secret value out of evidence. The radar must find what needs attention with clear evidence and must refuse a repo off the allow list.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-aea28ad0a4a4",
@@ -208,7 +248,17 @@
       "text": "Close PR 4 with a comment. The PR is stale and not small (38 files, 2841 additions) and has no current CI run. A large old bot PR is not safe to merge without a fresh review.",
       "path": "DECISIONS.md",
       "metric": "T0",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-b51e0e627a30",
+      "type": "decision",
+      "title": "Add `scripts/intake-fetch.mjs` with read-only GET, dry run by default, `--repos` and the default-off switch `TITAN_ENABLE_TASK_INTAKE` read through `isSwitchOn`. With switch off,…",
+      "summary": "Live reads must be safe, opt in and read only.",
+      "text": "Add `scripts/intake-fetch.mjs` with read-only GET, dry run by default, `--repos` and the default-off switch `TITAN_ENABLE_TASK_INTAKE` read through `isSwitchOn`. With switch off, no token or no access it prints one line, writes nothing and exits 0. Live reads must be safe, opt in and read only.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-b663de3a6334",
@@ -218,7 +268,17 @@
       "text": "Store the T2 graph in `data/context-graph.json`. The file holds sorted nodes, sorted edges, `built_at`, sorted sources and a sha256 of the sorted node ids. The hash never includes the build stamp. Use code point string order so two builds give the same result. The graph must be deterministic and easy to check. A timestamp inside the hash would make every build different.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-b7ce77499b76",
+      "type": "decision",
+      "title": "Extend `scripts/brief.mjs` with a `Queued tasks` block first for queued tasks with no deadline or a deadline within 14 days and a separate short `Refused tasks` block with the rea…",
+      "summary": "The brief shows task work next to radar work and keeps refusals visible.",
+      "text": "Extend `scripts/brief.mjs` with a `Queued tasks` block first for queued tasks with no deadline or a deadline within 14 days and a separate short `Refused tasks` block with the reason. Keep the 40 line cap and test 3 queued plus 1 refused. The brief shows task work next to radar work and keeps refusals visible.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-c81df5449968",
@@ -228,7 +288,7 @@
       "text": "Add the context graph row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md`, `README.md` and `GOAL.md` from script output. Every count comes from a script. The map now has 13 rows: 11 works, 0 broken and 2 untested.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-dd29fbecb831",
@@ -238,7 +298,7 @@
       "text": "Add the safety wall row to `scripts/feature-map.mjs` and refresh `docs/FEATURE-MAP.md`, `docs/TITAN-STATE.md` and `GOAL.md` from the script output. Every count comes from a script. The map now has 12 rows: 10 works, 0 broken, 2 untested.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-dec40ae649a9",
@@ -248,7 +308,17 @@
       "text": "Add `.github/workflows/brief.yml` with cron `30 12 * * *`, `workflow_dispatch`, the repo action pins and timeout 10 minutes. Add `scripts/publish-brief.mjs` to commit only `data/brief.json` and `docs/briefs/<date>.md` on the scheduled run, with no commit when nothing changed. Use only the default `GITHUB_TOKEN` for reads. The brief is ready before 7:30 AM Chicago and a manual run never writes. No new secret and no notification path.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
+    },
+    {
+      "id": "decision:build-e4a6043f9b14",
+      "type": "decision",
+      "title": "Add `config/intake-allow.json` with owner logins only and add `scripts/intake.mjs` with `--payload`, `--json`, `--out` and default-off `--push`. The parser accepts only label `buf…",
+      "summary": "One safe parser puts tasks into one queue without acting on them.",
+      "text": "Add `config/intake-allow.json` with owner logins only and add `scripts/intake.mjs` with `--payload`, `--json`, `--out` and default-off `--push`. The parser accepts only label `buffy:task`, an owner author, an allow-listed repo and the required body fields. It refuses private data with `private_data` and stores no body text. It ignores a PR, a draft, a closed issue and an edit with no title change. One safe parser puts tasks into one queue without acting on them.",
+      "path": "DECISIONS.md",
+      "metric": "T4",
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-f6f7334489a8",
@@ -258,7 +328,7 @@
       "text": "Add a timing test that fails when a fixture scan takes 20 seconds or more, and store the real live scan seconds in `data/brief.json` and `docs/briefs/<date>.md`. The scan must stay fast and the time budget must be visible in the brief.",
       "path": "DECISIONS.md",
       "metric": "T3",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-f72d0028cf4f",
@@ -268,7 +338,7 @@
       "text": "Add `authorizeIssueTask`. Strict intake requires the repository owner account and a label on the allow list. Keep the older `authorizeActor` path for callers that pass an explicit context. The owner and label check guards the real pulse and Worker paths without a broad rewrite of existing control tests.",
       "path": "DECISIONS.md",
       "metric": "T1",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-f76b98862803",
@@ -278,7 +348,7 @@
       "text": "Round 1 judge fixes: make `dashboard/app/page.tsx` a server page that reads the graph file at build time with `readContextGraphFile`, return null when the file is missing, and pass the graph to `DashboardPageClient`. Mask values after client, customer or account labels in graph text and test a client label in a doc and an issue. The judge found that a static JSON import fails the build on a missing file and that client names had no guard or test.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "decision:build-f9ac5c8a0c06",
@@ -288,7 +358,7 @@
       "text": "Add three read-only queries in `scripts/context-query.mjs` with fixture graph tests. Use plain text by default and JSON with `--json`. A briefing can ask about text, neighbors or stale docs without a network call or a write.",
       "path": "DECISIONS.md",
       "metric": "T2",
-      "updated_at": "2026-12-21T08:36:33.717Z"
+      "updated_at": "2026-12-21T09:03:36.330Z"
     },
     {
       "id": "doc:docs/CONFIG.md",
@@ -367,9 +437,9 @@
       "type": "doc",
       "title": "TITAN feature map",
       "summary": "Command: node scripts/feature-map.mjs --json",
-      "text": "# TITAN feature map Command: `node scripts/feature-map.mjs --json` The script scans the repo for each code file and symbol. It checks that the proof path exists. It prints a table by default and JSON with `--json`. It exits 0 only when every row has a status and an evidence path that exists. Counts from the JSON output: - Rows: 13 - Works: 12 - Broken: 0 - Untested: 1 A row whose proof cannot run goes to untested with the exact reason in the last column. | Status | Feature | What it does | Code (file and function) | Proof | Reason | | --- | --- | --- | --- | --- | --- | | works | Pulse loop | Runs one pulse: opens state, reconciles, syncs issues, claims tasks, plans, runs steps, verifies, delivers, and writes state. | `src/engine/pulse.js` (`runPulse`), `src/pulse.js` (`runPulse`), `.github/workflows/titan-pulse.yml` | `test/pulse-integration.test.js` (test) | | | works | Morning Operational Brief | Builds the daily brief from weather, calendar, task counts, key health, research, and pulse health. It runs at 07:30 America/Chicago when a channel is connected. The dashboard card can generate it and send it to channels. | `worker/src/schedules.js` (`generateDailyBrief`), `worker/src/routes.js` (`handleGetBrief`), `dashboard/components/BriefCard.tsx` (`BriefCard`) | `worker/test/assistant-schedules-mcp-oauth.test.mjs` (test) | | | works | Pages dashboard | Static Next.js export on GitHub Pages. Shows the assistant home, the Systems Deck, the task queue, runs, provider health, th…",
+      "text": "# TITAN feature map Command: `node scripts/feature-map.mjs --json` The script scans the repo for each code file and symbol. It checks that the proof path exists. It prints a table by default and JSON with `--json`. It exits 0 only when every row has a status and an evidence path that exists. Counts from the JSON output: - Rows: 14 - Works: 13 - Broken: 0 - Untested: 1 A row whose proof cannot run goes to untested with the exact reason in the last column. | Status | Feature | What it does | Code (file and function) | Proof | Reason | | --- | --- | --- | --- | --- | --- | | works | Pulse loop | Runs one pulse: opens state, reconciles, syncs issues, claims tasks, plans, runs steps, verifies, delivers, and writes state. | `src/engine/pulse.js` (`runPulse`), `src/pulse.js` (`runPulse`), `.github/workflows/titan-pulse.yml` | `test/pulse-integration.test.js` (test) | | | works | Morning Operational Brief | Builds the daily brief from weather, calendar, task counts, key health, research, and pulse health. It runs at 07:30 America/Chicago when a channel is connected. The dashboard card can generate it and send it to channels. | `worker/src/schedules.js` (`generateDailyBrief`), `worker/src/routes.js` (`handleGetBrief`), `dashboard/components/BriefCard.tsx` (`BriefCard`) | `worker/test/assistant-schedules-mcp-oauth.test.mjs` (test) | | | works | Pages dashboard | Static Next.js export on GitHub Pages. Shows the assistant home, the Systems Deck, the task queue, runs, provider health, th…",
       "path": "docs/FEATURE-MAP.md",
-      "updated_at": "2026-12-21T08:20:12.676Z"
+      "updated_at": "2026-12-21T08:53:52.347Z"
     },
     {
       "id": "doc:docs/GODS-EYE-VIEW.md",
@@ -459,7 +529,7 @@
       "summary": "This page names the gates, scans and approval paths for TITAN-Runner. It also lists the test that proves each stop.",
       "text": "# Safety wall This page names the gates, scans and approval paths for TITAN-Runner. It also lists the test that proves each stop. ## Gates and scans - `src/security/switches.js` `isSwitchOn` reads default-off switches. A path acts only when the value is `1` or `true`. - `config/allow.json` holds the allowed repos, labels, senders and targets. `src/security/allowlist.js` reads the file. - `src/security/allowlist.js` `guardTarget` refuses a target not on the list and writes one log line. - `src/security/allowlist.js` `authorizeIssueTask` requires the owner account on the sender list and a label on the allow list. - `src/security/authorization.js` `authorizeActor` rejects bots and untrusted authors. - `src/policy/engine.js` `decide` applies the safety rules and the autonomy level. `src/policy/safetyRules.js` loads `config/safety-rules.yml`. - `src/reviewer/githubGate.js` `createRestWriter`, `gatedCommit` and `gatedPush` send every GitHub write. `src/reviewer/githubGatePolicy.js` `checkRestWrite`, `checkChangedPaths`, `checkGitPush` and `checkVmCommand` apply the rules. - `src/denylist.js` `isDenylisted` refuses protected paths. `scripts/check-denylist.mjs` runs this gate in CI. - `scripts/check-secrets-in-diff.mjs`, `scripts/check-secrets-in-state.mjs` and `scripts/check-log-privacy.mjs` scan for keys and personal data. - `scripts/check-all.mjs` runs the static gates and the tests. ## Acting paths | Path | What can act | What it can reach | What stops it | Test that proves the…",
       "path": "docs/SAFETY.md",
-      "updated_at": "2026-12-21T07:36:12.041Z"
+      "updated_at": "2026-12-21T08:51:38.468Z"
     },
     {
       "id": "doc:docs/SECURITY-WAVE11.md",
@@ -491,11 +561,11 @@
     {
       "id": "doc:docs/TITAN-STATE.md",
       "type": "doc",
-      "title": "TITAN state after T3",
+      "title": "TITAN state after T4",
       "summary": "TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store.",
-      "text": "# TITAN state after T3 ## What TITAN is today TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store. The T3 feature map has 13 rows. It comes from `node scripts/feature-map.mjs --json`. Of the 13 rows, 12 work, 0 are broken, and 1 is untested. ## What works - Pulse loop: a full dry-run pulse claims and completes a task end to end. - Morning Operational Brief: the Worker builds the brief and the dashboard card shows it. - Pages dashboard: the static export shows the home screen, the Systems Deck, the Ops panels, the brief card, the Context panel and the Today panel. - Issue to task path: authorized titan-task Issues become tasks. The Worker mirrors trusted Issues into D1 and dispatches them. - Judge workflow: the strict judge runs against a local stub provider in tests. It refuses a repo that is not public or not owned. It posts one comment and never edits code. - Deploy path: the Worker deploy and the Pages deploy workflows pass the workflow checks. The latest Pages run succeeded on 2026-12-20. The Worker at /version reports commit f53471cf, built 2026-12-11. - Notification path: events go through notify rules to Telegram, Discord, Slack, ntfy, and outbound webhooks. Host alerts open and close GitHub Issues. - Safety and privacy wall: every acting path starts off. One allow l…",
+      "text": "# TITAN state after T4 ## What TITAN is today TITAN-Runner is a public repo with a GitHub Actions pulse, a Cloudflare Worker with D1, a static Next.js dashboard on GitHub Pages, and a strict pull request judge. The pulse runs every 15 minutes. The Worker ticks every minute. The repo is the state store. The T4 feature map has 14 rows. It comes from `node scripts/feature-map.mjs --json`. Of the 14 rows, 13 work, 0 are broken, and 1 is untested. ## What works - Pulse loop: a full dry-run pulse claims and completes a task end to end. - Morning Operational Brief: the Worker builds the brief and the dashboard card shows it. - Pages dashboard: the static export shows the home screen, the Systems Deck, the Ops panels, the brief card, the Context panel and the Today panel. - Issue to task path: authorized titan-task Issues become tasks. The Worker mirrors trusted Issues into D1 and dispatches them. - Judge workflow: the strict judge runs against a local stub provider in tests. It refuses a repo that is not public or not owned. It posts one comment and never edits code. - Deploy path: the Worker deploy and the Pages deploy workflows pass the workflow checks. The latest Pages run succeeded on 2026-12-20. The Worker at /version reports commit f53471cf, built 2026-12-11. - Notification path: events go through notify rules to Telegram, Discord, Slack, ntfy, and outbound webhooks. Host alerts open and close GitHub Issues. - Safety and privacy wall: every acting path starts off. One allow l…",
       "path": "docs/TITAN-STATE.md",
-      "updated_at": "2026-12-21T08:36:51.771Z"
+      "updated_at": "2026-12-21T09:03:53.133Z"
     },
     {
       "id": "doc:docs/ZAPIER_MAKE.md",
@@ -541,6 +611,15 @@
       "text": "# Cowork handoff 2: TITAN-Runner daily assistant You are Claude Cowork. You work in the browser for Shreyas. This file holds everything you need. You do not need any other context. Handoff 1 is in `docs/handoff/cowork-1.md`. Read its section \"How to work\" first. Its rules still hold. ## How to work - Do not ask clarifying questions. Make the best choice and note it in your report. - Pause only when a page asks for a required yes or no confirmation. Pause when Shreyas must paste a secret. - Never turn on billing. Never add a card. Never create an account. Never type a password, a key, or a token yourself. - Never show the value of a secret in the chat, in a screenshot, or in a report. Refer to a secret by its name. - When Shreyas must paste a value, tell him which page and which field, and wait. He pastes the value himself. He never pastes it into the chat. ## What happened since handoff 1 Claude Code checked your report. Most of it is right. One claim is not right on the machine that Claude Code works on. - You reported that the `workflow` scope is now on the `gh` login. Claude Code checked at 03:17 UTC. The stored login in the Codespace `jubilant-space-waffle-96w7gpxrj76937xgw` still lists only `gist`, `read:org`, and `repo`. The file `~/.config/gh/hosts.yml` there has not changed since 2026-10-11 22:23. A push of the workflow branch was rejected with this text: \"refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml` without `workflow` scope\"…",
       "path": "docs/handoff/cowork-2.md",
       "updated_at": "2026-12-21T03:09:38.000Z"
+    },
+    {
+      "id": "doc:docs/intake-rules.md",
+      "type": "doc",
+      "title": "Task intake rules",
+      "summary": "TITAN reads tasks from issues in shreyas-tech7/projects-hq. It only reads. It never writes, comments on, labels or closes an issue.",
+      "text": "# Task intake rules TITAN reads tasks from issues in `shreyas-tech7/projects-hq`. It only reads. It never writes, comments on, labels or closes an issue. ## Label and author - The issue must have the label `buffy:task`. - The issue author login must be in the owner list in `config/intake-allow.json`. - The owner list holds logins only. It never holds an email address. - TITAN ignores a pull request, a draft issue and a closed issue. - TITAN ignores an edit of an existing task unless the title changed. ## Required body fields ```text repo: owner/repo goal: One paragraph about the result. done when: - One line for each check. - A second line is allowed. deadline: 2026-12-24 ``` - `repo` must be on the allow list in `config/allow.json`. - `goal` is one paragraph. - `done when` has one or more lines. - `deadline` is optional. Use an ISO date such as `2026-12-24`. ## Refused reasons and fake examples ### `no_buffy_label` Example: issue `#9001` has only the label `bug`. ### `no_owner_author` Example: issue `#9002` has the author login `fake-outsider`. ### `no_done_when` Example: issue `#9003` has `repo: example-org/example-repo` and `goal: Write a guide.` but no `done when` lines. ### `no_goal` Example: issue `#9004` has `repo: example-org/example-repo` and `done when: The guide exists.` but no `goal` line. ### `repo_not_allowed` Example: issue `#9005` has `repo: stranger/private-repo`. ### `private_data` Example: issue `#9006` has a body with the fake address `fake-user [at] exam…",
+      "path": "docs/intake-rules.md",
+      "updated_at": "2026-12-21T08:51:36.037Z"
     },
     {
       "id": "doc:docs/runner-upgrade/AS_FOUND.md",
@@ -666,7 +745,7 @@
       "summary": "Make one machine-checkable map of what TITAN-Runner does today, and leave no open PR without a decision.",
       "text": "T0: Feature map and open PRs Goal number: T0 Goal: Make one machine-checkable map of what TITAN-Runner does today, and leave no open PR without a decision. Numbers to reach: - 11 feature rows in `docs/FEATURE-MAP.md` from `node scripts/feature-map.mjs --json`. - Every row has a status (works, broken, or untested) and an evidence path that exists. - 0 open PRs without a decision. FINISH WHEN: `node scripts/feature-map.mjs` exits 0 and every open PR has a decision or a comment that names the exact owner decision and the options.",
       "path": "GOAL.md",
-      "updated_at": "2026-12-21T08:11:49.430Z"
+      "updated_at": "2026-12-21T08:47:12.313Z"
     },
     {
       "id": "goal:t1",
@@ -675,7 +754,7 @@
       "summary": "Make the safety and privacy limits real code and tests. Every path that can act starts off. One allow list holds the repos, labels, senders and targets that TITAN may touch. No personal data or secret reaches a log, a workflow output or the dashboard.",
       "text": "T1: Safety and privacy wall Goal number: T1 Goal: Make the safety and privacy limits real code and tests. Every path that can act starts off. One allow list holds the repos, labels, senders and targets that TITAN may touch. No personal data or secret reaches a log, a workflow output or the dashboard. Numbers to reach: - 1 allow list file: `config/allow.json` with a reader in `src/security/allowlist.js`. - 6 acting paths default to off: pulse writes, worker dispatch, judge comment, deploy, notifications and issue mirror. Each path has one test. - 1 privacy check step in `scripts/check-all.mjs` that fails on a token, an email address or a phone number in a log fixture. - 1 secret test that reads the changed files and fails on a key-shaped string. - 4 new deny list paths with one test for each path. - 12 feature rows in `docs/FEATURE-MAP.md` from `node scripts/feature-map.mjs --json`, with 10 works, 0 broken and 2 untested. FINISH WHEN: `node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 696 baseline.",
       "path": "GOAL.md",
-      "updated_at": "2026-12-21T08:11:49.430Z"
+      "updated_at": "2026-12-21T08:47:12.313Z"
     },
     {
       "id": "goal:t2",
@@ -684,7 +763,7 @@
       "summary": "Build a deterministic context graph of TITAN work from free sources. A briefing or a question can find the right repo, issue, decision and doc. The graph holds no personal data except the owner handle.",
       "text": "T2: Context graph Goal number: T2 Goal: Build a deterministic context graph of TITAN work from free sources. A briefing or a question can find the right repo, issue, decision and doc. The graph holds no personal data except the owner handle. Numbers to reach: - 7 node types: repo, issue, pr, doc, decision, goal and project. - 6 edge types: mentions, depends_on, blocks, decided_by, belongs_to and supersedes. - 1 graph file: `data/context-graph.json` with nodes, edges, `built_at`, sources and `sha256` of the sorted node ids. - 1 builder `scripts/context-graph.mjs` with `--build`, `--json`, `--check` and `--out`. - 1 freshness step in `scripts/check-all.mjs` that fails on an old file or a hash mismatch. - 3 read-only queries in `scripts/context-query.mjs`: `--about`, `--neighbors` and `--stale`. - 1 Context panel on the Pages dashboard that reads the graph file at build time with no new fetch. - 1 feature row for the context graph from `node scripts/feature-map.mjs --json`. FINISH WHEN: `node scripts/context-graph.mjs --check && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 716 baseline.",
       "path": "GOAL.md",
-      "updated_at": "2026-12-21T08:11:49.430Z"
+      "updated_at": "2026-12-21T08:47:12.313Z"
     },
     {
       "id": "goal:t3",
@@ -693,7 +772,16 @@
       "summary": "Find what needs attention each morning and write a short brief. The radar finds at least 18 of 20 planted problems with at most 2 false alarms. The brief is ready before 7:30 AM Chicago.",
       "text": "T3: Radar and briefs Goal number: T3 Goal: Find what needs attention each morning and write a short brief. The radar finds at least 18 of 20 planted problems with at most 2 false alarms. The brief is ready before 7:30 AM Chicago. Numbers to reach: - 10 signal kinds in `scripts/radar.mjs`, each a small pure function. - 20 planted problems in `test/fixtures/radar/` across at least 6 kinds, with an answer key `expected.json`. - 1 score command `node scripts/check-radar.mjs` and `node scripts/finish-check-radar.mjs` that exits 0 only when TP is 18 or more out of 20 and FP is 2 or less. - 1 brief builder `scripts/brief.mjs` with top 5 items, 3 items that can wait, a repo for each item and a next command or link. The markdown brief is at most 40 lines. - 1 schedule `.github/workflows/brief.yml` with cron `30 12 * * *` (6:30 AM Chicago in winter) and `workflow_dispatch`. It commits only on the scheduled run and exits 0 with no commit when nothing changed. - 1 Today panel on the Pages dashboard that reads `data/brief.json` and hides when the file is missing. - 1 timing test that fails when a fixture scan takes more than 20 seconds. - 1 feature row for the radar and brief from `node scripts/feature-map.mjs --json`. FINISH WHEN: `node scripts/finish-check-radar.mjs && node scripts/brief.mjs --build && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 722 baseline.",
       "path": "GOAL.md",
-      "updated_at": "2026-12-21T08:11:49.430Z"
+      "updated_at": "2026-12-21T08:47:12.313Z"
+    },
+    {
+      "id": "goal:t4",
+      "type": "goal",
+      "title": "T4: Task intake from issues",
+      "summary": "Read one issue in projects-hq with the label `buffy:task`, check that it is safe, and put it in one queue. TITAN lists it in the brief with a plan next to other work. Nothing runs on its own.",
+      "text": "T4: Task intake from issues Goal number: T4 Goal: Read one issue in projects-hq with the label `buffy:task`, check that it is safe, and put it in one queue. TITAN lists it in the brief with a plan next to other work. Nothing runs on its own. Numbers to reach: - 1 intake parser `scripts/intake.mjs` with `--payload <file>`, `--json`, `--out <path>` and `--push` off by default. - 1 owner list `config/intake-allow.json` with logins only and no emails. - 1 queue file `data/task-queue.json` with valid JSON sorted by deadline then id and the same sha256 on two runs with the same input. - 12 scored fixture cases in `test/fixtures/intake/` with 6 accepted and 6 refused, one for each refusal reason, plus 1 PR payload and 1 closed issue that are ignored, and an answer key `expected.json`. - 1 score command `node scripts/check-intake.mjs` and `node scripts/finish-check-intake.mjs` that print case, expected state and actual state and exit 0 only when all 12 match and no private string leaks. - 1 brief join in `scripts/brief.mjs` with queued tasks first when a deadline is within 14 days and a separate short `Refused tasks` block. The brief stays at 40 lines or less. - 1 read path `scripts/intake-fetch.mjs` with dry run by default and `--repos`. It reads open issues and writes a payload file only when the switch and token allow it. - 1 default-off switch `TITAN_ENABLE_TASK_INTAKE` read through the existing switch reader. - 1 intake rules doc `docs/intake-rules.md` with one fake example for…",
+      "path": "GOAL.md",
+      "updated_at": "2026-12-21T08:47:12.313Z"
     },
     {
       "id": "project:titan-runner",
@@ -723,12 +811,12 @@
       "type": "belongs_to"
     },
     {
-      "from": "decision:build-0137445c0be8",
+      "from": "decision:build-0781bc1a90bb",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
     {
-      "from": "decision:build-0781bc1a90bb",
+      "from": "decision:build-07c3f194e464",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -744,6 +832,26 @@
     },
     {
       "from": "decision:build-0a48b0450444",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-16afbb7552e4",
+      "to": "doc:docs/FEATURE-MAP.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-16afbb7552e4",
+      "to": "doc:docs/TITAN-STATE.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-16afbb7552e4",
+      "to": "doc:docs/intake-rules.md",
+      "type": "mentions"
+    },
+    {
+      "from": "decision:build-16afbb7552e4",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -768,7 +876,17 @@
       "type": "belongs_to"
     },
     {
+      "from": "decision:build-4512adbdafdc",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
       "from": "decision:build-4908e92c2741",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-49b4bd7178cb",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -789,6 +907,11 @@
     },
     {
       "from": "decision:build-7e24c0c188e1",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-7f1a1b9fc4fb",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -848,7 +971,17 @@
       "type": "belongs_to"
     },
     {
+      "from": "decision:build-b51e0e627a30",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
       "from": "decision:build-b663de3a6334",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-b7ce77499b76",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -884,6 +1017,11 @@
     },
     {
       "from": "decision:build-dec40ae649a9",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "decision:build-e4a6043f9b14",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -1213,6 +1351,11 @@
       "type": "belongs_to"
     },
     {
+      "from": "doc:docs/intake-rules.md",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
       "from": "doc:docs/runner-upgrade/AS_FOUND.md",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
@@ -1524,11 +1667,6 @@
     },
     {
       "from": "goal:t3",
-      "to": "decision:build-0137445c0be8",
-      "type": "decided_by"
-    },
-    {
-      "from": "goal:t3",
       "to": "decision:build-0a48b0450444",
       "type": "decided_by"
     },
@@ -1540,6 +1678,11 @@
     {
       "from": "goal:t3",
       "to": "decision:build-7e24c0c188e1",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t3",
+      "to": "decision:build-7f1a1b9fc4fb",
       "type": "decided_by"
     },
     {
@@ -1564,6 +1707,51 @@
     },
     {
       "from": "goal:t3",
+      "to": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "belongs_to"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-07c3f194e464",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-16afbb7552e4",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-4512adbdafdc",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-49b4bd7178cb",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-b51e0e627a30",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-b7ce77499b76",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "decision:build-e4a6043f9b14",
+      "type": "decided_by"
+    },
+    {
+      "from": "goal:t4",
+      "to": "doc:docs/intake-rules.md",
+      "type": "mentions"
+    },
+    {
+      "from": "goal:t4",
       "to": "repo:shreyas-tech7/TITAN-Runner",
       "type": "belongs_to"
     },
@@ -1605,6 +1793,7 @@
     "docs/handoff/after-secrets.md",
     "docs/handoff/cowork-1.md",
     "docs/handoff/cowork-2.md",
+    "docs/intake-rules.md",
     "docs/runner-upgrade/AS_FOUND.md",
     "docs/runner-upgrade/DECISIONS.md",
     "docs/runner-upgrade/PROGRESS.md",
@@ -1619,5 +1808,5 @@
     "docs/waves/WAVE12_PROGRESS.md",
     "docs/waves/WAVE12_REPORT.md"
   ],
-  "sha256": "4d12510c0da09c685121ffbbe953240cf7bbaee1a3f4465677e1e2e2620956a8"
+  "sha256": "3da66f62f30c98d09cfa14f15e020b1dac265f6afb29b96af848236b8da3d251"
 }

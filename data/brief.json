@@ -1,15 +1,19 @@
 {
   "contract": "1",
-  "built_at": "2026-12-21T12:00:00.000Z",
-  "now": "2026-12-21T12:00:00.000Z",
+  "built_at": "2026-12-21T09:03:54.227Z",
+  "now": "2026-12-21T09:03:54.227Z",
   "date": "2026-12-21",
   "scan_seconds": 0.266,
   "counts": {
     "signals": 41,
     "ranked": 41,
     "top": 5,
-    "wait": 3
+    "wait": 3,
+    "queued": 0,
+    "refused": 0
   },
+  "queued": [],
+  "refused": [],
   "top": [
     {
       "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/CONFIG.md",

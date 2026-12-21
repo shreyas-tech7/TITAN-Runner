@@ -1,5 +1,48 @@
 # GOAL.md
 
+## T4: Task intake from issues
+
+Goal number: T4
+
+Goal: Read one issue in projects-hq with the label `buffy:task`, check that it is safe, and put it in one queue. TITAN lists it in the brief with a plan next to other work. Nothing runs on its own.
+
+Numbers to reach:
+- 1 intake parser `scripts/intake.mjs` with `--payload <file>`, `--json`, `--out <path>` and `--push` off by default.
+- 1 owner list `config/intake-allow.json` with logins only and no emails.
+- 1 queue file `data/task-queue.json` with valid JSON sorted by deadline then id and the same sha256 on two runs with the same input.
+- 12 scored fixture cases in `test/fixtures/intake/` with 6 accepted and 6 refused, one for each refusal reason, plus 1 PR payload and 1 closed issue that are ignored, and an answer key `expected.json`.
+- 1 score command `node scripts/check-intake.mjs` and `node scripts/finish-check-intake.mjs` that print case, expected state and actual state and exit 0 only when all 12 match and no private string leaks.
+- 1 brief join in `scripts/brief.mjs` with queued tasks first when a deadline is within 14 days and a separate short `Refused tasks` block. The brief stays at 40 lines or less.
+- 1 read path `scripts/intake-fetch.mjs` with dry run by default and `--repos`. It reads open issues and writes a payload file only when the switch and token allow it.
+- 1 default-off switch `TITAN_ENABLE_TASK_INTAKE` read through the existing switch reader.
+- 1 intake rules doc `docs/intake-rules.md` with one fake example for each refusal reason.
+- 1 feature row for task intake from `node scripts/feature-map.mjs --json`.
+
+FINISH WHEN: `node scripts/finish-check-intake.mjs && node scripts/brief.mjs --build && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 734 baseline.
+
+## Checks
+
+- `node scripts/finish-check-intake.mjs` prints all 12 cases and exits 0 only when all 12 match and no refused payload leaks a private string.
+- The parser refuses a missing label, a non-owner author, a missing `done when`, a missing goal, a repo off the allow list and private data.
+- The parser ignores a PR, a draft issue, a closed issue and an edit with no title change.
+- The same issue twice gives one queue item, updated in place. Two queue builds with the same input give the same sha256.
+- The queue file is sorted by `deadline` then `id`.
+- The brief lists queued tasks first when a deadline is within 14 days and has a separate short `Refused tasks` block. It stays at 40 lines or less.
+- `scripts/intake-fetch.mjs` stops with one line when `TITAN_ENABLE_TASK_INTAKE` is off or `GITHUB_TOKEN` is missing. It writes nothing and exits 0.
+- `scripts/intake-fetch.mjs` never writes, comments on, labels or closes an issue.
+- `config/allow.json` is unchanged. `config/intake-allow.json` holds logins only, never emails.
+- `node scripts/check-all.mjs` exits 0 with real counts against the 734 root and 318 worker baselines.
+- `node scripts/feature-map.mjs --json` exits 0 and every number in `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` comes from that output.
+- Security gate on changed files: gitleaks, osv-scanner and semgrep with 0 new Critical or High findings. No secret in a file and no gitleaks ignore added for a fixture.
+- Hostile judge scores every rubric check yes with the prompt "Assume flaws exist. Grade each check yes or no with one line of evidence. No partial credit."
+
+## Stop rules
+
+- The same error 3 times: write the item in FOOTGUNS.md and HANDOVER.md, stop the milestone, and report.
+- A usage limit stops the work: write HANDOVER.md with the exact next step and push.
+- A judge "no" after 2 re-judge rounds: write the open item in FOOTGUNS.md and HANDOVER.md, leave the PR open, and report.
+- Never weaken a check or lower the intake bar. Never merge with a red or missing check. Never force push. Never change repo settings, visibility, Pages, Actions, or branch protection. Never delete an issue, a release, or a branch not created in this run. Never spend money.
+
 ## T3: Radar and briefs
 
 Goal number: T3

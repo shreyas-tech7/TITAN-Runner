@@ -6,8 +6,8 @@ The script scans the repo for each code file and symbol. It checks that the proo
 
 Counts from the JSON output:
 
-- Rows: 13
-- Works: 12
+- Rows: 14
+- Works: 13
 - Broken: 0
 - Untested: 1
 
@@ -27,4 +27,5 @@ A row whose proof cannot run goes to untested with the exact reason in the last 
 | works | Safety rules and Reviewer Gate | Classifies every action, applies the safety rules and the autonomy level, and asks a model to judge actions that are not obviously safe. It gates every GitHub write. | `src/policy/engine.js` (`decide`), `src/reviewer/reviewer.js` (`reviewAction`) | `test/policy-engine.test.js` (test) | |
 | works | Provider canary | Runs nightly and by hand. Sends one fixed task to each provider of the catalog, records healthy, degraded, down, or not_configured, and writes state/ops/health.json for the router and the Ops page. | `scripts/ops-canary.mjs` (`runCanary`), `.github/workflows/ops-canary.yml` (`ops-canary`) | `test/ops-canary.test.js` (test) | |
 | works | Radar scan | Scans allowed repos for 10 signal kinds, scores 20 planted fixture problems with at least 18 true positives and at most 2 false alarms, builds the daily brief with top 5 items and 3 that can wait, runs a scheduled brief workflow and shows a Today panel on the dashboard. | `scripts/radar.mjs` (`scanAll`), `scripts/brief.mjs` (`buildBrief`), `.github/workflows/brief.yml` (`Morning brief`), `dashboard/components/TodayPanel.tsx` (`TodayPanel`) | `test/radar-brief.test.js` (test) | |
+| works | Task intake from issues | Reads one issue with the label buffy:task from projects-hq, checks the owner list, the repo allow list, the required fields and private data, ignores PRs, drafts, closed issues and edits with no title change, and updates one stable queue. The brief lists queued and refused tasks. The fetch path is read only and stays off by default. | `scripts/intake.mjs` (`evaluateIssue`), `scripts/intake-fetch.mjs` (`fetchIssues`), `scripts/check-intake.mjs` (`runIntakeCheck`), `scripts/brief.mjs` (`queuedForBrief`) | `test/intake.test.js` (test) | |
 | untested | System memory (lessons) | Stores lessons from failed or slow sub-agent tasks in D1 system_memory, writes an audit row, prepends lessons to new task briefs, and shows them in the dashboard. The 6-hour meta-agent queues the analysis tasks. | `worker/src/legacy.js` (`handleInternalSystemMemory`), `worker/src/meta-agent.js` (`runMetaAgent`), `scripts/run-subagent-task.mjs` (`maybeRecordSystemMemory`) | `worker/test/telegram-router-mcp.test.mjs` (test) | No test calls POST /internal/system-memory or runMetaAgent. Only the titan_lessons read is tested. |

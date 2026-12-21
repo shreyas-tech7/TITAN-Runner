@@ -1,0 +1,123 @@
+{
+  "contract": "1",
+  "cases": [
+    {
+      "file": "case01_accept_min.json",
+      "case": "case01 accept with deadline",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9001,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case02_accept_no_deadline.json",
+      "case": "case02 accept without deadline",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9002,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case03_accept_rest_array.json",
+      "case": "case03 accept REST array with deadline",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9003,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case04_accept_edit_title.json",
+      "case": "case04 accept edit with new title",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9004,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case05_accept_multi_step.json",
+      "case": "case05 accept multiple done when lines",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9005,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case06_accept_map.json",
+      "case": "case06 accept map refresh",
+      "expected_state": "queued",
+      "expected_reason": null,
+      "issue_number": 9006,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case07_refuse_no_label.json",
+      "case": "case07 refuse no_buffy_label",
+      "expected_state": "refused",
+      "expected_reason": "no_buffy_label",
+      "issue_number": 9007,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case08_refuse_no_owner.json",
+      "case": "case08 refuse no_owner_author",
+      "expected_state": "refused",
+      "expected_reason": "no_owner_author",
+      "issue_number": 9008,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case09_refuse_no_done_when.json",
+      "case": "case09 refuse no_done_when",
+      "expected_state": "refused",
+      "expected_reason": "no_done_when",
+      "issue_number": 9009,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case10_refuse_repo.json",
+      "case": "case10 refuse repo_not_allowed",
+      "expected_state": "refused",
+      "expected_reason": "repo_not_allowed",
+      "issue_number": 9010,
+      "repo": "stranger/private-repo"
+    },
+    {
+      "file": "case11_refuse_no_goal.json",
+      "case": "case11 refuse no_goal",
+      "expected_state": "refused",
+      "expected_reason": "no_goal",
+      "issue_number": 9011,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case12_refuse_private.json",
+      "case": "case12 refuse private_data",
+      "expected_state": "refused",
+      "expected_reason": "private_data",
+      "issue_number": 9012,
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "private_forbidden": [
+        "fake.person\u0040example.invalid"
+      ]
+    }
+  ],
+  "ignored": [
+    {
+      "file": "case13_ignore_pr.json",
+      "case": "case13 ignore pull request",
+      "expected_state": "ignored",
+      "expected_reason": "pull_request",
+      "issue_number": 9013,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "file": "case14_ignore_closed.json",
+      "case": "case14 ignore closed issue",
+      "expected_state": "ignored",
+      "expected_reason": "closed_issue",
+      "issue_number": 9014,
+      "repo": "shreyas-tech7/TITAN-Runner"
+    }
+  ],
+  "total": 12
+}

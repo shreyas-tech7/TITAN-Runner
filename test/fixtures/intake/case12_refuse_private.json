@@ -1,0 +1,18 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 9012,
+    "title": "Private data task",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: This sample holds a fake email address.\ndone when:\n- Write to fake.person\u0040example.invalid before close.\ndeadline: 2026-12-24\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}

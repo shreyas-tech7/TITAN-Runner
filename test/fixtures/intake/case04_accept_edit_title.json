@@ -1,0 +1,23 @@
+{
+  "action": "edited",
+  "changes": {
+    "title": {
+      "from": "Old brief title"
+    }
+  },
+  "issue": {
+    "number": 9004,
+    "title": "New brief title",
+    "body": "repo: shreyas-tech7/TITAN-Runner\ngoal: Make the brief sample smaller.\ndone when:\n- The brief stays under 40 lines.\ndeadline: 2027-01-05\n",
+    "state": "open",
+    "labels": [
+      {
+        "name": "buffy:task"
+      }
+    ],
+    "user": {
+      "login": "shreyas-tech7"
+    },
+    "created_at": "2026-12-21T09:00:00Z"
+  }
+}
