@@ -7,9 +7,9 @@ The script scans the repo for each code file and symbol. It checks that the proo
 Counts from the JSON output:
 
 - Rows: 13
-- Works: 11
+- Works: 12
 - Broken: 0
-- Untested: 2
+- Untested: 1
 
 A row whose proof cannot run goes to untested with the exact reason in the last column.
 
@@ -26,5 +26,5 @@ A row whose proof cannot run goes to untested with the exact reason in the last 
 | works | Context graph | Builds a deterministic graph of allowed repos, open issues, open PRs, docs, decisions and goals into data/context-graph.json. It checks freshness, answers read-only queries and shows a Context panel on the dashboard. | `scripts/context-graph.mjs` (`buildContextGraph`), `scripts/context-query.mjs` (`queryAbout`), `dashboard/components/ContextPanel.tsx` (`ContextPanel`), `dashboard/lib/contextView.ts` (`topConnected`) | `test/context-graph.test.js` (test) | |
 | works | Safety rules and Reviewer Gate | Classifies every action, applies the safety rules and the autonomy level, and asks a model to judge actions that are not obviously safe. It gates every GitHub write. | `src/policy/engine.js` (`decide`), `src/reviewer/reviewer.js` (`reviewAction`) | `test/policy-engine.test.js` (test) | |
 | works | Provider canary | Runs nightly and by hand. Sends one fixed task to each provider of the catalog, records healthy, degraded, down, or not_configured, and writes state/ops/health.json for the router and the Ops page. | `scripts/ops-canary.mjs` (`runCanary`), `.github/workflows/ops-canary.yml` (`ops-canary`) | `test/ops-canary.test.js` (test) | |
-| untested | Radar scan | The milestone names a radar scan. No radar feature exists in this repo. The nearest scanner is scripts/scan-issues.mjs, which scans Issue and pull request text for secrets with gitleaks. It is not a radar. | `scripts/scan-issues.mjs` (`collectTexts`) | `test/scan-issues.test.js` (test) | No radar feature exists in the repo. Only the issue text secret scan (scan-issues.mjs) is present. |
+| works | Radar scan | Scans allowed repos for 10 signal kinds, scores 20 planted fixture problems with at least 18 true positives and at most 2 false alarms, builds the daily brief with top 5 items and 3 that can wait, runs a scheduled brief workflow and shows a Today panel on the dashboard. | `scripts/radar.mjs` (`scanAll`), `scripts/brief.mjs` (`buildBrief`), `.github/workflows/brief.yml` (`Morning brief`), `dashboard/components/TodayPanel.tsx` (`TodayPanel`) | `test/radar-brief.test.js` (test) | |
 | untested | System memory (lessons) | Stores lessons from failed or slow sub-agent tasks in D1 system_memory, writes an audit row, prepends lessons to new task briefs, and shows them in the dashboard. The 6-hour meta-agent queues the analysis tasks. | `worker/src/legacy.js` (`handleInternalSystemMemory`), `worker/src/meta-agent.js` (`runMetaAgent`), `scripts/run-subagent-task.mjs` (`maybeRecordSystemMemory`) | `worker/test/telegram-router-mcp.test.mjs` (test) | No test calls POST /internal/system-memory or runMetaAgent. Only the titan_lessons read is tested. |

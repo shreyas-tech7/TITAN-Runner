@@ -1,0 +1,51 @@
+{
+  "contract": "1",
+  "built_at": "2026-12-21T12:00:00Z",
+  "sha256": "fixture-graph",
+  "sources": [],
+  "nodes": [
+    {
+      "id": "repo:shreyas-tech7/TITAN-Runner",
+      "type": "repo",
+      "title": "shreyas-tech7/TITAN-Runner",
+      "summary": "Allowed repo",
+      "updated_at": "2026-12-21T12:00:00Z"
+    },
+    {
+      "id": "doc:docs/OLD.md",
+      "type": "doc",
+      "title": "Old guide",
+      "summary": "Old guide",
+      "path": "docs/OLD.md",
+      "updated_at": "2026-12-01T00:00:00Z",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "decision:D-900",
+      "type": "decision",
+      "title": "D-900: Old decision",
+      "summary": "Old decision",
+      "path": "DECISIONS.md",
+      "updated_at": "2026-12-02T00:00:00Z",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "doc:docs/FRESH.md",
+      "type": "doc",
+      "title": "Fresh guide",
+      "summary": "Fresh guide",
+      "path": "docs/FRESH.md",
+      "updated_at": "2026-12-21T12:00:00Z",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    },
+    {
+      "id": "issue:shreyas-tech7/TITAN-Runner#204",
+      "type": "issue",
+      "title": "Fresh issue",
+      "summary": "Fresh issue",
+      "updated_at": "2026-12-20T12:00:00Z",
+      "repo": "shreyas-tech7/TITAN-Runner"
+    }
+  ],
+  "edges": []
+}

@@ -15,7 +15,9 @@ import ProviderHealthStrip from "@/components/ProviderHealthStrip";
 import PrPanel from "@/components/PrPanel";
 import SafetyResearchPanel from "@/components/SafetyResearchPanel";
 import ContextPanel from "@/components/ContextPanel";
+import TodayPanel from "@/components/TodayPanel";
 import type { ContextGraph } from "@/lib/contextView";
+import type { MorningBrief } from "@/lib/briefView";
 import TaskDetailDrawer from "@/components/TaskDetailDrawer";
 import NewTaskModal from "@/components/NewTaskModal";
 import SettingsPanel from "@/components/SettingsPanel";
@@ -123,7 +125,7 @@ function WorkerScopedPanels({
   );
 }
 
-export default function DashboardPageClient({ contextGraph }: { contextGraph: ContextGraph | null }) {
+export default function DashboardPageClient({ contextGraph, brief }: { contextGraph: ContextGraph | null; brief: MorningBrief | null }) {
   const heartbeat = usePolledJson<HeartbeatState>("state/heartbeat.json", 20_000);
   const tasks = usePolledJson<TasksState>("state/tasks.json", 20_000);
   const providers = usePolledJson<ProvidersState>("state/providers.json", 60_000);
@@ -355,6 +357,8 @@ export default function DashboardPageClient({ contextGraph }: { contextGraph: Co
             <RunHistorySection tasks={filteredTasks} onSelectTask={setSelectedTaskId} />
 
             <SafetyResearchPanel />
+
+            <TodayPanel brief={brief} />
 
             <ContextPanel graph={contextGraph} />
 

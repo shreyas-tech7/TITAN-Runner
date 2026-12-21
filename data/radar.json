@@ -1,0 +1,586 @@
+{
+  "contract": "1",
+  "generated_at": "2026-12-21T12:00:00.000Z",
+  "now": "2026-12-21T12:00:00.000Z",
+  "repos": [
+    "shreyas-tech7/TITAN-Runner"
+  ],
+  "refused": [],
+  "scan_seconds": 0.266,
+  "signals": [
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/CONFIG.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/CONFIG.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/CONFIG.md",
+      "evidence": {
+        "node_id": "doc:docs/CONFIG.md",
+        "path": "docs/CONFIG.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/CONNECTORS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/CONNECTORS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/CONNECTORS.md",
+      "evidence": {
+        "node_id": "doc:docs/CONNECTORS.md",
+        "path": "docs/CONNECTORS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/CONTEXT-GRAPH.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/CONTEXT-GRAPH.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/CONTEXT-GRAPH.md",
+      "evidence": {
+        "node_id": "doc:docs/CONTEXT-GRAPH.md",
+        "path": "docs/CONTEXT-GRAPH.md",
+        "updated_at": "2026-12-21T08:18:12.698Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/CONTRACT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/CONTRACT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/CONTRACT.md",
+      "evidence": {
+        "node_id": "doc:docs/CONTRACT.md",
+        "path": "docs/CONTRACT.md",
+        "updated_at": "2026-12-21T06:52:35.251Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/DAILY_ASSISTANT_PROGRESS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/DAILY_ASSISTANT_PROGRESS.md",
+      "evidence": {
+        "node_id": "doc:docs/DAILY_ASSISTANT_PROGRESS.md",
+        "path": "docs/DAILY_ASSISTANT_PROGRESS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/DAILY_ASSISTANT_REPORT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/DAILY_ASSISTANT_REPORT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/DAILY_ASSISTANT_REPORT.md",
+      "evidence": {
+        "node_id": "doc:docs/DAILY_ASSISTANT_REPORT.md",
+        "path": "docs/DAILY_ASSISTANT_REPORT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/DAILY_ASSISTANT_STATE.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/DAILY_ASSISTANT_STATE.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/DAILY_ASSISTANT_STATE.md",
+      "evidence": {
+        "node_id": "doc:docs/DAILY_ASSISTANT_STATE.md",
+        "path": "docs/DAILY_ASSISTANT_STATE.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/DATA_CONTRACT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/DATA_CONTRACT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/DATA_CONTRACT.md",
+      "evidence": {
+        "node_id": "doc:docs/DATA_CONTRACT.md",
+        "path": "docs/DATA_CONTRACT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/FEATURE-MAP.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/FEATURE-MAP.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/FEATURE-MAP.md",
+      "evidence": {
+        "node_id": "doc:docs/FEATURE-MAP.md",
+        "path": "docs/FEATURE-MAP.md",
+        "updated_at": "2026-12-21T08:20:12.676Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/GODS-EYE-VIEW.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/GODS-EYE-VIEW.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/GODS-EYE-VIEW.md",
+      "evidence": {
+        "node_id": "doc:docs/GODS-EYE-VIEW.md",
+        "path": "docs/GODS-EYE-VIEW.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/HEALTH.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/HEALTH.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/HEALTH.md",
+      "evidence": {
+        "node_id": "doc:docs/HEALTH.md",
+        "path": "docs/HEALTH.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/HUD.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/HUD.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/HUD.md",
+      "evidence": {
+        "node_id": "doc:docs/HUD.md",
+        "path": "docs/HUD.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/KEYS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/KEYS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/KEYS.md",
+      "evidence": {
+        "node_id": "doc:docs/KEYS.md",
+        "path": "docs/KEYS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/MCP.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/MCP.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/MCP.md",
+      "evidence": {
+        "node_id": "doc:docs/MCP.md",
+        "path": "docs/MCP.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/OPS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/OPS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/OPS.md",
+      "evidence": {
+        "node_id": "doc:docs/OPS.md",
+        "path": "docs/OPS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/PRIVACY.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/PRIVACY.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/PRIVACY.md",
+      "evidence": {
+        "node_id": "doc:docs/PRIVACY.md",
+        "path": "docs/PRIVACY.md",
+        "updated_at": "2026-12-21T07:49:05.152Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/RUNBOOK.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/RUNBOOK.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/RUNBOOK.md",
+      "evidence": {
+        "node_id": "doc:docs/RUNBOOK.md",
+        "path": "docs/RUNBOOK.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/RUNTIME.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/RUNTIME.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/RUNTIME.md",
+      "evidence": {
+        "node_id": "doc:docs/RUNTIME.md",
+        "path": "docs/RUNTIME.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/SAFETY.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/SAFETY.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/SAFETY.md",
+      "evidence": {
+        "node_id": "doc:docs/SAFETY.md",
+        "path": "docs/SAFETY.md",
+        "updated_at": "2026-12-21T07:36:12.041Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/SECURITY-WAVE11.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/SECURITY-WAVE11.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/SECURITY-WAVE11.md",
+      "evidence": {
+        "node_id": "doc:docs/SECURITY-WAVE11.md",
+        "path": "docs/SECURITY-WAVE11.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/SECURITY.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/SECURITY.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/SECURITY.md",
+      "evidence": {
+        "node_id": "doc:docs/SECURITY.md",
+        "path": "docs/SECURITY.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/STE.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/STE.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/STE.md",
+      "evidence": {
+        "node_id": "doc:docs/STE.md",
+        "path": "docs/STE.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/TITAN-STATE.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/TITAN-STATE.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/TITAN-STATE.md",
+      "evidence": {
+        "node_id": "doc:docs/TITAN-STATE.md",
+        "path": "docs/TITAN-STATE.md",
+        "updated_at": "2026-12-21T08:20:37.516Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/ZAPIER_MAKE.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/ZAPIER_MAKE.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/ZAPIER_MAKE.md",
+      "evidence": {
+        "node_id": "doc:docs/ZAPIER_MAKE.md",
+        "path": "docs/ZAPIER_MAKE.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/handoff/NEXT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/handoff/NEXT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/handoff/NEXT.md",
+      "evidence": {
+        "node_id": "doc:docs/handoff/NEXT.md",
+        "path": "docs/handoff/NEXT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/handoff/after-secrets.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/handoff/after-secrets.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/handoff/after-secrets.md",
+      "evidence": {
+        "node_id": "doc:docs/handoff/after-secrets.md",
+        "path": "docs/handoff/after-secrets.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/handoff/cowork-1.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/handoff/cowork-1.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/handoff/cowork-1.md",
+      "evidence": {
+        "node_id": "doc:docs/handoff/cowork-1.md",
+        "path": "docs/handoff/cowork-1.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/handoff/cowork-2.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/handoff/cowork-2.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/handoff/cowork-2.md",
+      "evidence": {
+        "node_id": "doc:docs/handoff/cowork-2.md",
+        "path": "docs/handoff/cowork-2.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/AS_FOUND.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/AS_FOUND.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/AS_FOUND.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/AS_FOUND.md",
+        "path": "docs/runner-upgrade/AS_FOUND.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/DECISIONS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/DECISIONS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/DECISIONS.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/DECISIONS.md",
+        "path": "docs/runner-upgrade/DECISIONS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/PROGRESS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/PROGRESS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/PROGRESS.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/PROGRESS.md",
+        "path": "docs/runner-upgrade/PROGRESS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/REPORT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/REPORT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/REPORT.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/REPORT.md",
+        "path": "docs/runner-upgrade/REPORT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/ROLLOUT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/ROLLOUT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/ROLLOUT.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/ROLLOUT.md",
+        "path": "docs/runner-upgrade/ROLLOUT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/STRATEGY.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/STRATEGY.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/STRATEGY.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/STRATEGY.md",
+        "path": "docs/runner-upgrade/STRATEGY.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/runner-upgrade/THREAT_MODEL.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/runner-upgrade/THREAT_MODEL.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/runner-upgrade/THREAT_MODEL.md",
+      "evidence": {
+        "node_id": "doc:docs/runner-upgrade/THREAT_MODEL.md",
+        "path": "docs/runner-upgrade/THREAT_MODEL.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_AS_FOUND.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_AS_FOUND.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_AS_FOUND.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_AS_FOUND.md",
+        "path": "docs/waves/WAVE12_AS_FOUND.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_BACKLOG.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_BACKLOG.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_BACKLOG.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_BACKLOG.md",
+        "path": "docs/waves/WAVE12_BACKLOG.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_BRIEF.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_BRIEF.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_BRIEF.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_BRIEF.md",
+        "path": "docs/waves/WAVE12_BRIEF.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_HANDOFF.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_HANDOFF.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_HANDOFF.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_HANDOFF.md",
+        "path": "docs/waves/WAVE12_HANDOFF.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_PROGRESS.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_PROGRESS.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_PROGRESS.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_PROGRESS.md",
+        "path": "docs/waves/WAVE12_PROGRESS.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    },
+    {
+      "id": "stale:shreyas-tech7/TITAN-Runner:doc:docs/waves/WAVE12_REPORT.md",
+      "kind": "stale-doc",
+      "repo": "shreyas-tech7/TITAN-Runner",
+      "subject": "docs/waves/WAVE12_REPORT.md is older than the newest change",
+      "severity": 2,
+      "why": "The context graph marks this doc or decision older than the newest changed node.",
+      "fix_hint": "Run: node scripts/context-graph.mjs --build after you edit docs/waves/WAVE12_REPORT.md",
+      "evidence": {
+        "node_id": "doc:docs/waves/WAVE12_REPORT.md",
+        "path": "docs/waves/WAVE12_REPORT.md",
+        "updated_at": "2026-12-21T03:09:38.000Z"
+      }
+    }
+  ]
+}

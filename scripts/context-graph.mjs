@@ -94,8 +94,11 @@ function walkMarkdown(dir, root, out = []) {
   }
   for (const entry of entries.sort((a, b) => byString(a.name, b.name))) {
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) walkMarkdown(full, root, out);
-    else if (entry.isFile() && entry.name.endsWith('.md')) out.push(relative(root, full).replace(/\\/g, '/'));
+    const rel = relative(root, full).replace(/\\/g, '/');
+    if (entry.isDirectory()) {
+      if (rel === 'docs/briefs') continue;
+      walkMarkdown(full, root, out);
+    } else if (entry.isFile() && entry.name.endsWith('.md')) out.push(rel);
   }
   return out;
 }

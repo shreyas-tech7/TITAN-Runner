@@ -1,5 +1,44 @@
 # GOAL.md
 
+## T3: Radar and briefs
+
+Goal number: T3
+
+Goal: Find what needs attention each morning and write a short brief. The radar finds at least 18 of 20 planted problems with at most 2 false alarms. The brief is ready before 7:30 AM Chicago.
+
+Numbers to reach:
+- 10 signal kinds in `scripts/radar.mjs`, each a small pure function.
+- 20 planted problems in `test/fixtures/radar/` across at least 6 kinds, with an answer key `expected.json`.
+- 1 score command `node scripts/check-radar.mjs` and `node scripts/finish-check-radar.mjs` that exits 0 only when TP is 18 or more out of 20 and FP is 2 or less.
+- 1 brief builder `scripts/brief.mjs` with top 5 items, 3 items that can wait, a repo for each item and a next command or link. The markdown brief is at most 40 lines.
+- 1 schedule `.github/workflows/brief.yml` with cron `30 12 * * *` (6:30 AM Chicago in winter) and `workflow_dispatch`. It commits only on the scheduled run and exits 0 with no commit when nothing changed.
+- 1 Today panel on the Pages dashboard that reads `data/brief.json` and hides when the file is missing.
+- 1 timing test that fails when a fixture scan takes more than 20 seconds.
+- 1 feature row for the radar and brief from `node scripts/feature-map.mjs --json`.
+
+FINISH WHEN: `node scripts/finish-check-radar.mjs && node scripts/brief.mjs --build && node scripts/check-all.mjs` exits 0 and `npm test` exits 0 with 0 fail and a pass count above the 722 baseline.
+
+## Checks
+
+- `node scripts/finish-check-radar.mjs` prints the TP, FP and FN table and exits 0 only when TP is 18 or more and FP is 2 or less.
+- The fixture scan finishes in less than 20 seconds.
+- `node scripts/brief.mjs --build` writes `data/brief.json` and `docs/briefs/<YYYY-MM-DD>.md`. The markdown file is at most 40 lines and every item has evidence.
+- The brief workflow has cron hour 12 and minute 30, uses the repo action pins, and commits only on schedule.
+- The Today panel reads `data/brief.json` and shows nothing when the file is missing.
+- Radar reads only repos on the allow list. A repo off the list is refused with one log line.
+- `data/brief.json` holds the real scan seconds for the owner repos.
+- `node scripts/check-all.mjs` exits 0 with real counts against the 722 root and 318 worker baselines.
+- `node scripts/feature-map.mjs --json` exits 0 and every number in `docs/FEATURE-MAP.md` and `docs/TITAN-STATE.md` comes from that output.
+- Security gate on changed files: gitleaks, osv-scanner and semgrep with 0 new Critical or High findings. No secret in a file.
+- Hostile judge scores every rubric check yes with the prompt "Assume flaws exist. Grade each check yes or no with one line of evidence. No partial credit."
+
+## Stop rules
+
+- The same error 3 times: write the item in FOOTGUNS.md and HANDOVER.md, stop the milestone, and report.
+- A usage limit stops the work: write HANDOVER.md with the exact next step and push.
+- A judge "no" after 2 re-judge rounds: write the open item in FOOTGUNS.md and HANDOVER.md, leave the PR open, and report.
+- Never weaken a check or lower the 18 of 20 bar. Never merge with a red or missing check. Never force push. Never change repo settings, visibility, Pages, Actions, or branch protection. Never delete an issue, a release, or a branch not created in this run. Never spend money.
+
 ## T2: Context graph
 
 Goal number: T2
