@@ -1,9 +1,9 @@
 {
   "contract": "1",
-  "built_at": "2026-12-24T19:02:22.881Z",
-  "now": "2026-12-24T19:02:22.881Z",
-  "date": "2026-12-24",
-  "scan_seconds": 0.236,
+  "built_at": "2026-12-25T18:53:52.651Z",
+  "now": "2026-12-25T18:53:52.651Z",
+  "date": "2026-12-25",
+  "scan_seconds": 0.192,
   "counts": {
     "signals": 91,
     "ranked": 91,
@@ -19,15 +19,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#15",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #15 has no owner reply for 94 days",
+      "subject": "Issue #15 has no owner reply for 95 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 94 days.",
+      "why": "The issue has no owner reply or activity for 95 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/15",
       "evidence": {
         "number": 15,
         "title": "TITAN-Runner weekly digest — 2026-09-21",
         "last_activity_at": "2026-09-21T17:50:28.000Z",
-        "age_days": 94
+        "age_days": 95
       },
       "deadline_days": null,
       "context": null
@@ -36,15 +36,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#16",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #16 has no owner reply for 86 days",
+      "subject": "Issue #16 has no owner reply for 87 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 86 days.",
+      "why": "The issue has no owner reply or activity for 87 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/16",
       "evidence": {
         "number": 16,
         "title": "TITAN-Runner weekly digest — 2026-09-28",
         "last_activity_at": "2026-09-28T19:12:54.000Z",
-        "age_days": 86
+        "age_days": 87
       },
       "deadline_days": null,
       "context": null
@@ -53,15 +53,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#42",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #42 has no owner reply for 73 days",
+      "subject": "Issue #42 has no owner reply for 74 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 73 days.",
+      "why": "The issue has no owner reply or activity for 74 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/42",
       "evidence": {
         "number": 42,
         "title": "TITAN-Runner weekly digest — 2026-10-12",
         "last_activity_at": "2026-10-12T03:39:24.000Z",
-        "age_days": 73
+        "age_days": 74
       },
       "deadline_days": null,
       "context": null
@@ -70,15 +70,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#50",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #50 has no owner reply for 66 days",
+      "subject": "Issue #50 has no owner reply for 67 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 66 days.",
+      "why": "The issue has no owner reply or activity for 67 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/50",
       "evidence": {
         "number": 50,
         "title": "TITAN-Runner weekly digest — 2026-10-19",
         "last_activity_at": "2026-10-19T18:18:01.000Z",
-        "age_days": 66
+        "age_days": 67
       },
       "deadline_days": null,
       "context": null
@@ -87,15 +87,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#56",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #56 has no owner reply for 59 days",
+      "subject": "Issue #56 has no owner reply for 60 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 59 days.",
+      "why": "The issue has no owner reply or activity for 60 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/56",
       "evidence": {
         "number": 56,
         "title": "TITAN-Runner weekly digest — 2026-10-26",
         "last_activity_at": "2026-10-26T18:11:45.000Z",
-        "age_days": 59
+        "age_days": 60
       },
       "deadline_days": null,
       "context": null
@@ -106,15 +106,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#6",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #6 has no owner reply for 108 days",
+      "subject": "Issue #6 has no owner reply for 109 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 108 days.",
+      "why": "The issue has no owner reply or activity for 109 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/6",
       "evidence": {
         "number": 6,
         "title": "TITAN-Runner weekly digest — 2026-09-07",
         "last_activity_at": "2026-09-07T17:11:46.000Z",
-        "age_days": 108
+        "age_days": 109
       },
       "deadline_days": null,
       "context": null
@@ -123,15 +123,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#61",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #61 has no owner reply for 51 days",
+      "subject": "Issue #61 has no owner reply for 52 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 51 days.",
+      "why": "The issue has no owner reply or activity for 52 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/61",
       "evidence": {
         "number": 61,
         "title": "TITAN-Runner weekly digest — 2026-11-02",
         "last_activity_at": "2026-11-02T21:22:11.000Z",
-        "age_days": 51
+        "age_days": 52
       },
       "deadline_days": null,
       "context": null
@@ -140,15 +140,15 @@
       "id": "issue-stale:shreyas-tech7/TITAN-Runner#63",
       "kind": "stale-issue",
       "repo": "shreyas-tech7/TITAN-Runner",
-      "subject": "Issue #63 has no owner reply for 44 days",
+      "subject": "Issue #63 has no owner reply for 45 days",
       "severity": 3,
-      "why": "The issue has no owner reply or activity for 44 days.",
+      "why": "The issue has no owner reply or activity for 45 days.",
       "next": "Open: https://github.com/shreyas-tech7/TITAN-Runner/issues/63",
       "evidence": {
         "number": 63,
         "title": "TITAN-Runner weekly digest — 2026-11-09",
         "last_activity_at": "2026-11-09T21:54:22.000Z",
-        "age_days": 44
+        "age_days": 45
       },
       "deadline_days": null,
       "context": null
