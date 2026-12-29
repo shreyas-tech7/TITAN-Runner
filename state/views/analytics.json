@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T16:00:08.676Z",
+  "updatedAt": "2026-12-29T22:10:11.043Z",
   "window": {
-    "events": 163,
+    "events": 165,
     "from": "2026-12-16T05:15:32.442Z",
-    "to": "2026-12-29T16:00:08.672Z",
+    "to": "2026-12-29T22:10:11.037Z",
     "archived": {
       "days": 76,
       "events": 5166,
@@ -53,7 +53,7 @@
     "callsPerPulse": 0
   },
   "pulses": {
-    "count": 56,
+    "count": 57,
     "p50Ms": 15,
     "p95Ms": 1563,
     "maxMs": 2103
