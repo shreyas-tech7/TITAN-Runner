@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T07:44:50.676Z",
+  "updatedAt": "2026-12-29T15:17:55.652Z",
   "providers": {
     "groq": {
       "id": "groq",
@@ -15,14 +15,14 @@
       "consecutiveFailures": 0,
       "cooldownUntil": null,
       "lastError": null,
-      "model": "qwen/qwen3.8-27b",
+      "model": "openai/gpt-oss-20b",
       "discoveredModels": [
-        "qwen/qwen3.8-27b",
         "openai/gpt-oss-20b",
         "openai/gpt-oss-120b",
-        "allam-2-7b"
+        "allam-2-7b",
+        "qwen/qwen3.8-27b"
       ],
-      "modelsDiscoveredAt": "2026-12-28T17:25:34.298Z",
+      "modelsDiscoveredAt": "2026-12-29T15:17:54.886Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -79,7 +79,7 @@
         "google/lyria-3-clip-preview",
         "openrouter/free"
       ],
-      "modelsDiscoveredAt": "2026-12-28T17:25:35.034Z",
+      "modelsDiscoveredAt": "2026-12-29T15:17:55.537Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -136,7 +136,7 @@
         "nano-banana-pro-preview",
         "lyria-3-pro-preview"
       ],
-      "modelsDiscoveredAt": "2026-12-28T17:25:35.476Z",
+      "modelsDiscoveredAt": "2026-12-29T15:17:55.651Z",
       "note": null,
       "lastFailureClass": null
     },
@@ -175,7 +175,7 @@
       "model": null,
       "discoveredModels": [],
       "modelsDiscoveredAt": null,
-      "note": "Freebuff has no official public HTTP API for third-party integration.",
+      "note": "Freebuff has no official public API for third-party integration. See src/agents/freebuffAgent.js.",
       "lastFailureClass": null
     },
     "opencode": {
