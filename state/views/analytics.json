@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:38:50.577Z",
+  "updatedAt": "2026-12-31T19:03:44.333Z",
   "window": {
-    "events": 152,
+    "events": 154,
     "from": "2026-12-18T00:39:51.429Z",
-    "to": "2026-12-31T11:38:50.570Z",
+    "to": "2026-12-31T19:03:44.327Z",
     "archived": {
-      "days": 77,
-      "events": 5171,
+      "days": 76,
+      "events": 5151,
       "calls": 0
     }
   },
@@ -53,8 +53,8 @@
     "callsPerPulse": 0
   },
   "pulses": {
-    "count": 56,
-    "p50Ms": 14,
+    "count": 57,
+    "p50Ms": 15,
     "p95Ms": 1371,
     "maxMs": 1644
   }
