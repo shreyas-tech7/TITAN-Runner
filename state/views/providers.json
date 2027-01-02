@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T19:03:44.334Z",
+  "updatedAt": "2027-01-02T16:56:08.117Z",
   "providers": {
     "groq": {
       "breaker": "closed",
       "until": null,
       "reason": "healthy",
-      "explain": "groq: breaker closed (healthy); p50 349 ms; error rate 2%; model allam-2-7b",
+      "explain": "groq: breaker closed (healthy); p50 349 ms; error rate 2%; model qwen/qwen3.8-27b",
       "status": "ok",
       "consecutiveFailures": 0,
       "lastFailureClass": null,
